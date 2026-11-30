@@ -152,8 +152,8 @@ export const projects: Project[] = [
     level: 2,
     year: '2021',
     description:
-      'My homework from a React Fundamentals course in 2021: a courses app that grew week by week, from components and routing to Redux and tests. Rebuilt in 2026 with React 19 and Redux Toolkit, with a backend of my own that also runs in the browser.',
-    tags: ['React', 'JavaScript', 'Redux', 'React Router'],
+      'My homework from a React Fundamentals course in 2021: a courses app that grew week by week, from components and routing to Redux and tests. Renovated in 2026 as simple as the course asked, in the look of the wireframes in its task sheets, with a backend of my own that also runs in the browser.',
+    tags: ['React', 'JavaScript', 'Redux', 'React Router', 'CSS', 'Hodor'],
     live: 'https://mazsola739.github.io/rika-react-fundamentals/',
     repo: 'https://github.com/mazsola739/rika-react-fundamentals',
     image: reactFundamentals,
