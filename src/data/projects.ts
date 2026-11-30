@@ -163,8 +163,8 @@ export const projects: Project[] = [
     level: 2,
     year: '2021',
     description:
-      "My homework from an Angular Fundamentals course in 2021: a courses app with forms, routing, services and an NgRx store. I never worked with Angular after it: we didn't become friends. The old code got lost, so in 2026 I wrote it again from the task sheets.",
-    tags: ['Angular', 'TypeScript', 'NgRx', 'RxJS', 'SCSS'],
+      "My homework from an Angular Fundamentals course in 2021: a courses app with forms, routing, services and an NgRx store. Angular and I never became friends, and the old code got lost, so in 2026 I wrote it again from the task sheets, in the look of the course's Figma design, on the same backend as my React version.",
+    tags: ['Angular', 'TypeScript', 'NgRx', 'RxJS', 'SCSS', 'Not my taste'],
     live: 'https://mazsola739.github.io/rika-angular-fundamentals/',
     repo: 'https://github.com/mazsola739/rika-angular-fundamentals',
     image: angularFundamentals,
