@@ -170,26 +170,26 @@ export const projects: Project[] = [
     image: angularFundamentals,
   },
   {
+    title: 'Project Ramp-up',
+    level: 2,
+    year: '2022',
+    description:
+      'My ramp-up task before my first project as a junior developer, built in two weeks in 2022: a browser for the posts, albums, photos, users and todos of the JSONPlaceholder API. In 2026 I finished what was left open, with the tools of that time (React, React Query, Axios, Sass), only moved from Create React App to Vite.',
+    tags: ['React', 'TypeScript', 'React Query', 'Axios', 'Sass', 'REST API', 'Meow'],
+    live: 'https://mazsola739.github.io/project-rampup/',
+    repo: 'https://github.com/mazsola739/project-rampup',
+    image: projectRampup,
+  },
+  {
     title: 'RikaBuild',
     level: 2,
     year: '2021–2022',
     description:
       'A client project from my junior years: a mobile app for construction sites to order materials and plant hire and to record deliveries. Its code stays with the client, so in 2026 I rebuilt it from scratch, from memory, with my own design, as a fairy tale of wish scrolls, guilds and pacts.',
-    tags: ['React', 'TypeScript', 'React Router', 'CSS Modules'],
+    tags: ['React', 'TypeScript', 'React Router', 'CSS Modules', 'Once upon a site'],
     live: 'https://mazsola739.github.io/rika-build/',
     repo: 'https://github.com/mazsola739/rika-build',
     image: rikaBuild,
-  },
-  {
-    title: 'Project Ramp-up',
-    level: 2,
-    year: '2022',
-    description:
-      'My ramp-up task before my first project as a junior developer, built in two weeks in 2022: a browser for the posts, albums, photos and todos of the JSONPlaceholder API. Rebuilt in 2026 with React 19, TanStack Query 5 and Tailwind, with tests.',
-    tags: ['React', 'TypeScript', 'React Query', 'React Router', 'REST API'],
-    live: 'https://mazsola739.github.io/project-rampup/',
-    repo: 'https://github.com/mazsola739/project-rampup',
-    image: projectRampup,
   },
   {
     title: 'Node.js Mentoring',
