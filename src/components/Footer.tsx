@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import unicorn from '../assets/unicorn.webp'
 import { profile } from '../data/profile.ts'
+import { useStrings } from '../i18n/language.tsx'
 import { ArrowUpIcon } from './icons.tsx'
 
 /**
@@ -13,6 +14,7 @@ import { ArrowUpIcon } from './icons.tsx'
 export function Footer() {
   const year = new Date().getFullYear()
   const scrolled = useScrolled()
+  const t = useStrings()
 
   return (
     <footer className="sticky bottom-0 z-10 bg-page/85 text-muted backdrop-blur-md">
@@ -28,19 +30,17 @@ export function Footer() {
           />
           <div className="min-w-0 leading-tight">
             <p className="truncate text-xs sm:text-sm">
-              Coding since {profile.codingSince}
+              {t.footer.codingSince(profile.codingSince)}
               <span className="sm:hidden"> · React + Vite</span>
             </p>
-            <p className="hidden truncate text-xs sm:block">
-              © {year} · Made with React and Vite, runs on GitHub Pages
-            </p>
+            <p className="hidden truncate text-xs sm:block">{t.footer.madeWith(year)}</p>
           </div>
         </div>
         <a
           className={`grid size-7 shrink-0 place-items-center rounded-full border border-line bg-button text-ink transition hover:border-accent hover:text-accent sm:size-9 sm:text-lg ${scrolled ? '' : 'invisible opacity-0'}`}
           href="#top"
-          aria-label="Back to top"
-          title="Back to top"
+          aria-label={t.backToTop}
+          title={t.backToTop}
         >
           <ArrowUpIcon />
         </a>

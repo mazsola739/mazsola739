@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { profile } from '../data/profile.ts'
+import { useStrings } from '../i18n/language.tsx'
 import { headerButton } from './button.ts'
 import { ContactForm } from './ContactForm.tsx'
 import { CloseIcon, MailIcon } from './icons.tsx'
@@ -13,6 +14,7 @@ import { CloseIcon, MailIcon } from './icons.tsx'
  */
 export function ContactButton() {
   const dialog = useRef<HTMLDialogElement>(null)
+  const t = useStrings().contact
   if (!profile.contactFormKey) return null
 
   return (
@@ -26,10 +28,10 @@ export function ContactButton() {
           dialog.current?.querySelector('input')?.focus()
         }}
         aria-haspopup="dialog"
-        title="Contact me"
+        title={t.button}
       >
         <MailIcon />
-        <span className="sr-only md:not-sr-only">Contact me</span>
+        <span className="sr-only md:not-sr-only">{t.button}</span>
       </button>
       {createPortal(
         // biome-ignore lint/a11y/useKeyWithClickEvents: the click is only for the dimmed page around the window; Esc already closes it from the keyboard.
@@ -45,15 +47,16 @@ export function ContactButton() {
             <div className="mb-5 flex items-start justify-between gap-4">
               <div>
                 <h2 id="contact-title" className="text-xl font-bold">
-                  Get in touch
+                  {t.title}
                 </h2>
-                <p className="mt-1 text-muted">Write me a message and I'll write back.</p>
+                <p className="mt-1 text-muted">{t.intro}</p>
               </div>
               <button
                 type="button"
                 className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-full border border-line bg-button text-lg transition-colors hover:border-accent hover:text-accent"
                 onClick={() => dialog.current?.close()}
-                aria-label="Close"
+                aria-label={t.close}
+                title={t.close}
               >
                 <CloseIcon />
               </button>
