@@ -43,6 +43,8 @@ export const hu: Strings = {
     liveOf: (title) => `${title} – élő oldal`,
     codeTitle: 'Kód a GitHubon',
     codeOf: (title) => `${title} – kód a GitHubon`,
+    gitlabTitle: 'Kód a GitLabon',
+    gitlabOf: (title) => `${title} – kód a GitLabon`,
     technologies: 'Technológiák',
   },
   contact: {

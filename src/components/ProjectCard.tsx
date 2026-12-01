@@ -2,7 +2,7 @@ import type { Project } from '../data/projects.ts'
 import { useStrings } from '../i18n/language.tsx'
 import { cardButton } from './button.ts'
 import { CardBlooms } from './garden/CardBlooms.tsx'
-import { GitHubIcon, GlobeIcon } from './icons.tsx'
+import { GitHubIcon, GitLabIcon, GlobeIcon } from './icons.tsx'
 
 /** The buttons sit above the card's cover link, so each opens on its own and lights up alone. */
 const aboveCover = 'relative z-1'
@@ -36,7 +36,7 @@ export function ProjectCard({ project }: { project: Project }) {
               their own, and the text below gets the room. */}
           <div className="flex min-h-9 shrink-0 items-center justify-between gap-3">
             <p className="text-xs font-semibold text-muted">{project.year}</p>
-            {(project.live || project.repo) && (
+            {(project.live || project.repo || project.gitlab) && (
               <p className="flex shrink-0 gap-2">
                 {project.live && (
                   <a
@@ -60,6 +60,18 @@ export function ProjectCard({ project }: { project: Project }) {
                   >
                     <GitHubIcon />
                     <span className="sr-only">{t.codeOf(project.title)}</span>
+                  </a>
+                )}
+                {project.gitlab && (
+                  <a
+                    className={`${cardButton.secondary} ${aboveCover}`}
+                    href={project.gitlab}
+                    target="_blank"
+                    rel="noreferrer"
+                    title={t.gitlabTitle}
+                  >
+                    <GitLabIcon />
+                    <span className="sr-only">{t.gitlabOf(project.title)}</span>
                   </a>
                 )}
               </p>

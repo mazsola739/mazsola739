@@ -40,6 +40,8 @@ export type Project = {
   live?: string
   /** Source code – only link public repos, private ones give visitors a 404. */
   repo?: string
+  /** Source code on GitLab, next to (or instead of) GitHub. */
+  gitlab?: string
   /** Screenshot: put it in src/assets/projects/ and import it here. */
   image?: string
 }
@@ -123,6 +125,7 @@ export const projects: Project[] = [
     tags: ['HTML', 'CSS', 'SCSS', 'Bootstrap', 'JavaScript', 'ESLint', 'Git', 'Noob'],
     live: 'https://mazsola739.github.io/rika-fl-hu1/',
     repo: 'https://github.com/mazsola739/rika-fl-hu1',
+    gitlab: 'https://gitlab.com/mazsola739',
     image: frontEndLab,
   },
   {
@@ -156,6 +159,7 @@ export const projects: Project[] = [
     tags: ['React', 'JavaScript', 'Redux', 'React Router', 'CSS', 'Hodor'],
     live: 'https://mazsola739.github.io/rika-react-fundamentals/',
     repo: 'https://github.com/mazsola739/rika-react-fundamentals',
+    gitlab: 'https://gitlab.com/mazsola739',
     image: reactFundamentals,
   },
   {
@@ -167,6 +171,7 @@ export const projects: Project[] = [
     tags: ['Angular', 'TypeScript', 'NgRx', 'RxJS', 'SCSS', 'Not my taste'],
     live: 'https://mazsola739.github.io/rika-angular-fundamentals/',
     repo: 'https://github.com/mazsola739/rika-angular-fundamentals',
+    gitlab: 'https://gitlab.com/mazsola739',
     image: angularFundamentals,
   },
   {
@@ -200,6 +205,7 @@ export const projects: Project[] = [
     tags: ['Node.js', 'TypeScript', 'Express', 'REST API'],
     live: 'https://mazsola739.github.io/rika-nodejs/',
     repo: 'https://github.com/mazsola739/rika-nodejs',
+    gitlab: 'https://gitlab.com/mazsola739',
     image: nodejsMentoring,
   },
   {

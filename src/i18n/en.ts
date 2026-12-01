@@ -29,6 +29,8 @@ export type Strings = {
     liveOf: (title: string) => string
     codeTitle: string
     codeOf: (title: string) => string
+    gitlabTitle: string
+    gitlabOf: (title: string) => string
     technologies: string
   }
   contact: {
@@ -81,6 +83,8 @@ export const en: Strings = {
     liveOf: (title) => `Live site of ${title}`,
     codeTitle: 'Code on GitHub',
     codeOf: (title) => `Code of ${title} on GitHub`,
+    gitlabTitle: 'Code on GitLab',
+    gitlabOf: (title) => `Code of ${title} on GitLab`,
     technologies: 'Technologies',
   },
   contact: {
