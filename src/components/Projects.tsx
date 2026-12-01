@@ -203,7 +203,11 @@ export function Projects() {
   const shownLevels = raisinFirst ? [...rankedLevels].reverse() : rankedLevels
   const { subtitle, bottom } = ORDERS[order]
   const { box, line } = useTimeline(order)
-  const firstColor = LEVEL_COLORS[shownLevels[0].rank % LEVEL_COLORS.length]
+  // The line starts where the story starts: in Raisin's wine when the newest work comes first, in
+  // the sunshine yellow of 00 when it starts with Noob, mirroring the 00 at the bottom.
+  const firstColor = raisinFirst
+    ? LEVEL_COLORS[shownLevels[0].rank % LEVEL_COLORS.length]
+    : START_COLOR
   const endColor = raisinFirst ? START_COLOR : ENDLESS_COLOR
 
   return (
