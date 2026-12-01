@@ -30,7 +30,7 @@ export function Hero() {
           id="hero-title"
           className="mx-auto mt-4 mb-1 w-fit text-mane text-[clamp(2.5rem,7vw,4.75rem)] leading-[1.1] font-bold tracking-tight md:mx-0"
         >
-          {profile.name}
+          {t.profile.name}
         </h1>
         {/* The intro as a dictionary entry: the nickname, how it sounds and what kind of word it
             is, then the numbered meanings and a cross-reference. */}
@@ -56,7 +56,7 @@ export function Hero() {
         <img
           className="block aspect-square w-34 rounded-full object-cover sm:w-40 md:w-[clamp(10rem,19vw,14rem)]"
           src={portrait}
-          alt={profile.name}
+          alt={t.profile.name}
           width={640}
           height={640}
         />

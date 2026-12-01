@@ -29,7 +29,7 @@ export function Header() {
             />
           </span>
           <span className="grid min-w-0 leading-tight">
-            <span className="truncate text-sm font-bold sm:text-base">{profile.name}</span>
+            <span className="truncate text-sm font-bold sm:text-base">{t.profile.name}</span>
             <span className="hidden truncate text-xs text-muted sm:block">
               {t.profile.role}
               {t.profile.roleNote && ` · ${t.profile.roleNote}`}

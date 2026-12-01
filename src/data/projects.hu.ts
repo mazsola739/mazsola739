@@ -10,7 +10,7 @@ export const levelsHu: Record<number, Omit<Level, 'id'>> = {
     title: 'Noob',
     tagline: 'Hello, world!',
     description:
-      'Első lépések: HTML, CSS és JavaScript, az első tanfolyami házim és az első React-appom, mind Gitben.',
+      'Az első lépéseim: HTML, CSS és JavaScript, az első tanfolyami házi feladataim és az első React-appom, mindez már Gitben.',
   },
   2: {
     title: 'Junior',

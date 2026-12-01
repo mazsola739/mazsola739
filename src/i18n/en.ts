@@ -9,7 +9,7 @@ export type Strings = {
   /** The page's <title>. */
   pageTitle: string
   skipToContent: string
-  profile: Pick<Profile, 'role' | 'roleNote' | 'definitions' | 'seeAlso'>
+  profile: Pick<Profile, 'name' | 'role' | 'roleNote' | 'definitions' | 'seeAlso'>
   hero: { alsoCalled: string; noun: string; seeAlso: string }
   header: { cvTitle: string; cvLabel: string }
   language: { label: string; switchTo: string }
