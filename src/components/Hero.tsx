@@ -1,12 +1,14 @@
 import portrait from '../assets/portrait.webp'
 import unicorn from '../assets/unicorn.webp'
 import { profile } from '../data/profile.ts'
+import { useStrings } from '../i18n/language.tsx'
 
 /**
  * On phones everything is centred, with my photo on top; from md up the text is on the left
  * and the photo on the right. The CV, my links and the contact button are in the header.
  */
 export function Hero() {
+  const t = useStrings()
   return (
     <section
       id="top"
@@ -18,9 +20,9 @@ export function Hero() {
         <p className="mx-auto flex w-fit items-center gap-2 rounded-full border border-accent/40 bg-label py-1 pr-3 pl-1.5 text-[0.7rem] font-bold tracking-wider whitespace-nowrap text-accent uppercase min-[400px]:pr-4 min-[400px]:text-xs sm:text-sm sm:tracking-widest md:mx-0">
           <img className="size-7 object-contain" src={unicorn} alt="" width={28} height={28} />
           <span>
-            {profile.role}
-            {profile.roleNote && (
-              <span className="font-semibold opacity-75"> · {profile.roleNote}</span>
+            {t.profile.role}
+            {t.profile.roleNote && (
+              <span className="font-semibold opacity-75"> · {t.profile.roleNote}</span>
             )}
           </span>
         </p>
@@ -33,18 +35,18 @@ export function Hero() {
         {/* The intro as a dictionary entry: the nickname, how it sounds and what kind of word it
             is, then the numbered meanings and a cross-reference. */}
         <p className="mb-3 text-[clamp(1.1rem,2.4vw,1.4rem)] text-muted">
-          <span className="sr-only">Also called </span>
+          <span className="sr-only">{t.hero.alsoCalled}</span>
           <strong className="font-bold text-ink">{profile.nickname}</strong> {profile.pronunciation}{' '}
-          <em className="font-serif">noun</em>
+          <em className="font-serif">{t.hero.noun}</em>
         </p>
         <ol className="mx-auto max-w-150 list-decimal space-y-1 pl-6 text-left text-[clamp(1rem,2vw,1.15rem)] leading-snug text-pretty text-muted marker:font-bold marker:text-accent md:mx-0">
-          {profile.definitions.map((definition) => (
+          {t.profile.definitions.map((definition) => (
             <li key={definition}>{definition}</li>
           ))}
         </ol>
         <p className="mt-2.5 text-[0.95rem] text-muted">
-          <em className="font-serif">See also:</em>{' '}
-          <strong className="text-ink">{profile.seeAlso}</strong>
+          <em className="font-serif">{t.hero.seeAlso}</em>{' '}
+          <strong className="text-ink">{t.profile.seeAlso}</strong>
         </p>
       </div>
 
@@ -54,7 +56,7 @@ export function Hero() {
         <img
           className="block aspect-square w-34 rounded-full object-cover sm:w-40 md:w-[clamp(10rem,19vw,14rem)]"
           src={portrait}
-          alt="Erika Rostás"
+          alt={profile.name}
           width={640}
           height={640}
         />

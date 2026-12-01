@@ -1,5 +1,7 @@
 import { type CSSProperties, type ReactNode, useLayoutEffect, useRef, useState } from 'react'
-import { levels, projects } from '../data/projects.ts'
+import { levelsHu, projectDescriptionsHu } from '../data/projects.hu.ts'
+import { type Level, levels, type Project, projects } from '../data/projects.ts'
+import { type Language, useLanguage, useStrings } from '../i18n/language.tsx'
 import { GrapesIcon, SproutIcon } from './icons.tsx'
 import { ProjectCard } from './ProjectCard.tsx'
 import { Section } from './Section.tsx'
@@ -34,26 +36,27 @@ type Order = 'raisin-first' | 'noob-first'
  * after the last badge. It shows the picture of where the new order starts (a sprout for Noob,
  * grapes for Raisin); the text next to it ends in the words of what it does.
  */
-const ORDERS: Record<
-  Order,
-  { subtitle: string; bottom: string; label: string; icon: ReactNode; next: Order }
-> = {
-  'raisin-first': {
-    subtitle:
-      'Aged to perfection on top, fresh sprouts at the bottom. Fancy the origin story instead?',
-    bottom: 'Back at the seed, where it all began. Watch it grow the other way round?',
-    label: 'Rewind to the seed',
-    icon: <SproutIcon />,
-    next: 'noob-first',
-  },
-  'noob-first': {
-    subtitle: 'Watch it grow, from a tiny seed to a wrinkly raisin. Too slow for you?',
-    bottom: 'Still growing, with no end in sight. Rather start with the ripest?',
-    label: 'Skip to the raisin',
-    icon: <GrapesIcon className="fill-grape" />,
-    next: 'raisin-first',
-  },
-}
+const ORDERS: Record<Order, { texts: 'raisinFirst' | 'noobFirst'; icon: ReactNode; next: Order }> =
+  {
+    'raisin-first': { texts: 'raisinFirst', icon: <SproutIcon />, next: 'noob-first' },
+    'noob-first': {
+      texts: 'noobFirst',
+      icon: <GrapesIcon className="fill-grape" />,
+      next: 'raisin-first',
+    },
+  }
+
+/** The texts of the switch in the visitor's language (i18n/en.ts, i18n/hu.ts). */
+const useOrderTexts = (order: Order) => useStrings().projects.order[ORDERS[order].texts]
+
+/** A level and a project in the visitor's language; without a Hungarian text, the English one. */
+const localLevel = (level: Level, language: Language): Level =>
+  language === 'hu' && levelsHu[level.id] ? { ...level, ...levelsHu[level.id] } : level
+
+const localProject = (project: Project, language: Language): Project =>
+  language === 'hu' && projectDescriptionsHu[project.title]
+    ? { ...project, description: projectDescriptionsHu[project.title] }
+    : project
 
 /**
  * The switch with its text. `stop` is the line's colour where the button sits: the line runs
@@ -75,7 +78,8 @@ function OrderSwitch({
   scroll?: boolean
   className?: string
 }) {
-  const { label, icon, next } = ORDERS[order]
+  const { icon, next } = ORDERS[order]
+  const { label } = useOrderTexts(order)
   return (
     <div className={`flex items-center gap-3 md:gap-x-3 ${className}`}>
       <button
@@ -198,10 +202,12 @@ function EndBadge({ raisinFirst }: { raisinFirst: boolean }) {
 export function Projects() {
   // Every visit starts with the newest work; the switch only turns it round for this visit.
   const [order, setOrder] = useState<Order>('raisin-first')
+  const { language } = useLanguage()
+  const t = useStrings().projects
 
   const raisinFirst = order === 'raisin-first'
   const shownLevels = raisinFirst ? [...rankedLevels].reverse() : rankedLevels
-  const { subtitle, bottom } = ORDERS[order]
+  const { subtitle, bottom } = useOrderTexts(order)
   const { box, line } = useTimeline(order)
   // The line starts where the story starts: in Raisin's wine when the newest work comes first, in
   // the sunshine yellow of 00 when it starts with Noob, mirroring the 00 at the bottom.
@@ -211,7 +217,7 @@ export function Projects() {
   const endColor = raisinFirst ? START_COLOR : ENDLESS_COLOR
 
   return (
-    <Section id="projects" title="Projects">
+    <Section id="projects" title={t.title}>
       <div ref={box} className="relative">
         <div
           ref={line}
@@ -226,7 +232,8 @@ export function Projects() {
           stop={firstColor}
         />
         <ol className="grid gap-8 md:gap-12">
-          {shownLevels.map(({ level, rank }) => {
+          {shownLevels.map(({ level: data, rank }) => {
+            const level = localLevel(data, language)
             // The data lists the projects oldest first; newest first, they are turned round.
             const inLevel = projects.filter((project) => project.level === level.id)
             const items = raisinFirst ? inLevel.reverse() : inLevel
@@ -254,7 +261,7 @@ export function Projects() {
                       </span>
                       {items.length > 0 && (
                         <span className="text-sm font-semibold text-muted">
-                          {items.length} {items.length === 1 ? 'project' : 'projects'}
+                          {t.count(items.length)}
                         </span>
                       )}
                     </h3>
@@ -271,10 +278,12 @@ export function Projects() {
                   where a lone card fills the row (auto-fit). From lg: always two cards side by side. */}
                 <div className="-mx-4 flex snap-x snap-mandatory scroll-px-4 [scrollbar-width:none] gap-4 overflow-x-auto px-4 py-5 md:mx-0 md:grid md:grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] md:overflow-visible md:p-0 lg:grid-cols-2 lg:gap-5">
                   {items.length > 0 ? (
-                    items.map((project) => <ProjectCard key={project.title} project={project} />)
+                    items.map((project) => (
+                      <ProjectCard key={project.title} project={localProject(project, language)} />
+                    ))
                   ) : (
                     <div className="grid min-h-32 w-full shrink-0 place-items-center rounded-2xl border border-dashed border-line bg-surface/25 p-6 text-center text-[0.95rem] text-muted">
-                      Projects for this level are coming soon.
+                      {t.comingSoon}
                     </div>
                   )}
                 </div>

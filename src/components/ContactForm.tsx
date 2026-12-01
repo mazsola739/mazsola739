@@ -1,5 +1,6 @@
 import { type FormEvent, useId, useState } from 'react'
 import { profile } from '../data/profile.ts'
+import { useStrings } from '../i18n/language.tsx'
 import { button } from './button.ts'
 
 type Status = 'idle' | 'sending' | 'sent' | 'error'
@@ -15,6 +16,7 @@ const field =
 export function ContactForm() {
   const [status, setStatus] = useState<Status>('idle')
   const id = useId()
+  const t = useStrings().contact
 
   async function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -44,7 +46,7 @@ export function ContactForm() {
   return (
     <form className="grid gap-4" onSubmit={send}>
       <label className="grid gap-1.5 text-sm font-semibold" htmlFor={`${id}-name`}>
-        Name
+        {t.name}
         <input
           id={`${id}-name`}
           className={field}
@@ -55,7 +57,7 @@ export function ContactForm() {
         />
       </label>
       <label className="grid gap-1.5 text-sm font-semibold" htmlFor={`${id}-email`}>
-        E-mail
+        {t.email}
         <input
           id={`${id}-email`}
           className={field}
@@ -67,7 +69,7 @@ export function ContactForm() {
         />
       </label>
       <label className="grid gap-1.5 text-sm font-semibold" htmlFor={`${id}-message`}>
-        Message
+        {t.message}
         <textarea
           id={`${id}-message`}
           className={`${field} min-h-40 resize-y`}
@@ -91,21 +93,14 @@ export function ContactForm() {
           type="submit"
           disabled={status === 'sending'}
         >
-          {status === 'sending' ? 'Sending…' : 'Send message'}
+          {status === 'sending' ? t.sending : t.send}
         </button>
         <p className="font-semibold" role="status">
-          {status === 'sent' && "Thank you! Your message is on its way, I'll write back soon."}
-          {status === 'error' && (
-            <span className="text-accent">
-              Sorry, the message couldn't be sent. Please try again a bit later.
-            </span>
-          )}
+          {status === 'sent' && t.sent}
+          {status === 'error' && <span className="text-accent">{t.error}</span>}
         </p>
       </div>
-      <p className="text-sm text-muted">
-        Your message reaches my inbox through Web3Forms. I only use your name and e-mail address to
-        write back to you.
-      </p>
+      <p className="text-sm text-muted">{t.privacy}</p>
     </form>
   )
 }

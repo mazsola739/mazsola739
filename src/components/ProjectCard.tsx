@@ -1,4 +1,5 @@
 import type { Project } from '../data/projects.ts'
+import { useStrings } from '../i18n/language.tsx'
 import { cardButton } from './button.ts'
 import { CardBlooms } from './garden/CardBlooms.tsx'
 import { GitHubIcon, GlobeIcon } from './icons.tsx'
@@ -15,6 +16,7 @@ const aboveCover = 'relative z-1'
  */
 export function ProjectCard({ project }: { project: Project }) {
   const main = project.live ? 'live' : 'repo'
+  const t = useStrings().card
   return (
     // On phones the cards sit in a swipeable row (see Projects): fixed width, snapping into place.
     <div className="relative flex w-[min(85%,22rem)] shrink-0 snap-start md:w-auto">
@@ -24,7 +26,7 @@ export function ProjectCard({ project }: { project: Project }) {
             <img
               className="aspect-16/10 w-full object-cover object-top"
               src={project.image}
-              alt={`${project.title} – screenshot`}
+              alt={t.screenshot(project.title)}
               loading="lazy"
             />
           </div>
@@ -42,10 +44,10 @@ export function ProjectCard({ project }: { project: Project }) {
                     href={project.live}
                     target="_blank"
                     rel="noreferrer"
-                    title="Live site"
+                    title={t.liveTitle}
                   >
                     <GlobeIcon />
-                    <span className="sr-only">Live site of {project.title}</span>
+                    <span className="sr-only">{t.liveOf(project.title)}</span>
                   </a>
                 )}
                 {project.repo && (
@@ -54,10 +56,10 @@ export function ProjectCard({ project }: { project: Project }) {
                     href={project.repo}
                     target="_blank"
                     rel="noreferrer"
-                    title="Code on GitHub"
+                    title={t.codeTitle}
                   >
                     <GitHubIcon />
-                    <span className="sr-only">Code of {project.title} on GitHub</span>
+                    <span className="sr-only">{t.codeOf(project.title)}</span>
                   </a>
                 )}
               </p>
@@ -69,7 +71,7 @@ export function ProjectCard({ project }: { project: Project }) {
           </p>
           {/* The tags belong to the text: what the project is made of. */}
           {project.tags.length > 0 && (
-            <ul className="flex flex-wrap gap-1 pt-0.5" aria-label="Technologies">
+            <ul className="flex flex-wrap gap-1 pt-0.5" aria-label={t.technologies}>
               {project.tags.map((tag) => (
                 <li key={tag} data-pill className="rounded-full px-1.5 py-px text-[0.6rem] pill">
                   {tag}

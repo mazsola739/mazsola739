@@ -27,6 +27,18 @@
         }
         document.documentElement.dataset.theme = theme
       })()
+      // The language the same way: the visitor's saved choice, or Hungarian for a browser set to
+      // Hungarian and English for everyone else (src/i18n/language.tsx reads <html lang>).
+      ;(() => {
+        let lang
+        try {
+          lang = localStorage.getItem('lang')
+        } catch {}
+        if (lang !== 'en' && lang !== 'hu') {
+          lang = /^hu\b/i.test(navigator.language) ? 'hu' : 'en'
+        }
+        document.documentElement.lang = lang
+      })()
     </script>
   </head>
   <body>
