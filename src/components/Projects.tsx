@@ -105,7 +105,12 @@ function OrderSwitch({
         {icon}
       </button>
       <p className="text-muted">
-        {text} <span className="font-semibold text-ink">{label}.</span>
+        {text}{' '}
+        <span className="font-semibold text-ink">
+          {/* A label that ends in an exclamation mark needs no full stop after it. */}
+          {label}
+          {/[.!?]$/.test(label) ? '' : '.'}
+        </span>
       </p>
     </div>
   )

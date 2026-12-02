@@ -23,13 +23,13 @@ export const levelsHu: Record<number, Omit<Level, 'id'>> = {
     title: 'Medior',
     tagline: 'It works on your machine too.',
     description:
-      'A következő lépés: egyre jobban kinyíltam a világ felé. Egy mentorprogramban a saját tudásomat is igyekeztem továbbadni, és mindenféle érdekes dolgot kipróbáltam: végigoldottam egy teljes programozóversenyt, és olyan eszközöket írtam, amiket mások telepítenek (egy npm-csomagot, egy VS Code-bővítményt és egy Windows-háttérképet). Közben különböző hobbiprojekteken kezdtem dolgozni. Új a szerszámosládámban: a Tailwind CSS, az Emotion, a Formik, a Yarn, egy npm-en kiadott CLI TypeScript-típusokkal, valamint a Prettier, az ESLint és a Husky, hogy rendben maradjon a kód.',
+      'A következő lépés: egyre jobban kinyíltam a világ felé. Egy mentorprogramban a saját tudásomat is igyekeztem továbbadni, és mindenféle érdekes dolgot kipróbáltam: megoldottam egy programozóverseny összes feladatát, írtam egy npm-csomagot, amely rendet tesz a JSON-fájlokban, és egy VS Code-bővítményt, hogy a saját színeimben lássam a kódot. Kíváncsiságból még egy Windows-háttérképet is készítettem. Közben különböző hobbiprojekteken kezdtem dolgozni. Megismertem a Tailwind CSS-t, az Emotiont, a Formikot és a Yarnt, a kód rendben tartásához pedig a Prettiert, az ESLintet és a Huskyt.',
   },
   4: {
     title: 'Mazsola',
     tagline: 'Szenior, napon tökéletesre aszalva.',
     description:
-      "Komplexebb programok, összetettebb logikai megoldások, és közben barátkozni kezdtem az AI-jal: egy valós idejű többjátékos játék saját szerverrel, és 51 böngészős játék botok ellen. Az AI segítségével tanultam meg a Rustot az Axummal és a Tokióval, a MobX-et, a Playwrightot, a Vite-ot, a Vitestet és a Bunt, és a Prettier meg az ESLint helyett a Biome-ra váltottam. Amire a legbüszkébb vagyok: a saját kis fejlesztőkörnyezetem a Rika's One Night Ultimate Game-hez, amit én találtam ki, és az AI-jal közösen építettem fel.",
+      "Komplexebb programok, összetettebb logikai megoldások, és közben barátkozni kezdtem az AI-jal: így született meg a Rika's One Night Ultimate Game, egy valós idejű többjátékos játék saját szerverrel. Az AI segítségével tanultam meg a Rustot az Axummal és a Tokióval, a MobX-et, a Playwrightot, a Vite-ot, a Vitestet és a Bunt, és a Prettier meg az ESLint helyett a Biome-ra váltottam. Amire a legbüszkébb vagyok: a saját kis fejlesztőkörnyezetem a játékhoz, amit én találtam ki, és az AI-jal közösen építettem fel.",
   },
 }
 

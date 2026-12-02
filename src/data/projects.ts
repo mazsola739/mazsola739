@@ -70,14 +70,14 @@ export const levels: Level[] = [
     title: 'Medior',
     tagline: 'It works on your machine too.',
     description:
-      'I opened up more and more to the world: an app from a mentoring program, a whole coding competition solved, and tools other people install (an npm package, a VS Code extension and a Windows wallpaper). New in my toolbox: Tailwind CSS, Emotion, Formik, a CLI published on npm with TypeScript types, Yarn, and Prettier, ESLint and Husky to keep the code tidy.',
+      'I opened up more and more to the world: an app from a mentoring program, a whole coding competition solved, and tools other people install (an npm package, a VS Code extension and a Windows wallpaper). New in my toolbox: Tailwind CSS, Emotion, Formik, Yarn, and Prettier, ESLint and Husky to keep the code tidy.',
   },
   {
     id: 4,
     title: 'Raisin',
     tagline: 'Senior, sun-dried to perfection.',
     description:
-      "Game systems with a Rust core and lots of tests: real-time multiplayer with its own server, and 51 browser games against bots. Here I learned Rust with Axum and Tokio, MobX, Playwright, Vite, Vitest and Bun, switched to Biome in place of Prettier and ESLint, and built my own dev tools for Rika's One Night Ultimate Game.",
+      "Game systems with a Rust core and lots of tests: Rika's One Night Ultimate Game, real-time multiplayer with its own server. Here I learned Rust with Axum and Tokio, MobX, Playwright, Vite, Vitest and Bun, switched to Biome in place of Prettier and ESLint, and built my own dev tools for it.",
   },
 ]
 
