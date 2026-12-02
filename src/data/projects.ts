@@ -139,7 +139,7 @@ export const projects: Project[] = [
     level: 1,
     year: '2021',
     description:
-      'Whatever I liked or finally understood in my noob days went in here, from 2021 on. In 2026 it grew into a site of its own, in English and Hungarian: hand-drawn cheat sheets, 167 JavaScript snippets, a roadmap to tick off and 50 development principles with poster memes.',
+      'Whatever I liked or finally understood in my noob days went in here, from 2021 on. In 2026 it grew into a site of its own: hand-drawn cheat sheets, 167 JavaScript snippets, a roadmap to tick off and 50 development principles with poster memes.',
     tags: ['HTML', 'CSS', 'JavaScript'],
     fun: 'Cheat sheet',
     live: 'https://mazsola739.github.io/rika-cheat-sheets/',
