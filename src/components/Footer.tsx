@@ -6,10 +6,14 @@ import { ArrowUpIcon } from './icons.tsx'
 
 /**
  * The sticky footer, the header's mirror image: the same height and glassy background, the rainbow
- * mane on top instead of below, the unicorn and two short lines on the left and, right under the theme button, a
- * round button back to the top. The button shows up once the page is scrolled, since at the top it
- * would have nowhere to go. On phones it is slimmer: a smaller unicorn and the two lines merged
- * into one.
+ * mane on top instead of below, the unicorn and two short lines on the left and, right under the
+ * theme button, a round button back to the top. On phones it is slimmer: a smaller unicorn and the
+ * two lines merged into one.
+ *
+ * It slides up only once the page is scrolled. At the top, a bar along the bottom edge would look
+ * like the end of the page, above all on short screens; without it the content is cut by the edge
+ * of the window, so it is clear there is more below. The up button would have nowhere to go there
+ * anyway.
  */
 export function Footer() {
   const year = new Date().getFullYear()
@@ -17,7 +21,9 @@ export function Footer() {
   const t = useStrings()
 
   return (
-    <footer className="sticky bottom-0 z-10 bg-page/85 text-muted backdrop-blur-md">
+    <footer
+      className={`sticky bottom-0 z-10 bg-page/85 text-muted backdrop-blur-md transition-[translate,opacity,visibility] duration-300 motion-reduce:transition-none ${scrolled ? '' : 'invisible translate-y-full opacity-0'}`}
+    >
       <div aria-hidden="true" className="h-0.5 bg-mane sm:h-1" />
       <div className="wrapper flex min-h-10 items-center justify-between gap-3 sm:min-h-16">
         <div className="flex min-w-0 items-center gap-2.5">
@@ -37,7 +43,7 @@ export function Footer() {
           </div>
         </div>
         <a
-          className={`grid size-7 shrink-0 place-items-center rounded-full border border-line bg-button text-ink transition hover:border-accent hover:text-accent sm:size-9 sm:text-lg ${scrolled ? '' : 'invisible opacity-0'}`}
+          className="grid size-7 shrink-0 place-items-center rounded-full border border-line bg-button text-ink transition hover:border-accent hover:text-accent sm:size-9 sm:text-lg"
           href="#top"
           aria-label={t.backToTop}
           title={t.backToTop}
