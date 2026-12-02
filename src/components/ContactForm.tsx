@@ -100,7 +100,7 @@ export function ContactForm() {
           {status === 'error' && <span className="text-accent">{t.error}</span>}
         </p>
       </div>
-      <p className="text-sm text-muted">{t.privacy}</p>
+      <p className="text-xs text-muted">{t.privacy}</p>
     </form>
   )
 }

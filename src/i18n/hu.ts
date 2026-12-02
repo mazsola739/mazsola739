@@ -11,10 +11,10 @@ export const hu: Strings = {
   profile: {
     name: nameHu,
     role: 'Full-stack fejlesztő',
-    roleNote: 'AI-támogatással',
+    roleNote: 'AI-asszisztált',
     definitions: [
       'Fejlesztő, aki 2020 óta kódol: egy sandboxban írt „Hello, world!”-del kezdte, ma már full-stack appokat épít.',
-      'Valaki, akinek a Claude a mindennapi programozótársa (a GitHub Copilot és a ChatGPT is segít).',
+      'Valaki, akinek Claude a mindennapi programozótársa – vagy ő Claude-é, ezt még nem döntötték el (a GitHub Copilot és a ChatGPT is besegít).',
     ],
     seeAlso: 'unicorn',
   },
@@ -31,15 +31,16 @@ export const hu: Strings = {
       raisinFirst: {
         subtitle:
           'Visszafelé haladunk az időben: elöl a legérettebb mazsola, a végén a zsenge hajtások. Inkább az elejétől néznéd?',
-        bottom:
-          'Ez itt a legelső csíra, innen indult minden. Megnéznéd, hogyan lett belőle mazsola?',
+        bottom: 'Ez itt a legelső csíra, innen indult minden. Fordítsuk meg?',
         label: 'Kezdjük a csírától',
+        bottomLabel: 'Mazsolát alulra',
       },
       noobFirst: {
         subtitle:
           'Előre haladunk az időben: a csírából szőlő lesz, a szőlőből napon aszalt mazsola. Túl lassú?',
-        bottom: 'Ez a legfrissebb termés, és még mindig érik. Inkább a legérettebbel kezdenéd?',
+        bottom: 'Ez a legfrissebb termés, és még mindig érik. Fordítsuk meg?',
         label: 'Mazsolát előre',
+        bottomLabel: 'Csírát alulra',
       },
     },
   },
@@ -55,8 +56,8 @@ export const hu: Strings = {
   },
   contact: {
     button: 'Kapcsolat',
-    title: 'Írj nekem',
-    intro: 'Küldj egy üzenetet, és válaszolok.',
+    title: 'Csak egy üzenetnyire vagyok',
+    intro: 'Írd meg, mi jár a fejedben, a válaszom már készülődik.',
     close: 'Bezárás',
     name: 'Név',
     email: 'E-mail',
@@ -66,7 +67,7 @@ export const hu: Strings = {
     sent: 'Köszönöm! Úton van az üzeneted, hamarosan válaszolok.',
     error: 'Sajnos nem sikerült elküldeni az üzenetet. Kérlek, próbáld újra egy kicsit később.',
     privacy:
-      'Az üzeneted a Web3Formson keresztül érkezik a postafiókomba. A nevedet és az e-mail-címedet csak arra használom, hogy válaszoljak.',
+      'Az üzeneted a Web3Formson át érkezik hozzám. A nevedet és az e-mail-címedet csak a válaszhoz használom.',
   },
   // The footer stays in English, like the names of the tools in it.
   footer: en.footer,

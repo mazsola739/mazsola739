@@ -19,8 +19,8 @@ export type Strings = {
     count: (n: number) => string
     comingSoon: string
     order: {
-      raisinFirst: { subtitle: string; bottom: string; label: string }
-      noobFirst: { subtitle: string; bottom: string; label: string }
+      raisinFirst: { subtitle: string; bottom: string; label: string; bottomLabel: string }
+      noobFirst: { subtitle: string; bottom: string; label: string; bottomLabel: string }
     }
   }
   card: {
@@ -69,11 +69,13 @@ export const en: Strings = {
           'Aged to perfection on top, fresh sprouts at the bottom. Fancy the origin story instead?',
         bottom: 'Back at the seed, where it all began. Watch it grow the other way round?',
         label: 'Rewind to the seed',
+        bottomLabel: 'Rewind to the seed',
       },
       noobFirst: {
         subtitle: 'Watch it grow, from a tiny seed to a wrinkly raisin. Too slow for you?',
         bottom: 'Still growing, with no end in sight. Rather start with the ripest?',
         label: 'Skip to the raisin',
+        bottomLabel: 'Skip to the raisin',
       },
     },
   },

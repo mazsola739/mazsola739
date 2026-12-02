@@ -10,25 +10,26 @@ export const levelsHu: Record<number, Omit<Level, 'id'>> = {
     title: 'Noob',
     tagline: 'Hello, world!',
     description:
-      'Az első lépéseim: HTML, CSS és JavaScript, az első tanfolyami házi feladataim és az első React-appom, mindez már Gitben.',
+      'A kezdetek: HTML, CSS és JavaScript. Megküzdöttem az első házi feladataimmal, elkészült az első Git-repóm, és az első React-appomon próbálgattam a szárnyaimat.',
   },
   2: {
     title: 'Junior',
-    tagline: 'Nálam működik.',
+    // The two "works on my machine" lines stay in English, as developers say them.
+    tagline: 'It works on my machine.',
     description:
-      'A junior éveim: React-, Angular- és Node.js-tanfolyamok, egy betanuló feladat, egy ügyfélprojekt, egy hackathonos nevezés és egy állásjelentkezés házi feladata. Közben jött a TypeScript, a Redux, a React Router, az Express és a Docker, Scrum-sprintek egy agilis csapatban, és a Git minden áldott nap.',
+      'Az első lépéseim programozóként: React-, Angular- és Node.js-tanfolyamokon tanultam, és jöttek a kihívások is, egy ramp-up és egy projekt. Mivel szeretem a kihívásokat, egy hackathonra is beneveztem, és egy interjúfeladatot is megoldottam. Közben rám ragadt a TypeScript, a Redux, a React Router, az Express és a Docker, egy agilis csapatban sprintről sprintre haladtunk, a Git pedig a mindennapjaim része lett.',
   },
   3: {
     title: 'Medior',
-    tagline: 'Nálad is működik.',
+    tagline: 'It works on your machine too.',
     description:
-      'Egyre jobban kinyíltam a világ felé: egy app egy mentorprogramból, egy teljes programozóverseny megoldva, és olyan eszközök, amiket mások telepítenek (egy npm-csomag, egy VS Code-bővítmény és egy Windows-háttérkép). Új a szerszámosládámban: a Tailwind CSS, az Emotion, a Formik, egy npm-en kiadott CLI TypeScript-típusokkal, a Yarn, valamint a Prettier, az ESLint és a Husky, hogy rendben maradjon a kód.',
+      'A következő lépés: egyre jobban kinyíltam a világ felé. Egy mentorprogramban a saját tudásomat is igyekeztem továbbadni, és mindenféle érdekes dolgot kipróbáltam: végigoldottam egy teljes programozóversenyt, és olyan eszközöket írtam, amiket mások telepítenek (egy npm-csomagot, egy VS Code-bővítményt és egy Windows-háttérképet). Közben különböző hobbiprojekteken kezdtem dolgozni. Új a szerszámosládámban: a Tailwind CSS, az Emotion, a Formik, a Yarn, egy npm-en kiadott CLI TypeScript-típusokkal, valamint a Prettier, az ESLint és a Husky, hogy rendben maradjon a kód.',
   },
   4: {
     title: 'Mazsola',
     tagline: 'Szenior, napon tökéletesre aszalva.',
     description:
-      "Játékrendszerek Rust maggal és rengeteg teszttel: valós idejű többjátékos játék saját szerverrel, és 51 böngészős játék botok ellen. Itt tanultam meg a Rustot az Axummal és a Tokióval, a MobX-et, a Playwrightot, a Vite-ot, a Vitestet és a Bunt, a Prettier és az ESLint helyett a Biome-ra váltottam, és saját fejlesztőeszközöket írtam a Rika's One Night Ultimate Game-hez.",
+      "Komplexebb programok, összetettebb logikai megoldások, és közben barátkozni kezdtem az AI-jal: egy valós idejű többjátékos játék saját szerverrel, és 51 böngészős játék botok ellen. Az AI segítségével tanultam meg a Rustot az Axummal és a Tokióval, a MobX-et, a Playwrightot, a Vite-ot, a Vitestet és a Bunt, és a Prettier meg az ESLint helyett a Biome-ra váltottam. Amire a legbüszkébb vagyok: a saját kis fejlesztőkörnyezetem a Rika's One Night Ultimate Game-hez, amit én találtam ki, és az AI-jal közösen építettem fel.",
   },
 }
 

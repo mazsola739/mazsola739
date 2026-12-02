@@ -1,4 +1,5 @@
 import { type CSSProperties, type ReactNode, useLayoutEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { levelsHu, projectDescriptionsHu } from '../data/projects.hu.ts'
 import { type Level, levels, type Project, projects } from '../data/projects.ts'
 import { type Language, useLanguage, useStrings } from '../i18n/language.tsx'
@@ -60,26 +61,28 @@ const localProject = (project: Project, language: Language): Project =>
 
 /**
  * The switch with its text. `stop` is the line's colour where the button sits: the line runs
- * into it, and its border takes that colour; `scroll` jumps back to the top of the projects (for
- * the bottom switch, which would otherwise leave the visitor at the far end of the new order).
+ * into it, and its border takes that colour. `atBottom` is the switch at the end of the line: it
+ * has its own words, and the page stays where it is, so the visitor is still at the bottom, now
+ * at the other end of the story.
  */
 function OrderSwitch({
   order,
   onChange,
   text,
   stop,
-  scroll,
+  atBottom,
   className = '',
 }: {
   order: Order
   onChange: (order: Order) => void
   text: string
   stop: string
-  scroll?: boolean
+  atBottom?: boolean
   className?: string
 }) {
   const { icon, next } = ORDERS[order]
-  const { label } = useOrderTexts(order)
+  const texts = useOrderTexts(order)
+  const label = atBottom ? texts.bottomLabel : texts.label
   return (
     <div className={`flex items-center gap-3 md:gap-x-3 ${className}`}>
       <button
@@ -89,10 +92,14 @@ function OrderSwitch({
         title={label}
         className="relative grid h-8 w-12 shrink-0 cursor-pointer place-items-center rounded-full border-2 border-(--stop) bg-card text-lg text-ink ring-4 ring-page transition-colors hover:border-accent hover:text-accent"
         style={{ '--stop': stop } as CSSProperties}
-        onClick={() => {
-          onChange(next)
-          // A jump, not a smooth scroll: gliding up the whole page would only be a blur.
-          if (scroll) document.getElementById('projects')?.scrollIntoView({ behavior: 'instant' })
+        onClick={(event) => {
+          if (!atBottom) return onChange(next)
+          // The levels above swap places, so the button would move: the page follows it, and the
+          // button stays under the visitor's finger.
+          const button = event.currentTarget
+          const before = button.getBoundingClientRect().top
+          flushSync(() => onChange(next))
+          window.scrollBy({ top: button.getBoundingClientRect().top - before, behavior: 'instant' })
         }}
       >
         {icon}
@@ -298,7 +305,7 @@ export function Projects() {
           onChange={setOrder}
           text={bottom}
           stop={endColor}
-          scroll
+          atBottom
         />
       </div>
     </Section>
