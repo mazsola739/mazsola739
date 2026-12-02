@@ -30,17 +30,17 @@ export const hu: Strings = {
     order: {
       raisinFirst: {
         subtitle:
-          'Visszafelé haladunk az időben: elöl a legérettebb mazsola, a végén a zsenge hajtások. Inkább az elejétől néznéd?',
-        bottom: 'Ez itt a legelső csíra, innen indult minden. Fordítsuk meg?',
-        label: 'Kezdjük a csírától!',
+          'Visszafelé haladunk az időben: a mostani projektjeimtől lépésről lépésre jutunk vissza az első próbálkozásokig. Túl gyors?',
+        bottom: 'Lent vagyunk a gyökereknél, innen nőtt ki minden. Érési sorrendben jobban esne?',
+        label: 'Csírát előre!',
         bottomLabel: 'Mazsolát a végére!',
       },
       noobFirst: {
         subtitle:
-          'Előre haladunk az időben: a csírából szőlő lesz, a szőlőből napon aszalt mazsola. Túl lassú?',
-        bottom: 'Itt már minden beérett, de a szüret még javában tart. Fordítsuk meg?',
+          'Előre haladunk az időben: évről évre követheted, hogyan bővült a tudásom. Túl lassú?',
+        bottom: 'Itt tartok ma, de a történetnek még nincs vége. Visszafelé is elmeséljem?',
         label: 'Mazsolát előre!',
-        bottomLabel: 'Zárjon a csíra!',
+        bottomLabel: 'Csírát hátra!',
       },
     },
   },

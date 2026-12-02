@@ -23,29 +23,29 @@ export const levelsHu: Record<number, Omit<Level, 'id'>> = {
     title: 'Medior',
     tagline: 'It works on your machine too.',
     description:
-      'A következő lépés: egyre jobban kinyíltam a világ felé. Egy mentorprogramban a saját tudásomat is igyekeztem továbbadni, és mindenféle érdekes dolgot kipróbáltam: megoldottam egy programozóverseny összes feladatát, írtam egy npm-csomagot, amely rendet tesz a JSON-fájlokban, és egy VS Code-bővítményt, hogy a saját színeimben lássam a kódot. Kíváncsiságból még egy Windows-háttérképet is készítettem. Közben különböző hobbiprojekteken kezdtem dolgozni. Megismertem a Tailwind CSS-t, az Emotiont, a Formikot és a Yarnt, a kód rendben tartásához pedig a Prettiert, az ESLintet és a Huskyt.',
+      'A következő lépés: egyre jobban kinyíltam a világ felé. Egy mentorprogramban a saját tudásomat is igyekeztem továbbadni, és mindenféle érdekes dolgot kipróbáltam: megoldottam egy programozóverseny összes feladatát, írtam egy npm-csomagot, amely rendet tesz a JSON-fájlokban, és egy VS Code-bővítményt, hogy a saját színeimben lássam a kódot. Kíváncsiságból még egy Windows-háttérképet is készítettem. A hobbiprojektjeim száma is szépen gyarapodott. Megismertem a Tailwind CSS-t, az Emotiont, a Formikot és a Yarnt, a kód rendben tartásához pedig a Prettiert, az ESLintet és a Huskyt.',
   },
   4: {
     title: 'Mazsola',
     tagline: 'Szenior, napon tökéletesre aszalva.',
     description:
-      "Komplexebb programok, összetettebb logikai megoldások, és közben barátkozni kezdtem az AI-jal: így született meg a Rika's One Night Ultimate Game, egy valós idejű többjátékos játék saját szerverrel. Az AI segítségével tanultam meg a Rustot az Axummal és a Tokióval, a MobX-et, a Playwrightot, a Vite-ot, a Vitestet és a Bunt, és a Prettier meg az ESLint helyett a Biome-ra váltottam. Amire a legbüszkébb vagyok: a saját kis fejlesztőkörnyezetem a játékhoz, amit én találtam ki, és az AI-jal közösen építettem fel.",
+      "Komplexebb programok, összetettebb logikai megoldások, és egy új csapattárs, az AI, akivel hamar összebarátkoztunk. Így született meg a Rika's One Night Ultimate Game, egy valós idejű többjátékos játék saját szerverrel. Az AI segítségével tanultam meg a Rustot az Axummal és a Tokióval, a MobX-et, a Playwrightot, a Vite-ot, a Vitestet és a Bunt, és a Prettier meg az ESLint helyett a Biome-ra váltottam. Amire a legbüszkébb vagyok: a saját kis fejlesztőkörnyezetem a játékhoz, amit én találtam ki, és az AI-jal közösen építettem fel.",
   },
 }
 
 export const projectDescriptionsHu: Record<string, string> = {
   Matchmaker:
-    'Az első kódom, a saját „Hello, world!”-öm: egy szerelemkalkulátor, egy játék nyomán, amit az iskolában papíron játszottunk. Beírsz két nevet, megszámolja bennük az I LOVE YOU betűit, és soronként összeadja a számjegyeket, amíg egy szerelemszázalék marad. 2020-ban írtam CodePenen, 2026-ban felújítottam.',
+    'Mindenki „Hello, world!”-del kezd, én valami mást mutatok. Gyerekkorunkban a lányokkal játszottunk egy játékot: felírtuk egy fiú és egy lány nevét, egy bizonyos szisztéma szerint összeadtuk a betűket, és kijött, hány százalékig szerelmesek egymásba. Ebből lett az első kódom: beírsz két nevet, megszámolja bennük az I LOVE YOU betűit, és soronként összeadja a számjegyeket, amíg ki nem jön a szerelemszázalék.',
   'Rika Ipsum':
-    'Halandzsaszöveg-generátor 13 ízben, a Loremtől a Superherón és a Meow-n át a Palindrome-ig, a Pirate- és a Meme Ipsumig. Bekezdést, mondatot, szót vagy karaktert gyárt, kérésre emojikkal és <p> tagekkel. Egyetlen HTML-fájl, build és függőségek nélkül; 2026-ban felfrissítve.',
+    'Annyi projektnek kell töltelékszöveg, hogy nem akartam mindenhova lorem ipsumot tenni, ezért készítettem el a Rika Ipsumot, egy halandzsaszöveg-generátort. Bekezdést, mondatot, szót vagy karaktert gyárt, kérésre emojikkal és <p> tagekkel.',
   Rikatas:
-    'A Codewars-házim a Junior Front-End Online Programból: 173 katából 169-et oldottam meg JavaScriptben, és oldalt is csináltam hozzájuk. Kereshetsz név vagy metódus szerint, szűrhetsz kyu szerint, elolvashatod a feladatot és a megoldásomat, és megnézheted, melyik metódusokat használtam a legtöbbet.',
+    'A Codewarson megoldott házi feladataim JavaScriptben. Összegyűjtöttem őket egy oldalra, szűrési lehetőségekkel: név, metódus vagy kyu szerint is kereshetsz, elolvashatod a feladatot és a megoldásomat, és megnézheted, melyik metódusokat használtam a legtöbbet.',
   'Front-end Lab':
-    'A házi feladataim a Front-end Labről, az első fejlesztői állásom előtti tanfolyamról: 15 feladat a HTML alapjaitól a History API-s routingig. Egyszerű kezdő megoldások sima HTML-ben, CSS-ben, Bootstrapben és JavaScriptben, 2026-ban kicsinosítva.',
+    'Az első hivatalos képzésem házi feladatai: amikor egy junior front-end tanfolyamra jelentkeztem, ez volt a feladatsor. Itt egy helyen megtalálod mindet, a HTML-től a CSS-en át a JavaScriptig.',
   'Rika Cheat Sheets':
-    'Amit a noob napjaimban megszerettem vagy végre megértettem, 2021-től mind ide került. 2026-ban saját oldallá nőtt, angolul és magyarul: kézzel rajzolt puskák, 167 JavaScript-snippet, egy kipipálható roadmap és 50 fejlesztési elv poszter-mémekkel.',
+    'Hasznos snippetek, fejlesztési elvek és egy roadmap, amin a saját fejlődésemet is látni akartam. A kezdetektől gyűjtöttem őket, most pedig saját oldalt kaptak, hogy vizuálisan is jól átlátható legyen, és a mai napig bővül új dolgokkal.',
   "Rika's Skill Visualizer":
-    'Az első React-appom. Mindig szerettem a vizuális áttekintéseket, és eszembe jutott: mi lenne, ha a tudásomat úgy lehetne látni, mint egy fát az ágaival? Illessz be egy skill-listát JSON-ként, és gondolattérképet rajzol belőle, minden skillt 0-tól 8 csillagig értékelve. A 2026-os skilljeimmel nyit, három térképen (front end, back end és minden más), mellettük a 2021 júniusi térképeimmel.',
+    'A legeslegelső React-appom. Mindig szerettem a vizuális megjelenítéseket, innen jött az ötlet: mi lenne, ha a megtanult skilljeimet úgy lehetne látni, mint egy családfát az ágaival? Illessz be egy skill-listát JSON-ként, és fába rendezi őket, minden skillt 0-tól 8 csillagig értékelve. A 2026-os skilljeimmel nyit, három fán (front end, back end és minden más), mellettük a 2021 júniusiakkal.',
   'React Fundamentals':
     'A házim egy 2021-es React Fundamentals tanfolyamról: egy kurzus-app, ami hétről hétre nőtt, a komponensektől és a routingtól a Reduxig és a tesztekig. 2026-ban felújítottam, olyan egyszerűen, ahogy a tanfolyam kérte, a feladatlapok wireframe-jeinek kinézetével, saját backenddel, ami a böngészőben is fut.',
   'Angular Fundamentals':

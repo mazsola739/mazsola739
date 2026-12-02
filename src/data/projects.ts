@@ -106,17 +106,6 @@ export const projects: Project[] = [
     image: rikaIpsum,
   },
   {
-    title: 'Rikatas',
-    level: 1,
-    year: '2021',
-    description:
-      'My Codewars homework from the Junior Front-End Online Program: 169 of 173 katas solved in JavaScript, and a site to browse them. Search by name or by method, filter by kyu, read the task and my solution, and see which methods I used the most.',
-    tags: ['JavaScript', 'HTML', 'CSS', 'Codewars', 'Kata samurai 侍'],
-    live: 'https://mazsola739.github.io/rikatas/',
-    repo: 'https://github.com/mazsola739/rikatas',
-    image: rikatas,
-  },
-  {
     title: 'Front-end Lab',
     level: 1,
     year: '2021',
@@ -129,12 +118,23 @@ export const projects: Project[] = [
     image: frontEndLab,
   },
   {
+    title: 'Rikatas',
+    level: 1,
+    year: '2021',
+    description:
+      'My Codewars homework from the Junior Front-End Online Program: 169 of 173 katas solved in JavaScript, and a site to browse them. Search by name or by method, filter by kyu, read the task and my solution, and see which methods I used the most.',
+    tags: ['JavaScript', 'HTML', 'CSS', 'Codewars', 'Kata samurai 侍'],
+    live: 'https://mazsola739.github.io/rikatas/',
+    repo: 'https://github.com/mazsola739/rikatas',
+    image: rikatas,
+  },
+  {
     title: 'Rika Cheat Sheets',
     level: 1,
     year: '2021',
     description:
       'Whatever I liked or finally understood in my noob days went in here, from 2021 on. In 2026 it grew into a site of its own, in English and Hungarian: hand-drawn cheat sheets, 167 JavaScript snippets, a roadmap to tick off and 50 development principles with poster memes.',
-    tags: ['HTML', 'CSS', 'JavaScript'],
+    tags: ['HTML', 'CSS', 'JavaScript', 'Cheat sheet'],
     live: 'https://mazsola739.github.io/rika-cheat-sheets/',
     repo: 'https://github.com/mazsola739/rika-cheat-sheets',
     image: rikaCheatSheets,

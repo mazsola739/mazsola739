@@ -72,7 +72,7 @@ export const en: Strings = {
         bottomLabel: 'Rewind to the seed',
       },
       noobFirst: {
-        subtitle: 'Watch it grow, from a tiny seed to a wrinkly raisin. Too slow for you?',
+        subtitle: 'Forward in time, year by year, watching what I know grow. Too slow for you?',
         bottom: 'Still growing, with no end in sight. Rather start with the ripest?',
         label: 'Skip to the raisin',
         bottomLabel: 'Skip to the raisin',
