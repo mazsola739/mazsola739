@@ -31,16 +31,16 @@ export const hu: Strings = {
       raisinFirst: {
         subtitle:
           'Visszafelé haladunk az időben: a mostani projektjeimtől lépésről lépésre jutunk vissza az első próbálkozásokig. Túl gyors?',
-        bottom: 'Lent vagyunk a gyökereknél, innen nőtt ki minden. Érési sorrendben jobban esne?',
-        label: 'Csírát előre!',
-        bottomLabel: 'Mazsolát a végére!',
+        bottom: 'Lent vagyunk a gyökereknél, innen nőtt ki minden. Innen meséljem tovább?',
+        label: 'Vissza a kezdetekhez!',
+        bottomLabel: 'Időrendben, kérem!',
       },
       noobFirst: {
         subtitle:
           'Előre haladunk az időben: évről évre követheted, hogyan bővült a tudásom. Túl lassú?',
         bottom: 'Itt tartok ma, de a történetnek még nincs vége. Visszafelé is elmeséljem?',
-        label: 'Mazsolát előre!',
-        bottomLabel: 'Csírát hátra!',
+        label: 'Ugorjunk a végére!',
+        bottomLabel: 'Tekerjük vissza!',
       },
     },
   },

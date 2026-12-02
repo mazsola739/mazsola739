@@ -35,35 +35,35 @@ export const levelsHu: Record<number, Omit<Level, 'id'>> = {
 
 export const projectDescriptionsHu: Record<string, string> = {
   Matchmaker:
-    'Mindenki „Hello, world!”-del kezd, én valami mást mutatok. Gyerekkorunkban a lányokkal játszottunk egy játékot: felírtuk egy fiú és egy lány nevét, egy bizonyos szisztéma szerint összeadtuk a betűket, és kijött, hány százalékig szerelmesek egymásba. Ebből lett az első kódom: beírsz két nevet, megszámolja bennük az I LOVE YOU betűit, és soronként összeadja a számjegyeket, amíg ki nem jön a szerelemszázalék.',
+    '„Hello, world!” Mindenki ezzel kezd, én valami mást mutatok. Gyerekkorunkban a lányokkal játszottunk egy játékot: felírtuk egy fiú és egy lány nevét, egy bizonyos szisztéma szerint összeadtuk a betűket, és kijött, hány százalékig szerelmesek egymásba. Ebből lett az első kódom: beírsz két nevet, megszámolja bennük az I LOVE YOU betűit, és soronként összeadja a számjegyeket, amíg ki nem jön a szerelemszázalék.',
   'Rika Ipsum':
-    'Annyi projektnek kell töltelékszöveg, hogy nem akartam mindenhova lorem ipsumot tenni, ezért készítettem el a Rika Ipsumot, egy halandzsaszöveg-generátort. Bekezdést, mondatot, szót vagy karaktert gyárt, kérésre emojikkal és <p> tagekkel.',
+    'Annyi projektnek kell töltelékszöveg, innen jött az ötlet: ne kelljen mindenhova lorem ipsumot tenni. Ezért készítettem egy saját halandzsaszöveg-generátort, a Rika Ipsumot. Bekezdést, mondatot, szót vagy karaktert gyárt, kérésre emojikkal és <p> tagekkel.',
   Rikatas:
-    'A Codewarson megoldott házi feladataim JavaScriptben. Összegyűjtöttem őket egy oldalra, szűrési lehetőségekkel: név, metódus vagy kyu szerint is kereshetsz, elolvashatod a feladatot és a megoldásomat, és megnézheted, melyik metódusokat használtam a legtöbbet.',
+    'A Codewarson megoldott katáim JavaScriptben, egy kereshető oldalon: név, metódus vagy kyu szerint is szűrhetsz, elolvashatod a feladatot és a megoldásomat, és megnézheted, melyik metódusokat használtam a legtöbbet.',
   'Front-end Lab':
-    'Az első hivatalos képzésem házi feladatai: amikor egy junior front-end tanfolyamra jelentkeztem, ez volt a feladatsor. Itt egy helyen megtalálod mindet, a HTML-től a CSS-en át a JavaScriptig.',
+    'Az első junior front-end tanfolyamom házi feladatai. Egy csokorba gyűjtöttem mindet, a HTML-től a CSS-en át a JavaScriptig, és ezeket mutatja ez az oldal.',
   'Rika Cheat Sheets':
-    'Hasznos snippetek, fejlesztési elvek és egy roadmap, amin a saját fejlődésemet is látni akartam. A kezdetektől gyűjtöttem őket, most pedig saját oldalt kaptak, hogy vizuálisan is jól átlátható legyen, és a mai napig bővül új dolgokkal.',
+    'Hasznos snippetek, fejlesztési elvek és egy roadmap, amin a saját fejlődésemet is látni akartam. Az első naptól gyűjtögettem őket, és egy idő után annyi lett, hogy saját oldalt kaptak. Így vizuálisan is jól átláthatók, és a mai napig bővülnek új dolgokkal.',
   "Rika's Skill Visualizer":
-    'A legeslegelső React-appom. Mindig szerettem a vizuális megjelenítéseket, innen jött az ötlet: mi lenne, ha a megtanult skilljeimet úgy lehetne látni, mint egy családfát az ágaival? Illessz be egy skill-listát JSON-ként, és fába rendezi őket, minden skillt 0-tól 8 csillagig értékelve. A 2026-os skilljeimmel nyit, három fán (front end, back end és minden más), mellettük a 2021 júniusiakkal.',
+    'A legeslegelső React-projektem. Mindig szerettem a vizuális megjelenítést, ezért eszembe jutott: mi lenne, ha a megtanult skilljeimet úgy lehetne látni, mint egy családfát az ágaival? Illessz be egy skill-listát JSON-ként, és fába rendezi őket, minden skillt 0-tól 8 csillagig értékelve.',
   'React Fundamentals':
-    'A házim egy 2021-es React Fundamentals tanfolyamról: egy kurzus-app, ami hétről hétre nőtt, a komponensektől és a routingtól a Reduxig és a tesztekig. 2026-ban felújítottam, olyan egyszerűen, ahogy a tanfolyam kérte, a feladatlapok wireframe-jeinek kinézetével, saját backenddel, ami a böngészőben is fut.',
+    'Egy React Fundamentals tanfolyam házi feladata: egy kurzus-app, ami hétről hétre nőtt, a komponensektől és a routingtól a Reduxig és a tesztekig.',
   'Angular Fundamentals':
-    'A házim egy 2021-es Angular Fundamentals tanfolyamról: egy kurzus-app űrlapokkal, routinggal, service-ekkel és NgRx store-ral. Az Angularral sosem lettünk barátok, és a régi kód is elveszett, ezért 2026-ban újraírtam a feladatlapokból, a tanfolyam Figma-tervének kinézetével, ugyanazon a backenden, mint a React-verziót.',
+    'Kíváncsiságból ugyanazt a kurzus-appot, amit Reactben megírtam, Angularban is elkészítettem, űrlapokkal, routinggal, service-ekkel és NgRx store-ral. Sajnos az Angular és én nem lettünk barátok.',
   RikaBuild:
-    'Ügyfélprojekt a junior éveimből: mobilapp építkezéseknek, anyag- és gépbérlés rendeléséhez és a szállítások rögzítéséhez. A kódja az ügyfélnél maradt, ezért 2026-ban nulláról, emlékezetből újraépítettem, saját dizájnnal, kívánságtekercsek, céhek és paktumok meséjeként.',
+    'Az első junior munkám: mobilapp építkezéseknek, anyag- és gépbérlés rendeléséhez és a szállítások rögzítéséhez. Hogy meg tudjam mutatni, min dolgoztam, újraépítettem saját dizájnnal és egy kitalált céggel. A legelső feladatom a landing page volt, és arra mindig is nagyon büszke voltam.',
   'Project Ramp-up':
-    'A betanuló feladatom az első junior fejlesztői projektem előtt, két hét alatt készült 2022-ben: böngésző a JSONPlaceholder API posztjaihoz, albumaihoz, fotóihoz, felhasználóihoz és teendőihez. 2026-ban befejeztem, ami nyitva maradt, az akkori eszközökkel (React, React Query, Axios, Sass), csak a Create React Appről Vite-ra költöztettem.',
+    'Mielőtt junior fejlesztőként elkezdtem dolgozni, meg kellett mutatnom az ügyfélnek, mit tudok: ez volt a ramp-up feladatom. Böngésző a JSONPlaceholder API posztjaihoz, albumaihoz, fotóihoz, felhasználóihoz és teendőihez, React Queryvel, Axiosszal és Sass-szal. Egyetlen változás történt azóta: a Create React Appről Vite-ra költöztettem.',
   'Node.js Mentoring':
-    'A házi feladataim egy 2023-as Node.js mentorprogramból: hét modul, egy REPL-parancstól és a saját EventEmitteremtől a streameken, a teszteken, egy REST API-n és egy Express-szolgáltatáson át a PostgreSQL-ig és a MikroORM-ig. A nagy része egyenesen a böngészőben fut.',
+    'Hét modul egy Node.js mentorprogramból: egy REPL-parancstól és a saját EventEmitteremtől a streameken, a teszteken, egy REST API-n és egy Express-szolgáltatáson át a PostgreSQL-ig és a MikroORM-ig.',
   'Next.js Blog':
-    'Egy junior front-end állásjelentkezés házi feladata: reszponzív blog Figma-tervből, lapozható posztokkal egy mock API-ból, részletoldalakkal, címkékkel, olvasási idővel, RSS-feeddel és világos / sötét témával. Statikus export, így a GitHub Pagesen is fut.',
+    'Ezt a blogot egy projektre való jelentkezéskor kellett elkészítenem: reszponzív blog Figma-tervből, lapozható posztokkal egy mock API-ból, részletoldalakkal, címkékkel, olvasási idővel, RSS-feeddel és világos / sötét témával. Statikus export, így a GitHub Pagesen is fut.',
   'Maze Escape Solver':
-    'A nevezésem a DT Maze Challenge hackathonra: beolvas egy 17×17-es labirintust XML-ként, és A* kereséssel megtalálja a kijáratig vezető legkevesebb lépést, csapdakioldást és kerületforgatást. 450 véletlen labirintuson tesztelve; az oldalon interaktívan visszajátszhatók a megoldások.',
+    'Imádom a fejtörőket, így amikor megjelent a DT Maze Challenge felhívása, azonnal jelentkeztem. A programom beolvas egy 17×17-es labirintust, és A* kereséssel megkeresi a kijáratig vezető legrövidebb utat. Helyezést nem értem el vele, de minden percét élveztem, és az oldalon a megoldásai interaktívan visszajátszhatók.',
   Rikaflix:
-    'Streamingoldal-stílusú film- és sorozatböngésző 600+ címmel: keresés, műfajszűrők, rendezés, lapozás, részletoldal és hozzáadás / szerkesztés / törlés. Egy React-mentorprogram házijaként indult, és teljesen a böngészőben fut, szerver nélkül.',
+    'Egy haladó React-tanfolyam házi feladatából nőtt ki: streamingoldal-stílusú film- és sorozatböngésző Express-backenddel, amelyben a REST API minden mozdulata benne van, a címek lekérésétől a felvételen és a szerkesztésen át a törlésig (GET, POST, PUT, DELETE). Az élő oldalon a böngészőben fut, szerver nélkül.',
   'json-tabifier':
-    'Nyílt forráskódú npm-csomag, az elmúlt évben több mint 35 000 letöltéssel: egy CLI, ami a package.json és más JSON-fájlok értékeit szép oszlopba rendezi, egyetlen érték megváltoztatása nélkül. Nulla függőség, --check mód a CI-hoz és élő játszótér.',
+    'Nyílt forráskódú npm-csomag, több mint 35 000 letöltéssel: egy CLI, ami a package.json és más JSON-fájlok értékeit szép oszlopba rendezi, egyetlen érték megváltoztatása nélkül. Nulla függőség, --check mód a CI-hoz és élő játszótér.',
   'Rika Unicorn Theme':
     'VS Code-bővítmény négy színtémával és 71 fájl- és mappaikonnal: virágok, pillangók, csillagok, és egy unikornis a README-fájloknak. Minden színt egyetlen unikornisos képből vettem, és a kódszínek átmennek a WCAG kontrasztellenőrzésen.',
   Rikatrix:

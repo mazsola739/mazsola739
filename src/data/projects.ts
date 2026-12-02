@@ -36,6 +36,8 @@ export type Project = {
   year: string
   description: string
   tags: string[]
+  /** A little joke about the project, after the tags: a pill in bold, so it stands out from them. */
+  fun?: string
   /** Live demo, e.g. a GitHub Pages URL. */
   live?: string
   /** Source code – only link public repos, private ones give visitors a 404. */
@@ -89,7 +91,8 @@ export const projects: Project[] = [
     year: '2020',
     description:
       'My very first code, my own "Hello, world!": a love calculator, inspired by a game we played on paper at school. Type in two names, it counts the letters of I LOVE YOU in them and adds the digits row by row until a love percentage is left. Written on CodePen in 2020, renovated in 2026.',
-    tags: ['HTML', 'CSS', 'JavaScript', 'Hello, world!'],
+    tags: ['HTML', 'CSS', 'JavaScript'],
+    fun: 'Hello, world!',
     live: 'https://mazsola739.github.io/rika-hello-world/',
     repo: 'https://github.com/mazsola739/rika-hello-world',
     image: matchmaker,
@@ -100,7 +103,8 @@ export const projects: Project[] = [
     year: '2021',
     description:
       'A nonsense text generator with 13 flavours of ipsum, from Lorem, Superhero and Meow to Palindrome, Pirate and Meme Ipsum. It makes paragraphs, sentences, words or characters, with optional emojis and <p> tags. One HTML file, no build, no dependencies; refreshed in 2026.',
-    tags: ['HTML', 'CSS', 'JavaScript', 'Lorem ipsum'],
+    tags: ['HTML', 'CSS', 'JavaScript'],
+    fun: 'Lorem ipsum',
     live: 'https://mazsola739.github.io/rika-ipsum/',
     repo: 'https://github.com/mazsola739/rika-ipsum',
     image: rikaIpsum,
@@ -111,7 +115,8 @@ export const projects: Project[] = [
     year: '2021',
     description:
       'My homework from Front-end Lab, the course before my first developer job: 15 tasks from HTML basics to routing with the History API. Simple beginner solutions in plain HTML, CSS, Bootstrap and JavaScript, tidied up in 2026.',
-    tags: ['HTML', 'CSS', 'SCSS', 'Bootstrap', 'JavaScript', 'ESLint', 'Git', 'Noob'],
+    tags: ['HTML', 'CSS', 'SCSS', 'Bootstrap', 'JavaScript', 'ESLint', 'Git'],
+    fun: 'Noob',
     live: 'https://mazsola739.github.io/rika-fl-hu1/',
     repo: 'https://github.com/mazsola739/rika-fl-hu1',
     gitlab: 'https://gitlab.com/mazsola739',
@@ -123,7 +128,8 @@ export const projects: Project[] = [
     year: '2021',
     description:
       'My Codewars homework from the Junior Front-End Online Program: 169 of 173 katas solved in JavaScript, and a site to browse them. Search by name or by method, filter by kyu, read the task and my solution, and see which methods I used the most.',
-    tags: ['JavaScript', 'HTML', 'CSS', 'Codewars', 'Kata samurai 侍'],
+    tags: ['JavaScript', 'HTML', 'CSS', 'Codewars'],
+    fun: 'Kata samurai 侍',
     live: 'https://mazsola739.github.io/rikatas/',
     repo: 'https://github.com/mazsola739/rikatas',
     image: rikatas,
@@ -134,7 +140,8 @@ export const projects: Project[] = [
     year: '2021',
     description:
       'Whatever I liked or finally understood in my noob days went in here, from 2021 on. In 2026 it grew into a site of its own, in English and Hungarian: hand-drawn cheat sheets, 167 JavaScript snippets, a roadmap to tick off and 50 development principles with poster memes.',
-    tags: ['HTML', 'CSS', 'JavaScript', 'Cheat sheet'],
+    tags: ['HTML', 'CSS', 'JavaScript'],
+    fun: 'Cheat sheet',
     live: 'https://mazsola739.github.io/rika-cheat-sheets/',
     repo: 'https://github.com/mazsola739/rika-cheat-sheets',
     image: rikaCheatSheets,
@@ -145,7 +152,8 @@ export const projects: Project[] = [
     year: '2021',
     description:
       "My first React app. I've always liked visual overviews, so I wondered: what if my knowledge could be seen like a tree and its branches? Paste a list of skills as JSON and it draws a mind map, every skill rated from 0 to 8 stars. It opens with my 2026 skills in three maps, front end, back end and the rest, with my June 2021 maps next to them.",
-    tags: ['React', 'JavaScript', 'CSS', 'PlantUML', 'Git', 'Self-rated ⭐'],
+    tags: ['React', 'JavaScript', 'CSS', 'PlantUML', 'Git'],
+    fun: 'Self-rated ⭐',
     live: 'https://mazsola739.github.io/skill-visualizer/',
     repo: 'https://github.com/mazsola739/skill-visualizer',
     image: skillVisualizer,
@@ -156,7 +164,8 @@ export const projects: Project[] = [
     year: '2021',
     description:
       'My homework from a React Fundamentals course in 2021: a courses app that grew week by week, from components and routing to Redux and tests. Renovated in 2026 as simple as the course asked, in the look of the wireframes in its task sheets, with a backend of my own that also runs in the browser.',
-    tags: ['React', 'JavaScript', 'Redux', 'React Router', 'CSS', 'Hodor'],
+    tags: ['React', 'JavaScript', 'Redux', 'React Router', 'CSS'],
+    fun: 'Hodor',
     live: 'https://mazsola739.github.io/rika-react-fundamentals/',
     repo: 'https://github.com/mazsola739/rika-react-fundamentals',
     gitlab: 'https://gitlab.com/mazsola739',
@@ -168,7 +177,8 @@ export const projects: Project[] = [
     year: '2021',
     description:
       "My homework from an Angular Fundamentals course in 2021: a courses app with forms, routing, services and an NgRx store. Angular and I never became friends, and the old code got lost, so in 2026 I wrote it again from the task sheets, in the look of the course's Figma design, on the same backend as my React version.",
-    tags: ['Angular', 'TypeScript', 'NgRx', 'RxJS', 'SCSS', 'Not my taste'],
+    tags: ['Angular', 'TypeScript', 'NgRx', 'RxJS', 'SCSS'],
+    fun: 'Not my taste',
     live: 'https://mazsola739.github.io/rika-angular-fundamentals/',
     repo: 'https://github.com/mazsola739/rika-angular-fundamentals',
     gitlab: 'https://gitlab.com/mazsola739',
@@ -180,7 +190,8 @@ export const projects: Project[] = [
     year: '2022',
     description:
       'My ramp-up task before my first project as a junior developer, built in two weeks in 2022: a browser for the posts, albums, photos, users and todos of the JSONPlaceholder API. In 2026 I finished what was left open, with the tools of that time (React, React Query, Axios, Sass), only moved from Create React App to Vite.',
-    tags: ['React', 'TypeScript', 'React Query', 'Axios', 'Sass', 'REST API', 'Meow'],
+    tags: ['React', 'TypeScript', 'React Query', 'Axios', 'Sass', 'REST API'],
+    fun: 'Meow',
     live: 'https://mazsola739.github.io/project-rampup/',
     repo: 'https://github.com/mazsola739/project-rampup',
     image: projectRampup,
@@ -191,7 +202,8 @@ export const projects: Project[] = [
     year: '2021–2022',
     description:
       'A client project from my junior years: a mobile app for construction sites to order materials and plant hire and to record deliveries. Its code stays with the client, so in 2026 I rebuilt it from scratch, from memory, with my own design, as a fairy tale of wish scrolls, guilds and pacts.',
-    tags: ['React', 'TypeScript', 'React Router', 'CSS Modules', 'Once upon a site'],
+    tags: ['React', 'TypeScript', 'React Router', 'CSS Modules'],
+    fun: 'Once upon a site',
     live: 'https://mazsola739.github.io/rika-build/',
     repo: 'https://github.com/mazsola739/rika-build',
     image: rikaBuild,
@@ -202,7 +214,8 @@ export const projects: Project[] = [
     year: '2023',
     description:
       'My home tasks from a Node.js mentoring program in 2023: seven modules, from a REPL command and my own EventEmitter to streams, tests, a REST API, an Express service and PostgreSQL with MikroORM. Most of it runs right in the browser.',
-    tags: ['Node.js', 'TypeScript', 'Express', 'PostgreSQL', 'MikroORM', 'Jest', 'Teapot'],
+    tags: ['Node.js', 'TypeScript', 'Express', 'PostgreSQL', 'MikroORM', 'Jest'],
+    fun: 'Teapot',
     live: 'https://mazsola739.github.io/rika-nodejs/',
     repo: 'https://github.com/mazsola739/rika-nodejs',
     gitlab: 'https://gitlab.com/mazsola739',
@@ -235,7 +248,7 @@ export const projects: Project[] = [
     level: 3,
     year: '2024',
     description:
-      'A streaming-site-style movie and TV show browser with 600+ titles: search, genre filters, sorting, paging, a detail page and add / edit / delete. It started as the home task of a React mentoring program and runs fully in the browser, without a server.',
+      'A streaming-site-style movie and TV show browser with 600+ titles: search, genre filters, sorting, paging, a detail page and add / edit / delete. It grew out of the home task of an advanced React course and runs fully in the browser, without a server.',
     tags: ['React', 'TypeScript', 'Redux Toolkit', 'RTK Query', 'Emotion', 'Formik'],
     live: 'https://mazsola739.github.io/rikaflix/',
     repo: 'https://github.com/mazsola739/rikaflix',
