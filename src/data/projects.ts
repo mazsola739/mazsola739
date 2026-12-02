@@ -79,7 +79,7 @@ export const levels: Level[] = [
     title: 'Raisin',
     tagline: 'Senior, sun-dried to perfection.',
     description:
-      "More complex programs, trickier logic, and a new teammate: AI, and we soon became friends. That is how Rika's One Night Ultimate Game was born, a real-time multiplayer game with its own server. With AI's help I learned Rust with Axum and Tokio, MobX, Playwright, Vite, Vitest and Bun, and switched from Prettier and ESLint to Biome. What I'm proudest of: my own little dev environment for the game, which I came up with and built together with AI.",
+      "More complex programs, trickier logic, and a new teammate, AI, who quickly became a friend. That is how Rika's One Night Ultimate Game was born, a real-time multiplayer game with its own server. With AI's help I learned Rust with Axum and Tokio, MobX, Playwright, Vite, Vitest and Bun, and switched from Prettier and ESLint to Biome. What I'm proudest of: my own little dev environment for the game, which I came up with and built together with AI.",
   },
 ]
 
@@ -90,7 +90,7 @@ export const projects: Project[] = [
     level: 1,
     year: '2020',
     description:
-      '"Hello, world!" Everyone starts with that; I wanted to show something else. As kids we played a love-calculating game, and that became my first code.',
+      '"Hello, world!" Everyone starts with that; I wanted to show something else. As kids we played a paper love-calculator game, and that became my first code.',
     tags: ['HTML', 'CSS', 'JavaScript'],
     fun: 'Hello, world!',
     live: 'https://mazsola739.github.io/rika-hello-world/',
@@ -284,7 +284,7 @@ export const projects: Project[] = [
     level: 3,
     year: '2026',
     description:
-      "I'm quite a geek and I love The Matrix, so I wanted to see if I could make the famous code rain, just in girlier colours. It became an animated Windows wallpaper for Lively, in pink, lavender and ice blue.",
+      "I'm quite a geek and I love The Matrix, so I wanted to see if I could make the famous code rain, just in a softer, prettier palette. It became an animated Windows wallpaper for Lively, in pink, lavender and ice blue.",
     tags: ['React', 'TypeScript', 'Canvas', 'Vite', 'Lively Wallpaper', 'GitHub Actions'],
     fun: 'Matrix',
     live: 'https://mazsola739.github.io/rikatrix/',
