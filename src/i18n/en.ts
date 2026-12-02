@@ -65,17 +65,16 @@ export const en: Strings = {
     comingSoon: 'Projects for this level are coming soon.',
     order: {
       raisinFirst: {
-        subtitle:
-          'Aged to perfection on top, fresh sprouts at the bottom. Fancy the origin story instead?',
-        bottom: 'Back at the seed, where it all began. Watch it grow the other way round?',
-        label: 'Rewind to the seed',
-        bottomLabel: 'Rewind to the seed',
+        subtitle: 'Going back in time, from my latest projects to my first attempts. Too fast?',
+        bottom: 'Down at the roots, where everything grew from. Shall I tell it in order?',
+        label: 'Start at the beginning!',
+        bottomLabel: 'Let the story begin!',
       },
       noobFirst: {
-        subtitle: 'Forward in time, year by year, watching what I know grow. Too slow for you?',
-        bottom: 'Still growing, with no end in sight. Rather start with the ripest?',
-        label: 'Skip to the raisin',
-        bottomLabel: 'Skip to the raisin',
+        subtitle: 'Forward in time: follow year by year how what I know grew. Too slow?',
+        bottom: "This is where I am today, but the story isn't over yet. Newest first?",
+        label: 'Skip to the end!',
+        bottomLabel: 'Rewind!',
       },
     },
   },
@@ -91,8 +90,8 @@ export const en: Strings = {
   },
   contact: {
     button: 'Contact me',
-    title: 'Get in touch',
-    intro: "Write me a message and I'll write back.",
+    title: 'Just a message away',
+    intro: "Tell me what's on your mind, my reply is already getting ready.",
     close: 'Close',
     name: 'Name',
     email: 'E-mail',
@@ -102,7 +101,7 @@ export const en: Strings = {
     sent: "Thank you! Your message is on its way, I'll write back soon.",
     error: "Sorry, the message couldn't be sent. Please try again a bit later.",
     privacy:
-      'Your message reaches my inbox through Web3Forms. I only use your name and e-mail address to write back to you.',
+      'Your message reaches me through Web3Forms. I only use your name and e-mail address to reply.',
   },
   footer: {
     codingSince: (year) => `Coding since ${year}`,

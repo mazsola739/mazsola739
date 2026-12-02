@@ -58,28 +58,28 @@ export const levels: Level[] = [
     title: 'Noob',
     tagline: 'Hello, world!',
     description:
-      'First steps: HTML, CSS and JavaScript, my first course homework and my first React app, all kept in Git.',
+      'The beginning: HTML, CSS and JavaScript. I wrestled with my first homework, made my first Git repo, and tried my wings on my first React app.',
   },
   {
     id: 2,
     title: 'Junior',
     tagline: 'It works on my machine.',
     description:
-      "My junior years: courses in React, Angular and Node.js, a ramp-up task, a client project, a hackathon entry and a job application's home task. Along the way came TypeScript, Redux, React Router, Express and Docker, Scrum sprints in an Agile team, and Git every day.",
+      'My first steps as a programmer: I learned on React, Angular and Node.js courses, and the challenges came too, a ramp-up and a project. Since I love a challenge, I entered a hackathon and solved an interview task as well. Along the way TypeScript, Redux, React Router, Express and Docker stuck with me, we moved sprint by sprint in an Agile team, and Git became part of my everyday life.',
   },
   {
     id: 3,
     title: 'Medior',
     tagline: 'It works on your machine too.',
     description:
-      'I opened up more and more to the world: an app from a mentoring program, a whole coding competition solved, and tools other people install (an npm package, a VS Code extension and a Windows wallpaper). New in my toolbox: Tailwind CSS, Emotion, Formik, Yarn, and Prettier, ESLint and Husky to keep the code tidy.',
+      'The next step: I opened up more and more to the world. In a mentoring program I tried to pass on what I know, and I gave all sorts of interesting things a go: I solved every task of a coding competition, wrote an npm package that tidies up JSON files, and a VS Code extension so I can see my code in my own colours. Out of curiosity I even made a Windows wallpaper. My hobby projects kept piling up, too. I got to know Tailwind CSS, Emotion, Formik and Yarn, and Prettier, ESLint and Husky to keep the code tidy.',
   },
   {
     id: 4,
     title: 'Raisin',
     tagline: 'Senior, sun-dried to perfection.',
     description:
-      "Game systems with a Rust core and lots of tests: Rika's One Night Ultimate Game, real-time multiplayer with its own server. Here I learned Rust with Axum and Tokio, MobX, Playwright, Vite, Vitest and Bun, switched to Biome in place of Prettier and ESLint, and built my own dev tools for it.",
+      "More complex programs, trickier logic, and a new teammate: AI, and we soon became friends. That is how Rika's One Night Ultimate Game was born, a real-time multiplayer game with its own server. With AI's help I learned Rust with Axum and Tokio, MobX, Playwright, Vite, Vitest and Bun, and switched from Prettier and ESLint to Biome. What I'm proudest of: my own little dev environment for the game, which I came up with and built together with AI.",
   },
 ]
 
@@ -90,7 +90,7 @@ export const projects: Project[] = [
     level: 1,
     year: '2020',
     description:
-      'My very first code, my own "Hello, world!": a love calculator, inspired by a game we played on paper at school. Type in two names, it counts the letters of I LOVE YOU in them and adds the digits row by row until a love percentage is left. Written on CodePen in 2020, renovated in 2026.',
+      '"Hello, world!" Everyone starts with that; I wanted to show something else. As kids we played a love-calculating game, and that became my first code.',
     tags: ['HTML', 'CSS', 'JavaScript'],
     fun: 'Hello, world!',
     live: 'https://mazsola739.github.io/rika-hello-world/',
@@ -102,7 +102,7 @@ export const projects: Project[] = [
     level: 1,
     year: '2021',
     description:
-      'A nonsense text generator with 13 flavours of ipsum, from Lorem, Superhero and Meow to Palindrome, Pirate and Meme Ipsum. It makes paragraphs, sentences, words or characters, with optional emojis and <p> tags. One HTML file, no build, no dependencies; refreshed in 2026.',
+      'So many projects need lorem ipsum that it gave me an idea: I made my own nonsense text generator, Rika Ipsum. It makes paragraphs, sentences, words or characters, with optional emojis and <p> tags.',
     tags: ['HTML', 'CSS', 'JavaScript'],
     fun: 'Lorem ipsum',
     live: 'https://mazsola739.github.io/rika-ipsum/',
@@ -114,7 +114,7 @@ export const projects: Project[] = [
     level: 1,
     year: '2021',
     description:
-      'My homework from Front-end Lab, the course before my first developer job: 15 tasks from HTML basics to routing with the History API. Simple beginner solutions in plain HTML, CSS, Bootstrap and JavaScript, tidied up in 2026.',
+      'The homework from my first junior front-end course, gathered in one bunch: everything from HTML through CSS to JavaScript, on one page.',
     tags: ['HTML', 'CSS', 'SCSS', 'Bootstrap', 'JavaScript', 'ESLint', 'Git'],
     fun: 'Noob',
     live: 'https://mazsola739.github.io/rika-fl-hu1/',
@@ -127,7 +127,7 @@ export const projects: Project[] = [
     level: 1,
     year: '2021',
     description:
-      'My Codewars homework from the Junior Front-End Online Program: 169 of 173 katas solved in JavaScript, and a site to browse them. Search by name or by method, filter by kyu, read the task and my solution, and see which methods I used the most.',
+      'On Codewars I became a bit of a ninja: I solved katas in JavaScript, and now anyone can look at my solutions. Search them by name, method or kyu.',
     tags: ['JavaScript', 'HTML', 'CSS', 'Codewars'],
     fun: 'Kata samurai 侍',
     live: 'https://mazsola739.github.io/rikatas/',
@@ -139,7 +139,7 @@ export const projects: Project[] = [
     level: 1,
     year: '2021',
     description:
-      'Whatever I liked or finally understood in my noob days went in here, from 2021 on. In 2026 it grew into a site of its own: hand-drawn cheat sheets, 167 JavaScript snippets, a roadmap to tick off and 50 development principles with poster memes.',
+      'Useful snippets, development principles and a roadmap where I wanted to see my own progress. I collected them from day one, and after a while there were so many that they got a site of their own. That way they are easy to take in at a glance, and new things keep being added.',
     tags: ['HTML', 'CSS', 'JavaScript'],
     fun: 'Cheat sheet',
     live: 'https://mazsola739.github.io/rika-cheat-sheets/',
@@ -151,7 +151,7 @@ export const projects: Project[] = [
     level: 1,
     year: '2021',
     description:
-      "My first React app. I've always liked visual overviews, so I wondered: what if my knowledge could be seen like a tree and its branches? Paste a list of skills as JSON and it draws a mind map, every skill rated from 0 to 8 stars. It opens with my 2026 skills in three maps, front end, back end and the rest, with my June 2021 maps next to them.",
+      "My very first React project. I've always liked seeing things as a picture, so I wondered: what if the skills I've learned could be drawn like a tree with its branches?",
     tags: ['React', 'JavaScript', 'CSS', 'PlantUML', 'Git'],
     fun: 'Self-rated ⭐',
     live: 'https://mazsola739.github.io/skill-visualizer/',
@@ -163,7 +163,7 @@ export const projects: Project[] = [
     level: 2,
     year: '2021',
     description:
-      'My homework from a React Fundamentals course in 2021: a courses app that grew week by week, from components and routing to Redux and tests. Renovated in 2026 as simple as the course asked, in the look of the wireframes in its task sheets, with a backend of my own that also runs in the browser.',
+      'The homework of a React Fundamentals course: a courses app that grew week by week, from components and routing to Redux and tests.',
     tags: ['React', 'JavaScript', 'Redux', 'React Router', 'CSS'],
     fun: 'Hodor',
     live: 'https://mazsola739.github.io/rika-react-fundamentals/',
@@ -176,7 +176,7 @@ export const projects: Project[] = [
     level: 2,
     year: '2021',
     description:
-      "My homework from an Angular Fundamentals course in 2021: a courses app with forms, routing, services and an NgRx store. Angular and I never became friends, and the old code got lost, so in 2026 I wrote it again from the task sheets, in the look of the course's Figma design, on the same backend as my React version.",
+      'Out of curiosity, I built the same courses app I had written in React in Angular too, with forms, routing, services and an NgRx store. Sadly, Angular and I never became friends.',
     tags: ['Angular', 'TypeScript', 'NgRx', 'RxJS', 'SCSS'],
     fun: 'Not my taste',
     live: 'https://mazsola739.github.io/rika-angular-fundamentals/',
@@ -189,7 +189,7 @@ export const projects: Project[] = [
     level: 2,
     year: '2022',
     description:
-      'My ramp-up task before my first project as a junior developer, built in two weeks in 2022: a browser for the posts, albums, photos, users and todos of the JSONPlaceholder API. In 2026 I finished what was left open, with the tools of that time (React, React Query, Axios, Sass), only moved from Create React App to Vite.',
+      'As a junior developer I had to show the client what I could do: this was my ramp-up task. A browser for the posts, albums, photos, users and todos of the JSONPlaceholder API, with React Query, Axios and Sass.',
     tags: ['React', 'TypeScript', 'React Query', 'Axios', 'Sass', 'REST API'],
     fun: 'Meow',
     live: 'https://mazsola739.github.io/project-rampup/',
@@ -201,7 +201,7 @@ export const projects: Project[] = [
     level: 2,
     year: '2021–2022',
     description:
-      'A client project from my junior years: a mobile app for construction sites to order materials and plant hire and to record deliveries. Its code stays with the client, so in 2026 I rebuilt it from scratch, from memory, with my own design, as a fairy tale of wish scrolls, guilds and pacts.',
+      "My first junior job: a mobile app for construction sites, to order materials and plant hire and to record deliveries. To show what I worked on, I rebuilt it with my own design and a made-up company. My very first task was the landing page: the client praised it more than once, and I've always been really proud of it.",
     tags: ['React', 'TypeScript', 'React Router', 'CSS Modules'],
     fun: 'Once upon a site',
     live: 'https://mazsola739.github.io/rika-build/',
@@ -213,7 +213,7 @@ export const projects: Project[] = [
     level: 2,
     year: '2023',
     description:
-      'My home tasks from a Node.js mentoring program in 2023: seven modules, from a REPL command and my own EventEmitter to streams, tests, a REST API, an Express service and PostgreSQL with MikroORM. Most of it runs right in the browser.',
+      'Towards the end of my junior years I started thinking T-shaped, so I had a taste of the back end too: in a Node.js mentoring program I practised by writing REST APIs and Express services.',
     tags: ['Node.js', 'TypeScript', 'Express', 'PostgreSQL', 'MikroORM', 'Jest'],
     fun: 'Teapot',
     live: 'https://mazsola739.github.io/rika-nodejs/',
@@ -226,7 +226,7 @@ export const projects: Project[] = [
     level: 2,
     year: '2023',
     description:
-      'The home assignment of a junior front-end job application: a responsive blog built from a Figma design, with paginated posts from a mock API, detail pages, tags, reading time, an RSS feed and a light / dark theme. A static export, so it runs on GitHub Pages.',
+      'I had to build this blog when applying for a project: a responsive blog from a Figma design, with paginated posts from a mock API, detail pages, tags, reading time, an RSS feed and a light / dark theme. A static export, so it runs on GitHub Pages too.',
     tags: ['Next.js', 'React', 'TypeScript', 'SCSS modules'],
     fun: 'Yet another framework',
     live: 'https://mazsola739.github.io/rika-nextjs-blog/',
@@ -238,7 +238,7 @@ export const projects: Project[] = [
     level: 2,
     year: '2024',
     description:
-      'My entry for the DT Maze Challenge hackathon: it reads a 17×17 maze as XML and finds the fewest steps, trap triggers and district rotations to the exit with A* search. Tested on 450 random mazes; the page has an interactive replay of the solutions.',
+      "I love puzzles, so when the DT Maze Challenge call came out, I signed up straight away. My program reads a 17×17 maze and finds the shortest way to the exit with A* search. It didn't win a place, but I enjoyed every minute, and you can replay its solutions on the site.",
     tags: ['TypeScript', 'Node.js', 'Docker'],
     fun: 'Hackathon',
     live: 'https://mazsola739.github.io/rika-hacka/',
@@ -250,7 +250,7 @@ export const projects: Project[] = [
     level: 3,
     year: '2024',
     description:
-      'A streaming-site-style movie and TV show browser with 600+ titles: search, genre filters, sorting, paging, a detail page and add / edit / delete. It grew out of the home task of an advanced React course and runs fully in the browser, without a server.',
+      'It grew out of the homework of an advanced React course: a streaming-site-style movie and TV show browser with an Express back end that covers every move of a REST API, from fetching titles to adding, editing and deleting them (GET, POST, PUT, DELETE). On the live site it runs in the browser, without a server.',
     tags: ['React', 'TypeScript', 'Redux Toolkit', 'RTK Query', 'Emotion', 'Formik'],
     live: 'https://mazsola739.github.io/rikaflix/',
     repo: 'https://github.com/mazsola739/rikaflix',
@@ -261,7 +261,7 @@ export const projects: Project[] = [
     level: 3,
     year: '2025',
     description:
-      'An open-source npm package with over 35,000 downloads in the last year: a CLI that lines up the values of package.json and other JSON files in a neat column, without changing a value. Zero dependencies, a --check mode for CI and a live playground.',
+      'An open-source npm package with over 35,000 downloads: a CLI that lines up the values of package.json and other JSON files in a neat column, without changing a single value. Zero dependencies, a --check mode for CI and a live playground.',
     tags: ['Node.js', 'JavaScript', 'CLI', 'npm'],
     live: 'https://mazsola739.github.io/json-tabifier/',
     repo: 'https://github.com/mazsola739/json-tabifier',
@@ -272,7 +272,7 @@ export const projects: Project[] = [
     level: 3,
     year: '2026',
     description:
-      'A VS Code extension with four colour themes and 71 file and folder icons: flowers, butterflies, stars and a unicorn for README files. Every colour was sampled from one picture of a unicorn, and the code colours pass a WCAG contrast check.',
+      'Lost among the many VS Code themes, I never felt any pack was truly mine, so I created my own colours and my own icons. A VS Code extension with four colour themes and 71 file and folder icons: a true unicorn theme.',
     tags: ['VS Code extension', 'JavaScript', 'SVG'],
     fun: 'Unicorn',
     live: 'https://mazsola739.github.io/rika-unicorn-theme/',
@@ -284,7 +284,7 @@ export const projects: Project[] = [
     level: 3,
     year: '2026',
     description:
-      'An animated Windows wallpaper for Lively: Matrix rain in pink, lavender and ice blue, with glitter, four themes and a mouse spotlight. The original Matrix code was reportedly scanned from sushi cookbooks, so here the rain spells real sushi words in katakana.',
+      "I'm quite a geek and I love The Matrix, so I wanted to see if I could make the famous code rain, just in girlier colours. It became an animated Windows wallpaper for Lively, in pink, lavender and ice blue.",
     tags: ['React', 'TypeScript', 'Canvas', 'Vite', 'Lively Wallpaper', 'GitHub Actions'],
     fun: 'Matrix',
     live: 'https://mazsola739.github.io/rikatrix/',
@@ -296,7 +296,7 @@ export const projects: Project[] = [
     level: 3,
     year: '2026',
     description:
-      "Every published task of CoderGames, Deutsche Telekom IT Solutions' coding competition, from 2020 to 2026: 37 tasks, each with a write-up, a checked solution, a visualisation and a playground. Along the way I found five mistakes in the official material.",
+      'Since I love riddles, I took on the CoderGames tasks afterwards: every task published from 2020 to 2026 is solved, and you can try them yourself on the site.',
     tags: [
       'TypeScript',
       'Node.js',
@@ -316,7 +316,7 @@ export const projects: Project[] = [
     level: 3,
     year: '2025',
     description:
-      'A just-for-fun Macrodata Refinement terminal from Severance: the scary numbers look calm until the cursor comes near, then they swell and tremble. Box them and refine them into five bins. Files and branches from the show, quarterly incentives and its quotes, all drawn on a canvas.',
+      "I'm a TV series addict, and when I saw the strange program the characters work on in Severance, I decided to make my own Macrodata Refinement. Just for fun.",
     tags: ['React', 'TypeScript', 'Canvas', 'Web Audio', 'IndexedDB', 'Tailwind CSS'],
     fun: 'Severance',
     live: 'https://mazsola739.github.io/rika-data-refinement/',
@@ -328,7 +328,7 @@ export const projects: Project[] = [
     level: 4,
     year: '2022–2026',
     description:
-      'My favourite board game, One Night Ultimate Werewolf, on the web: up to 12 players, a narrator in English or Hungarian, robots on the empty seats. I started it alone in 2022, before AI came along; in 2026 I rebuilt it with Claude and a Rust server.',
+      'One of my favourite board games, One Night Ultimate Werewolf and its expansions, made digital, for up to 12 players at once. I started it in 2022 and wrote the code by hand for a long time; in 2026 I finished it with Claude.',
     tags: [
       'Rust',
       'Axum',
@@ -347,7 +347,7 @@ export const projects: Project[] = [
     level: 4,
     year: '2026',
     description:
-      "51 puzzles and party games in the browser, an unofficial fan project inspired by the Netflix show The Devil's Plan: solo puzzles, and bluffing, bidding and hidden-role games against bots. The rules of every game are a seeded Rust module run through WebAssembly, tested with 1,000 random bot games.",
+      'An unofficial fan site inspired by a show on a streaming service. Still a work in progress.',
     tags: ['Rust', 'React', 'TypeScript', 'Vite', 'Bun'],
     live: 'https://mazsola739.github.io/wicked-plan/',
     repo: 'https://github.com/mazsola739/wicked-plan',

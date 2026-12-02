@@ -34,7 +34,7 @@ export const profile: Profile = {
   pronunciation: '/ˈri.kɒ/',
   definitions: [
     'A developer who has been coding since 2020, from a first “Hello, world!” in a sandbox to full-stack apps.',
-    'Someone whose everyday pair programmer is Claude (GitHub Copilot and ChatGPT lend a hand too).',
+    'Someone whose everyday pair programmer is Claude – or is it the other way round? Still undecided. (GitHub Copilot and ChatGPT lend a hand too.)',
   ],
   seeAlso: 'unicorn',
   codingSince: 2020,
