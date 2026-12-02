@@ -57,7 +57,7 @@ export const projectDescriptionsHu: Record<string, string> = {
   'Node.js Mentoring':
     'A junior éveim vége felé T-alakú tudásban kezdtem gondolkodni, ezért belekóstoltam a backendbe is: egy Node.js mentorprogramban REST API-kat és Express-szolgáltatásokat írva gyakoroltam.',
   'Next.js Blog':
-    'Ezt a blogot egy projektre való jelentkezéskor kellett elkészítenem: reszponzív blog Figma-tervből, lapozható posztokkal egy mock API-ból, részletoldalakkal, címkékkel, olvasási idővel, RSS-feeddel és világos / sötét témával. Statikus export, így a GitHub Pagesen is fut.',
+    'Ezt a blogot egy projektre való jelentkezéskor kellett elkészítenem: reszponzív blog Figma-tervből, lapozható posztokkal egy mock API-ból, részletoldalakkal, címkékkel, olvasási idővel és világos / sötét témával. Statikus export, így a GitHub Pagesen is fut.',
   'Maze Escape Solver':
     'Imádom a fejtörőket, így amikor megjelent a DT Maze Challenge felhívása, azonnal jelentkeztem. A programom beolvas egy 17×17-es labirintust, és A* kereséssel megkeresi a kijáratig vezető legrövidebb utat. Helyezést nem értem el vele, de minden percét élveztem, és az oldalon a megoldásai interaktívan visszajátszhatók.',
   Rikaflix:

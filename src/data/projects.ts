@@ -226,7 +226,7 @@ export const projects: Project[] = [
     level: 2,
     year: '2023',
     description:
-      'I had to build this blog when applying for a project: a responsive blog from a Figma design, with paginated posts from a mock API, detail pages, tags, reading time, an RSS feed and a light / dark theme. A static export, so it runs on GitHub Pages too.',
+      'I had to build this blog when applying for a project: a responsive blog from a Figma design, with paginated posts from a mock API, detail pages, tags, reading time and a light / dark theme. A static export, so it runs on GitHub Pages too.',
     tags: ['Next.js', 'React', 'TypeScript', 'SCSS modules'],
     fun: 'Yet another framework',
     live: 'https://mazsola739.github.io/rika-nextjs-blog/',
