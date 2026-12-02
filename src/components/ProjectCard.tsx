@@ -92,7 +92,7 @@ export function ProjectCard({ project }: { project: Project }) {
               {project.fun && (
                 <li
                   data-pill
-                  className="rounded-full px-1.5 py-px text-[0.6rem] font-extrabold pill"
+                  className="rounded-full px-1.5 py-px text-[0.6rem] font-semibold pill"
                 >
                   {project.fun}
                 </li>

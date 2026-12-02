@@ -30,15 +30,15 @@ export const hu: Strings = {
     order: {
       raisinFirst: {
         subtitle:
-          'Visszafelé haladunk az időben: a mostani projektjeimtől lépésről lépésre jutunk vissza az első próbálkozásokig. Túl gyors?',
-        bottom: 'Lent vagyunk a gyökereknél, innen nőtt ki minden. Innen meséljem tovább?',
-        label: 'Vissza a kezdetekhez!',
-        bottomLabel: 'Időrendben, kérem!',
+          'Visszafelé haladunk az időben, a mai projektektől az első próbálkozásokig. Túl gyors?',
+        bottom: 'Lent vagyunk a gyökereknél, innen nőtt ki minden. Mesélhetem időrendben?',
+        label: 'Kezdjük az elején!',
+        bottomLabel: 'Indulhat a mese!',
       },
       noobFirst: {
         subtitle:
           'Előre haladunk az időben: évről évre követheted, hogyan bővült a tudásom. Túl lassú?',
-        bottom: 'Itt tartok ma, de a történetnek még nincs vége. Visszafelé is elmeséljem?',
+        bottom: 'Itt tartok ma, de a történetnek még nincs vége. Jöjjenek elöl a legfrissebbek?',
         label: 'Ugorjunk a végére!',
         bottomLabel: 'Tekerjük vissza!',
       },

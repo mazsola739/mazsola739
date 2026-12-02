@@ -35,27 +35,27 @@ export const levelsHu: Record<number, Omit<Level, 'id'>> = {
 
 export const projectDescriptionsHu: Record<string, string> = {
   Matchmaker:
-    '„Hello, world!” Mindenki ezzel kezd, én valami mást mutatok. Gyerekkorunkban a lányokkal játszottunk egy játékot: felírtuk egy fiú és egy lány nevét, egy bizonyos szisztéma szerint összeadtuk a betűket, és kijött, hány százalékig szerelmesek egymásba. Ebből lett az első kódom: beírsz két nevet, megszámolja bennük az I LOVE YOU betűit, és soronként összeadja a számjegyeket, amíg ki nem jön a szerelemszázalék.',
+    '„Hello, world!” Mindenki ezzel kezd, én valami mást akartam mutatni. Gyerekkoromban játszottunk egy szerelemszámolós játékot, ebből lett az első kódom.',
   'Rika Ipsum':
-    'Annyi projektnek kell töltelékszöveg, innen jött az ötlet: ne kelljen mindenhova lorem ipsumot tenni. Ezért készítettem egy saját halandzsaszöveg-generátort, a Rika Ipsumot. Bekezdést, mondatot, szót vagy karaktert gyárt, kérésre emojikkal és <p> tagekkel.',
+    'Annyi projektnek kell lorem ipsum, innen jött az ötlet: elkészítettem a saját halandzsaszöveg-generátoromat, a Rika Ipsumot. Bekezdést, mondatot, szót vagy karaktert gyárt, kérésre emojikkal és <p> tagekkel.',
   Rikatas:
-    'A Codewarson megoldott katáim JavaScriptben, egy kereshető oldalon: név, metódus vagy kyu szerint is szűrhetsz, elolvashatod a feladatot és a megoldásomat, és megnézheted, melyik metódusokat használtam a legtöbbet.',
+    'A Codewarson kicsit ninja lettem: katákat oldottam meg JavaScriptben, és most bárki megnézheti a megoldásaimat. Név, metódus vagy kyu szerint is kereshetsz köztük.',
   'Front-end Lab':
-    'Az első junior front-end tanfolyamom házi feladatai. Egy csokorba gyűjtöttem mindet, a HTML-től a CSS-en át a JavaScriptig, és ezeket mutatja ez az oldal.',
+    'Az első junior front-end tanfolyamom házi feladatai, egy csokorba gyűjtve: minden a HTML-től a CSS-en át a JavaScriptig, egy oldalon.',
   'Rika Cheat Sheets':
     'Hasznos snippetek, fejlesztési elvek és egy roadmap, amin a saját fejlődésemet is látni akartam. Az első naptól gyűjtögettem őket, és egy idő után annyi lett, hogy saját oldalt kaptak. Így vizuálisan is jól átláthatók, és a mai napig bővülnek új dolgokkal.',
   "Rika's Skill Visualizer":
-    'A legeslegelső React-projektem. Mindig szerettem a vizuális megjelenítést, ezért eszembe jutott: mi lenne, ha a megtanult skilljeimet úgy lehetne látni, mint egy családfát az ágaival? Illessz be egy skill-listát JSON-ként, és fába rendezi őket, minden skillt 0-tól 8 csillagig értékelve.',
+    'A legeslegelső React-projektem. Mindig szerettem, ha valamit képben is láthatok, ezért eszembe jutott: mi lenne, ha a megtanult skilljeim úgy rajzolódnának ki, mint egy fa az ágaival?',
   'React Fundamentals':
     'Egy React Fundamentals tanfolyam házi feladata: egy kurzus-app, ami hétről hétre nőtt, a komponensektől és a routingtól a Reduxig és a tesztekig.',
   'Angular Fundamentals':
     'Kíváncsiságból ugyanazt a kurzus-appot, amit Reactben megírtam, Angularban is elkészítettem, űrlapokkal, routinggal, service-ekkel és NgRx store-ral. Sajnos az Angular és én nem lettünk barátok.',
   RikaBuild:
-    'Az első junior munkám: mobilapp építkezéseknek, anyag- és gépbérlés rendeléséhez és a szállítások rögzítéséhez. Hogy meg tudjam mutatni, min dolgoztam, újraépítettem saját dizájnnal és egy kitalált céggel. A legelső feladatom a landing page volt, és arra mindig is nagyon büszke voltam.',
+    'Az első junior munkám: mobilapp építkezéseknek, anyag- és gépbérlés rendeléséhez és a szállítások rögzítéséhez. Hogy meg tudjam mutatni, min dolgoztam, újraépítettem saját dizájnnal és egy kitalált céggel. A legelső feladatom a landing page volt: az ügyfél többször is megdicsérte, és mindig is nagyon büszke voltam rá.',
   'Project Ramp-up':
-    'Mielőtt junior fejlesztőként elkezdtem dolgozni, meg kellett mutatnom az ügyfélnek, mit tudok: ez volt a ramp-up feladatom. Böngésző a JSONPlaceholder API posztjaihoz, albumaihoz, fotóihoz, felhasználóihoz és teendőihez, React Queryvel, Axiosszal és Sass-szal. Egyetlen változás történt azóta: a Create React Appről Vite-ra költöztettem.',
+    'Junior fejlesztőként meg kellett mutatnom az ügyfélnek, mire vagyok képes: ez volt a ramp-up feladatom. Böngésző a JSONPlaceholder API posztjaihoz, albumaihoz, fotóihoz, felhasználóihoz és teendőihez, React Queryvel, Axiosszal és Sass-szal.',
   'Node.js Mentoring':
-    'Hét modul egy Node.js mentorprogramból: egy REPL-parancstól és a saját EventEmitteremtől a streameken, a teszteken, egy REST API-n és egy Express-szolgáltatáson át a PostgreSQL-ig és a MikroORM-ig.',
+    'A junior éveim vége felé T-alakú tudásban kezdtem gondolkodni, ezért belekóstoltam a backendbe is: egy Node.js mentorprogramban REST API-kat és Express-szolgáltatásokat írva gyakoroltam.',
   'Next.js Blog':
     'Ezt a blogot egy projektre való jelentkezéskor kellett elkészítenem: reszponzív blog Figma-tervből, lapozható posztokkal egy mock API-ból, részletoldalakkal, címkékkel, olvasási idővel, RSS-feeddel és világos / sötét témával. Statikus export, így a GitHub Pagesen is fut.',
   'Maze Escape Solver':

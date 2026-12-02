@@ -228,6 +228,7 @@ export const projects: Project[] = [
     description:
       'The home assignment of a junior front-end job application: a responsive blog built from a Figma design, with paginated posts from a mock API, detail pages, tags, reading time, an RSS feed and a light / dark theme. A static export, so it runs on GitHub Pages.',
     tags: ['Next.js', 'React', 'TypeScript', 'SCSS modules'],
+    fun: 'Yet another framework',
     live: 'https://mazsola739.github.io/rika-nextjs-blog/',
     repo: 'https://github.com/mazsola739/rika-nextjs-blog',
     image: nextjsBlog,
@@ -239,6 +240,7 @@ export const projects: Project[] = [
     description:
       'My entry for the DT Maze Challenge hackathon: it reads a 17×17 maze as XML and finds the fewest steps, trap triggers and district rotations to the exit with A* search. Tested on 450 random mazes; the page has an interactive replay of the solutions.',
     tags: ['TypeScript', 'Node.js', 'Docker'],
+    fun: 'Hackathon',
     live: 'https://mazsola739.github.io/rika-hacka/',
     repo: 'https://github.com/mazsola739/rika-hacka',
     image: mazeEscapeSolver,
