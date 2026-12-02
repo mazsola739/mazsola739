@@ -54,7 +54,7 @@ export const projectDescriptionsHu: Record<string, string> = {
   'Project Ramp-up':
     'A betanuló feladatom az első junior fejlesztői projektem előtt, két hét alatt készült 2022-ben: böngésző a JSONPlaceholder API posztjaihoz, albumaihoz, fotóihoz, felhasználóihoz és teendőihez. 2026-ban befejeztem, ami nyitva maradt, az akkori eszközökkel (React, React Query, Axios, Sass), csak a Create React Appről Vite-ra költöztettem.',
   'Node.js Mentoring':
-    'A házi feladataim egy 2023-as Node.js mentorprogramból: hét modul, egy REPL-parancstól és a saját EventEmitteremtől a streameken és egy REST API-n át egy Express-szolgáltatásig. 2026-ban felújítottam TypeScripttel, Bunnal, SQLite-tal és tesztekkel; a nagy része egyenesen a böngészőben fut.',
+    'A házi feladataim egy 2023-as Node.js mentorprogramból: hét modul, egy REPL-parancstól és a saját EventEmitteremtől a streameken, a teszteken, egy REST API-n és egy Express-szolgáltatáson át a PostgreSQL-ig és a MikroORM-ig. A nagy része egyenesen a böngészőben fut.',
   'Next.js Blog':
     'Egy junior front-end állásjelentkezés házi feladata: reszponzív blog Figma-tervből, lapozható posztokkal egy mock API-ból, részletoldalakkal, címkékkel, olvasási idővel, RSS-feeddel és világos / sötét témával. Statikus export, így a GitHub Pagesen is fut.',
   'Maze Escape Solver':

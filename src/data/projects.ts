@@ -201,8 +201,8 @@ export const projects: Project[] = [
     level: 2,
     year: '2023',
     description:
-      'My home tasks from a Node.js mentoring program in 2023: seven modules, from a REPL command and my own EventEmitter to streams, a REST API and an Express service. Renovated in 2026 with TypeScript, Bun, SQLite and tests; most of it runs right in the browser.',
-    tags: ['Node.js', 'TypeScript', 'Express', 'REST API'],
+      'My home tasks from a Node.js mentoring program in 2023: seven modules, from a REPL command and my own EventEmitter to streams, tests, a REST API, an Express service and PostgreSQL with MikroORM. Most of it runs right in the browser.',
+    tags: ['Node.js', 'TypeScript', 'Express', 'PostgreSQL', 'MikroORM', 'Jest', 'Teapot'],
     live: 'https://mazsola739.github.io/rika-nodejs/',
     repo: 'https://github.com/mazsola739/rika-nodejs',
     gitlab: 'https://gitlab.com/mazsola739',
