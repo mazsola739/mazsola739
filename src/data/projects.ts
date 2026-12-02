@@ -262,15 +262,7 @@ export const projects: Project[] = [
     year: '2025',
     description:
       'An open-source npm package with over 35,000 downloads in the last year: a CLI that lines up the values of package.json and other JSON files in a neat column, without changing a value. Zero dependencies, a --check mode for CI and a live playground.',
-    tags: [
-      'Node.js',
-      'JavaScript',
-      'CLI',
-      'npm',
-      'TypeScript types',
-      'node:test',
-      'GitHub Actions',
-    ],
+    tags: ['Node.js', 'JavaScript', 'CLI', 'npm'],
     live: 'https://mazsola739.github.io/json-tabifier/',
     repo: 'https://github.com/mazsola739/json-tabifier',
     image: jsonTabifier,
@@ -282,6 +274,7 @@ export const projects: Project[] = [
     description:
       'A VS Code extension with four colour themes and 71 file and folder icons: flowers, butterflies, stars and a unicorn for README files. Every colour was sampled from one picture of a unicorn, and the code colours pass a WCAG contrast check.',
     tags: ['VS Code extension', 'JavaScript', 'SVG'],
+    fun: 'Unicorn',
     live: 'https://mazsola739.github.io/rika-unicorn-theme/',
     repo: 'https://github.com/mazsola739/rika-unicorn-theme',
     image: rikaUnicornTheme,
@@ -293,6 +286,7 @@ export const projects: Project[] = [
     description:
       'An animated Windows wallpaper for Lively: Matrix rain in pink, lavender and ice blue, with glitter, four themes and a mouse spotlight. The original Matrix code was reportedly scanned from sushi cookbooks, so here the rain spells real sushi words in katakana.',
     tags: ['React', 'TypeScript', 'Canvas', 'Vite', 'Lively Wallpaper', 'GitHub Actions'],
+    fun: 'Matrix',
     live: 'https://mazsola739.github.io/rikatrix/',
     repo: 'https://github.com/mazsola739/rikatrix',
     image: rikatrix,
@@ -312,6 +306,7 @@ export const projects: Project[] = [
       'Web Workers',
       'Data visualisation',
     ],
+    fun: 'Coder challenge',
     live: 'https://mazsola739.github.io/rika-codergames/',
     repo: 'https://github.com/mazsola739/rika-codergames',
     image: codergames,
@@ -323,6 +318,7 @@ export const projects: Project[] = [
     description:
       'A just-for-fun Macrodata Refinement terminal from Severance: the scary numbers look calm until the cursor comes near, then they swell and tremble. Box them and refine them into five bins. Files and branches from the show, quarterly incentives and its quotes, all drawn on a canvas.',
     tags: ['React', 'TypeScript', 'Canvas', 'Web Audio', 'IndexedDB', 'Tailwind CSS'],
+    fun: 'Severance',
     live: 'https://mazsola739.github.io/rika-data-refinement/',
     repo: 'https://github.com/mazsola739/rika-data-refinement',
     image: rikaDataRefinement,

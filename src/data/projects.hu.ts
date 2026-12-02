@@ -65,17 +65,17 @@ export const projectDescriptionsHu: Record<string, string> = {
   'json-tabifier':
     'Nyílt forráskódú npm-csomag, több mint 35 000 letöltéssel: egy CLI, ami a package.json és más JSON-fájlok értékeit szép oszlopba rendezi, egyetlen érték megváltoztatása nélkül. Nulla függőség, --check mód a CI-hoz és élő játszótér.',
   'Rika Unicorn Theme':
-    'VS Code-bővítmény négy színtémával és 71 fájl- és mappaikonnal: virágok, pillangók, csillagok, és egy unikornis a README-fájloknak. Minden színt egyetlen unikornisos képből vettem, és a kódszínek átmennek a WCAG kontrasztellenőrzésen.',
+    'A VS Code rengeteg témája között elveszve egyik csomagot sem éreztem igazán a magaménak, ezért megalkottam a saját színvilágomat és a saját ikonjaimat. VS Code-bővítmény négy színtémával és 71 fájl- és mappaikonnal: igazi unikornis téma.',
   Rikatrix:
-    'Animált Windows-háttérkép a Livelyhoz: Mátrix-eső rózsaszínben, levendulában és jégkékben, csillámmal, négy témával és az egeret követő reflektorfénnyel. Az eredeti Mátrix-kódot állítólag sushis szakácskönyvekből szkennelték be, így itt az eső igazi sushis szavakat ír ki katakanával.',
+    'Eléggé kocka vagyok, és imádom a Mátrixot, ezért érdekelt, meg tudom-e csinálni a híres kódesőt, csak egy csajosabb színben. Így lett belőle animált Windows-háttérkép a Livelyhoz, rózsaszínben, levendulában és jégkékben.',
   'CoderGames Solutions':
-    'A CoderGames, a Deutsche Telekom IT Solutions programozóversenyének összes kiadott feladata 2020-tól 2026-ig: 37 feladat, mindegyikhez leírás, ellenőrzött megoldás, vizualizáció és játszótér. Közben öt hibát is találtam a hivatalos anyagban.',
+    'Mivel szeretem a rejtvényeket, utólag is nekiálltam a CoderGames feladatainak: 2020-tól 2026-ig az összes kiadott feladat megoldva, és az oldalon te magad is kipróbálhatod őket.',
   'Rika Data Refinement':
-    'Csak a móka kedvéért: a Macrodata Refinement terminál a Végtelen munkaidőből (Severance). A félelmetes számok nyugodtnak tűnnek, amíg a kurzor közel nem ér, akkor megduzzadnak és remegni kezdenek. Jelöld ki és finomítsd őket öt tárolóba. Fájlok és részlegek a sorozatból, negyedéves jutalmak és idézetek, mind canvasra rajzolva.',
+    'Sorozatfüggő vagyok, és amikor a Végtelen munkaidőben (Severance) megláttam azt a fura programot, amin a szereplők dolgoznak, elhatároztam, hogy elkészítem a saját Macrodata Refinementemet. Csak a móka kedvéért.',
   "Rika's One Night Ultimate Game":
-    'A kedvenc társasjátékom, a One Night Ultimate Werewolf a weben: akár 12 játékos, angol vagy magyar narrátor, robotok az üres székeken. 2022-ben egyedül kezdtem, még az AI előtt; 2026-ban újraépítettem Claude-dal és egy Rust-szerverrel.',
+    'Az egyik kedvenc társasjátékom, a One Night Ultimate Werewolf és a kiegészítői digitálisan, akár 12 játékosnak egyszerre. 2022-ben kezdtem el, sokáig kézzel írtam a kódot, 2026-ban pedig Claude-dal fejeztem be.',
   'Wicked Plan':
-    "51 fejtörő és partijáték a böngészőben, nem hivatalos rajongói projekt a Netflix The Devil's Plan című műsora nyomán: egyszemélyes fejtörők, valamint blöffölős, licitálós és rejtett szerepes játékok botok ellen. Minden játék szabályai egy seedelt Rust-modulban vannak, WebAssemblyn át futnak, és 1000 véletlenszerű botjátszmával vannak tesztelve.",
+    'Nem hivatalos rajongói oldal egy streamingen futó műsor nyomán. Még dolgozom rajta.',
 }
 
 // SPDX-FileCopyrightText: 2026 R. Rika
