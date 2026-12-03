@@ -101,7 +101,15 @@ export function ProjectCard({ project }: { project: Project }) {
               </p>
             )}
           </div>
-          <h4 className="text-lg leading-tight font-bold tracking-tight">{project.title}</h4>
+          {/* A closed card says why beside its title, so it is clear why it doesn't open. */}
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <h4 className="text-lg leading-tight font-bold tracking-tight">{project.title}</h4>
+            {closed && (
+              <span className="rounded-full px-2 py-px text-[0.65rem] font-semibold whitespace-nowrap pill">
+                {t.underConstructionLabel}
+              </span>
+            )}
+          </div>
           <p className="text-justify text-[0.95rem] hyphens-auto text-muted lg:text-sm lg:leading-relaxed">
             {project.description}
           </p>
