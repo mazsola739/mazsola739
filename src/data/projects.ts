@@ -135,7 +135,7 @@ export const projects: Project[] = [
     level: 1,
     year: '2021',
     description:
-      'On Codewars I became a bit of a ninja: I solved katas in JavaScript, and now anyone can look at my solutions. Search them by name, method or kyu.',
+      'On Codewars I became a bit of a samurai: I solved katas in JavaScript, and now anyone can look at my solutions. Search them by name, method or kyu.',
     tags: ['JavaScript', 'HTML', 'CSS', 'Codewars'],
     fun: 'Kata samurai 侍',
     live: 'https://mazsola739.github.io/rikatas/',
@@ -259,7 +259,7 @@ export const projects: Project[] = [
     year: '2024',
     description:
       'It grew out of the homework of an advanced React course: a streaming-site-style movie and TV show browser with an Express back end that covers every move of a REST API, from fetching titles to adding, editing and deleting them (GET, POST, PUT, DELETE). On the live site it runs in the browser, without a server.',
-    tags: ['React', 'TypeScript', 'Redux Toolkit', 'RTK Query', 'Emotion', 'Formik'],
+    tags: ['React', 'TypeScript', 'Redux Toolkit', 'Axios', 'Emotion', 'Formik'],
     live: 'https://mazsola739.github.io/rikaflix/',
     repo: 'https://github.com/mazsola739/rikaflix',
     image: rikaflix,
@@ -271,7 +271,6 @@ export const projects: Project[] = [
     description:
       'The React projects I built over the years of mentoring, collected into 50 lessons from first steps to advanced, in English and Hungarian. Under construction: for now only lesson 1 is ready, the other lessons are empty cards.',
     tags: ['React', 'Vite', 'JavaScript', 'GitHub Pages'],
-    fun: 'Under construction',
     live: 'https://mazsola739.github.io/rika-mentoring/',
     repo: 'https://github.com/mazsola739/rika-mentoring',
     image: rikaMentoring,
@@ -284,6 +283,7 @@ export const projects: Project[] = [
     description:
       'An open-source npm package with over 35,000 downloads: a CLI that lines up the values of package.json and other JSON files in a neat column, without changing a single value. Zero dependencies, a --check mode for CI and a live playground.',
     tags: ['Node.js', 'JavaScript', 'CLI', 'npm'],
+    fun: 'OCD relief',
     live: 'https://mazsola739.github.io/json-tabifier/',
     repo: 'https://github.com/mazsola739/json-tabifier',
     image: jsonTabifier,

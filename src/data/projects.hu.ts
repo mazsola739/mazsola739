@@ -39,7 +39,7 @@ export const projectDescriptionsHu: Record<string, string> = {
   'Rika Ipsum':
     'Annyi projektnek kell lorem ipsum, innen jött az ötlet: elkészítettem a saját halandzsaszöveg-generátoromat, a Rika Ipsumot. Bekezdést, mondatot, szót vagy karaktert gyárt, kérésre emojikkal és <p> tagekkel.',
   Rikatas:
-    'A Codewarson kicsit ninja lettem: katákat oldottam meg JavaScriptben, és most bárki megnézheti a megoldásaimat. Név, metódus vagy kyu szerint is kereshetsz köztük.',
+    'A Codewarson kicsit szamuráj lettem: katákat oldottam meg JavaScriptben, és most bárki megnézheti a megoldásaimat. Név, metódus vagy kyu szerint is kereshetsz köztük.',
   'Front-end Lab':
     'Az első junior front-end tanfolyamom házi feladatai, egy csokorba gyűjtve: minden a HTML-től a CSS-en át a JavaScriptig, egy oldalon.',
   'Rika Cheat Sheets':
