@@ -375,6 +375,7 @@ export const projects: Project[] = [
     // The code button is ready: uncomment once the repo is public.
     // repo: 'https://github.com/mazsola739/rika-stupido',
     image: rikaStupido,
+    underConstruction: true,
   },
   {
     title: 'No Pressure',
