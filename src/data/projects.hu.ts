@@ -62,6 +62,8 @@ export const projectDescriptionsHu: Record<string, string> = {
     'Imádom a fejtörőket, így amikor megjelent a DT Maze Challenge felhívása, azonnal jelentkeztem. A programom beolvas egy 17×17-es labirintust, és A* kereséssel megkeresi a kijáratig vezető legrövidebb utat. Helyezést nem értem el vele, de minden percét élveztem, és az oldalon a megoldásai interaktívan visszajátszhatók.',
   Rikaflix:
     'Egy haladó React-tanfolyam házi feladatából nőtt ki: streamingoldal-stílusú film- és sorozatböngésző Express-backenddel, amelyben a REST API minden mozdulata benne van, a címek lekérésétől a felvételen és a szerkesztésen át a törlésig (GET, POST, PUT, DELETE). Az élő oldalon a böngészőben fut, szerver nélkül.',
+  'Rika Mentoring':
+    'A mentorálás évei alatt épített React-projektjeim, 50 leckébe rendezve az első lépésektől a haladóig, magyarul és angolul. Még épül: egyelőre csak az 1. lecke kész, a többi kártya üres.',
   'json-tabifier':
     'Nyílt forráskódú npm-csomag, több mint 35 000 letöltéssel: egy CLI, ami a package.json és más JSON-fájlok értékeit szép oszlopba rendezi, egyetlen érték megváltoztatása nélkül. Nulla függőség, --check mód a CI-hoz és élő játszótér.',
   'Rika Unicorn Theme':

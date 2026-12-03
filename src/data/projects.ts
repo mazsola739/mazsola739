@@ -12,6 +12,7 @@ import rikaBuild from '../assets/projects/rika-build.webp'
 import rikaCheatSheets from '../assets/projects/rika-cheat-sheets.webp'
 import rikaDataRefinement from '../assets/projects/rika-data-refinement.webp'
 import rikaIpsum from '../assets/projects/rika-ipsum.webp'
+import rikaMentoring from '../assets/projects/rika-mentoring.webp'
 import rikaOnug from '../assets/projects/rika-onug.webp'
 import rikaUnicornTheme from '../assets/projects/rika-unicorn-theme.webp'
 import rikaflix from '../assets/projects/rikaflix.webp'
@@ -255,6 +256,18 @@ export const projects: Project[] = [
     live: 'https://mazsola739.github.io/rikaflix/',
     repo: 'https://github.com/mazsola739/rikaflix',
     image: rikaflix,
+  },
+  {
+    title: 'Rika Mentoring',
+    level: 3,
+    year: '2023–2026',
+    description:
+      "The React projects I built over the years of mentoring, collected into 50 lessons from first steps to advanced, in English and Hungarian. Under construction: for now only lesson 1 is ready, the other lessons are empty cards.",
+    tags: ['React', 'Vite', 'JavaScript', 'GitHub Pages'],
+    fun: 'Under construction',
+    live: 'https://mazsola739.github.io/rika-mentoring/',
+    repo: 'https://github.com/mazsola739/rika-mentoring',
+    image: rikaMentoring,
   },
   {
     title: 'json-tabifier',
