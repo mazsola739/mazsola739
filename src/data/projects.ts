@@ -262,7 +262,7 @@ export const projects: Project[] = [
     level: 3,
     year: '2023–2026',
     description:
-      "The React projects I built over the years of mentoring, collected into 50 lessons from first steps to advanced, in English and Hungarian. Under construction: for now only lesson 1 is ready, the other lessons are empty cards.",
+      'The React projects I built over the years of mentoring, collected into 50 lessons from first steps to advanced, in English and Hungarian. Under construction: for now only lesson 1 is ready, the other lessons are empty cards.',
     tags: ['React', 'Vite', 'JavaScript', 'GitHub Pages'],
     fun: 'Under construction',
     live: 'https://mazsola739.github.io/rika-mentoring/',
