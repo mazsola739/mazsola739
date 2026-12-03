@@ -53,6 +53,7 @@ export const hu: Strings = {
     gitlabTitle: 'Kód a GitLabon',
     gitlabOf: (title) => `${title} – kód a GitLabon`,
     technologies: 'Technológiák',
+    underConstruction: 'Még épül, hamarosan nyílik',
   },
   contact: {
     button: 'Kapcsolat',

@@ -47,6 +47,11 @@ export type Project = {
   gitlab?: string
   /** Screenshot: put it in src/assets/projects/ and import it here. */
   image?: string
+  /**
+   * Still being built: the card is a little greyer and its links don't open. The links stay
+   * filled in, so opening the card again only takes removing this line.
+   */
+  underConstruction?: boolean
 }
 
 /**
@@ -268,6 +273,7 @@ export const projects: Project[] = [
     live: 'https://mazsola739.github.io/rika-mentoring/',
     repo: 'https://github.com/mazsola739/rika-mentoring',
     image: rikaMentoring,
+    underConstruction: true,
   },
   {
     title: 'json-tabifier',
@@ -365,6 +371,7 @@ export const projects: Project[] = [
     live: 'https://mazsola739.github.io/wicked-plan/',
     repo: 'https://github.com/mazsola739/wicked-plan',
     image: wickedPlan,
+    underConstruction: true,
   },
 ]
 

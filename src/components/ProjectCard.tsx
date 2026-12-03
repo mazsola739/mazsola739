@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { Project } from '../data/projects.ts'
 import { useStrings } from '../i18n/language.tsx'
 import { cardButton } from './button.ts'
@@ -13,14 +14,49 @@ const aboveCover = 'relative z-1'
  *
  * The screenshot on top, below it the year and the links on one row, then the title, the whole
  * description and the tags. Cards side by side in a row are the same height.
+ *
+ * A card under construction is a little greyer and doesn't open: its buttons stay, but as plain
+ * icons with a "coming soon" title, and the card has no cover link.
  */
 export function ProjectCard({ project }: { project: Project }) {
   const main = project.live ? 'live' : 'repo'
   const t = useStrings().card
+  const closed = project.underConstruction === true
+  /** A link button, or while the card is closed, the same button greyed out and not clickable. */
+  const link = (href: string, className: string, title: string, label: string, icon: ReactNode) =>
+    closed ? (
+      <span
+        className={`${className} ${aboveCover} cursor-not-allowed opacity-50`}
+        title={t.underConstruction}
+        aria-disabled="true"
+      >
+        {icon}
+        <span className="sr-only">
+          {label} – {t.underConstruction}
+        </span>
+      </span>
+    ) : (
+      <a
+        className={`${className} ${aboveCover}`}
+        href={href}
+        target="_blank"
+        rel="noreferrer"
+        title={title}
+      >
+        {icon}
+        <span className="sr-only">{label}</span>
+      </a>
+    )
   return (
     // On phones the cards sit in a swipeable row (see Projects): fixed width, snapping into place.
     <div className="relative flex w-[min(85%,22rem)] shrink-0 snap-start md:w-auto">
-      <article className="relative flex flex-1 cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-card transition-[scale,border-color,box-shadow] duration-200 hover:border-accent/60 hover:shadow-lg hover:shadow-ink/10 active:scale-[0.98] motion-reduce:transition-none">
+      <article
+        className={`relative flex flex-1 flex-col overflow-hidden rounded-2xl border border-line bg-card ${
+          closed
+            ? 'opacity-70 grayscale-[60%]'
+            : 'cursor-pointer transition-[scale,border-color,box-shadow] duration-200 hover:border-accent/60 hover:shadow-lg hover:shadow-ink/10 active:scale-[0.98] motion-reduce:transition-none'
+        }`}
+      >
         {project.image && (
           <div className="overflow-hidden border-b border-line">
             <img
@@ -38,42 +74,30 @@ export function ProjectCard({ project }: { project: Project }) {
             <p className="text-xs font-semibold text-muted">{project.year}</p>
             {(project.live || project.repo || project.gitlab) && (
               <p className="flex shrink-0 gap-2">
-                {project.live && (
-                  <a
-                    className={`${cardButton.primary} ${aboveCover}`}
-                    href={project.live}
-                    target="_blank"
-                    rel="noreferrer"
-                    title={t.liveTitle}
-                  >
-                    <GlobeIcon />
-                    <span className="sr-only">{t.liveOf(project.title)}</span>
-                  </a>
-                )}
-                {project.repo && (
-                  <a
-                    className={`${main === 'repo' ? cardButton.primary : cardButton.secondary} ${aboveCover}`}
-                    href={project.repo}
-                    target="_blank"
-                    rel="noreferrer"
-                    title={t.codeTitle}
-                  >
-                    <GitHubIcon />
-                    <span className="sr-only">{t.codeOf(project.title)}</span>
-                  </a>
-                )}
-                {project.gitlab && (
-                  <a
-                    className={`${cardButton.secondary} ${aboveCover}`}
-                    href={project.gitlab}
-                    target="_blank"
-                    rel="noreferrer"
-                    title={t.gitlabTitle}
-                  >
-                    <GitLabIcon />
-                    <span className="sr-only">{t.gitlabOf(project.title)}</span>
-                  </a>
-                )}
+                {project.live &&
+                  link(
+                    project.live,
+                    cardButton.primary,
+                    t.liveTitle,
+                    t.liveOf(project.title),
+                    <GlobeIcon />,
+                  )}
+                {project.repo &&
+                  link(
+                    project.repo,
+                    main === 'repo' ? cardButton.primary : cardButton.secondary,
+                    t.codeTitle,
+                    t.codeOf(project.title),
+                    <GitHubIcon />,
+                  )}
+                {project.gitlab &&
+                  link(
+                    project.gitlab,
+                    cardButton.secondary,
+                    t.gitlabTitle,
+                    t.gitlabOf(project.title),
+                    <GitLabIcon />,
+                  )}
               </p>
             )}
           </div>
@@ -103,15 +127,17 @@ export function ProjectCard({ project }: { project: Project }) {
         {/* Clicking anywhere else on the card opens the main link too. This cover is a link of
             its own, hidden from screen readers and the keyboard (the buttons are there), so
             hovering the card doesn't light up the button. */}
-        {/* biome-ignore lint/a11y/useAnchorContent: a mouse-only duplicate of the button link */}
-        <a
-          className="absolute inset-0 rounded-2xl"
-          href={project.live ?? project.repo}
-          target="_blank"
-          rel="noreferrer"
-          aria-hidden="true"
-          tabIndex={-1}
-        />
+        {!closed && (
+          // biome-ignore lint/a11y/useAnchorContent: a mouse-only duplicate of the button link
+          <a
+            className="absolute inset-0 rounded-2xl"
+            href={project.live ?? project.repo}
+            target="_blank"
+            rel="noreferrer"
+            aria-hidden="true"
+            tabIndex={-1}
+          />
+        )}
       </article>
       <CardBlooms />
     </div>
