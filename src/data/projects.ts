@@ -15,6 +15,7 @@ import rikaDataRefinement from '../assets/projects/rika-data-refinement.webp'
 import rikaIpsum from '../assets/projects/rika-ipsum.webp'
 import rikaMentoring from '../assets/projects/rika-mentoring.webp'
 import rikaOnug from '../assets/projects/rika-onug.webp'
+import rikaStupido from '../assets/projects/rika-stupido.webp'
 import rikaUnicornTheme from '../assets/projects/rika-unicorn-theme.webp'
 import rikaflix from '../assets/projects/rikaflix.webp'
 import rikatas from '../assets/projects/rikatas.webp'
@@ -361,6 +362,19 @@ export const projects: Project[] = [
     ],
     live: 'https://mazsola739.github.io/rika-onug-showcase/',
     image: rikaOnug,
+  },
+  {
+    // DRAFT – Rika's to review: the text, the tags and the level.
+    title: 'Rika Stupido',
+    level: 4,
+    year: '2026',
+    description:
+      'A card game I loved playing online, rebuilt in my own design: a lobby with chat, avatars put together piece by piece, and a daily, weekly and all-time leaderboard.',
+    tags: ['React', 'TypeScript', 'React Router', 'Vite', 'SVG'],
+    live: 'https://mazsola739.github.io/rika-stupido/',
+    // The code button is ready: uncomment once the repo is public.
+    // repo: 'https://github.com/mazsola739/rika-stupido',
+    image: rikaStupido,
   },
   {
     title: 'No Pressure',

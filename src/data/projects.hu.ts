@@ -76,6 +76,9 @@ export const projectDescriptionsHu: Record<string, string> = {
     'Sorozatfüggő vagyok, és amikor a Végtelen munkaidőben (Severance) megláttam azt a fura programot, amin a szereplők dolgoznak, elhatároztam, hogy elkészítem a saját Macrodata Refinementemet. Csak a móka kedvéért.',
   "Rika's One Night Ultimate Game":
     'Az egyik kedvenc társasjátékom, a One Night Ultimate Werewolf és a kiegészítői digitálisan, akár 12 játékosnak egyszerre. 2022-ben kezdtem el, sokáig kézzel írtam a kódot, 2026-ban pedig Claude-dal fejeztem be.',
+  // DRAFT – Rika's to review.
+  'Rika Stupido':
+    'Egy kártyajáték, amit régen sokat játszottam online, újraépítve a saját dizájnommal: lobbi csevegéssel, darabonként összerakható avatarok, és napi, heti meg összesített ranglista.',
   'No Pressure':
     'Egygombos fejtörőjáték. Egyedül vagy egy süllyedő hajóban, és a hajóablak-gomb adja a parancsokat: nyomd, ne nyomd, számolj, tartsd, emlékezz. Ha hibázol, eláraszt a víz. Egy game jam-játék ihlette, de a feladványai, a grafikája és a zenéje mind sajátok.',
   'Wicked Plan':
