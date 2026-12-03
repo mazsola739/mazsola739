@@ -246,9 +246,15 @@ export function Projects() {
         <ol className="grid gap-8 md:gap-12">
           {shownLevels.map(({ level: data, rank }) => {
             const level = localLevel(data, language)
-            // The data lists the projects oldest first; newest first, they are turned round.
+            // The data lists the projects oldest first; newest first, they are turned round. Cards
+            // under construction go to the end of their level, in the same order among themselves:
+            // they don't open yet, so they shouldn't lead. Once opened, a card is back in its place.
             const inLevel = projects.filter((project) => project.level === level.id)
-            const items = raisinFirst ? inLevel.reverse() : inLevel
+            const ordered = raisinFirst ? inLevel.reverse() : inLevel
+            const items = [
+              ...ordered.filter((project) => !project.underConstruction),
+              ...ordered.filter((project) => project.underConstruction),
+            ]
             const color = LEVEL_COLORS[rank % LEVEL_COLORS.length]
             return (
               <li
