@@ -10,6 +10,7 @@ import projectRampup from '../assets/projects/project-rampup.webp'
 import reactFundamentals from '../assets/projects/react-fundamentals.webp'
 import rikaBuild from '../assets/projects/rika-build.webp'
 import rikaCheatSheets from '../assets/projects/rika-cheat-sheets.webp'
+import noPressure from '../assets/projects/no-pressure.webp'
 import rikaDataRefinement from '../assets/projects/rika-data-refinement.webp'
 import rikaIpsum from '../assets/projects/rika-ipsum.webp'
 import rikaMentoring from '../assets/projects/rika-mentoring.webp'
@@ -360,6 +361,18 @@ export const projects: Project[] = [
     ],
     live: 'https://mazsola739.github.io/rika-onug-showcase/',
     image: rikaOnug,
+  },
+  {
+    title: 'No Pressure',
+    level: 4,
+    year: '2026',
+    description:
+      "A one-button puzzle game. You're alone in a sinking vessel, and the porthole button gives the orders: press, don't press, count, hold, remember. Fail, and the room floods. Inspired by a game-jam game, but the puzzles, the graphics and the music are all its own.",
+    tags: ['React', 'TypeScript', 'Vite', 'Canvas', 'Web Audio', 'Python'],
+    live: 'https://mazsola739.github.io/no-pressure/',
+    repo: 'https://github.com/mazsola739/no-pressure',
+    image: noPressure,
+    underConstruction: true,
   },
   {
     title: 'Wicked Plan',
