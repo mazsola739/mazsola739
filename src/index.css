@@ -195,13 +195,16 @@
     color-scheme: light only;
   }
 
-  /* The page's scrollbar in the page's colours instead of the system grey: a thumb of the muted
-     text colour, softened into the sky, on the page colour. Both themes follow the tokens. */
+  /* The page's scrollbar in the page's colours instead of the system grey: a thin thumb of the
+     muted text colour, softened into the sky, on a track a shade darker than the page. The darker
+     track reads as its own strip, so the header's rainbow line ending at it doesn't look cut off.
+     Both themes follow the tokens. */
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+    scrollbar-width: thin;
     scrollbar-color: color-mix(in oklab, var(--color-muted) 55%, var(--color-page))
-      var(--color-page);
+      color-mix(in oklab, var(--color-ink) 8%, var(--color-page));
   }
 
   @media (prefers-reduced-motion: reduce) {

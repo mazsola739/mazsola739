@@ -5,17 +5,18 @@ export const button = {
 }
 
 /**
- * The small pill buttons of the sticky header (CV, GitHub, GitLab, Contact me): only the icon on
- * phones, a size smaller there to leave the page more room; the icon and the label from md. They
- * are exactly as tall as the round language and theme buttons next to them, and all look alike,
- * night-blue icons included; on hover they turn raspberry like every
- * other round button on the page.
+ * The buttons of the sticky header. CV, GitHub and GitLab are round icon buttons, the same size as
+ * the language and theme buttons beside them; their names show as a tooltip. Contact me is the
+ * only one with its label (from md), so it is easy to find without shouting. On phones it is round
+ * too, a size smaller there to leave the page more room. All of them have night-blue icons and turn
+ * raspberry on hover like every other round button on the page.
  */
-const pill =
-  'inline-flex size-7 shrink-0 items-center justify-center gap-1.5 rounded-full border text-sm font-semibold transition-colors sm:size-9 md:w-auto md:px-3.5'
+const headerBase =
+  'inline-flex size-7 shrink-0 items-center justify-center gap-1.5 rounded-full border border-line bg-button text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent sm:size-9'
 
 export const headerButton = {
-  secondary: `${pill} border-line bg-button text-ink hover:border-accent hover:text-accent`,
+  round: headerBase,
+  labelled: `${headerBase} md:w-auto md:px-3.5`,
 }
 
 /**

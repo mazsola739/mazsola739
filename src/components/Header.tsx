@@ -40,26 +40,26 @@ export function Header() {
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           {profile.cv && (
             <a
-              className={headerButton.secondary}
+              className={headerButton.round}
               href={profile.cv}
               target="_blank"
               rel="noreferrer"
               title={t.header.cvTitle}
             >
               <FileIcon />
-              <span className="sr-only md:not-sr-only">{t.header.cvLabel}</span>
+              <span className="sr-only">{t.header.cvLabel}</span>
             </a>
           )}
           {profile.links.map((link) => (
             <a
               key={link.href}
-              className={headerButton.secondary}
+              className={headerButton.round}
               href={link.href}
               title={link.label}
               {...(isExternal(link.href) && { target: '_blank', rel: 'noreferrer' })}
             >
               <LinkIcon href={link.href} />
-              <span className="sr-only md:not-sr-only">{link.label}</span>
+              <span className="sr-only">{link.label}</span>
             </a>
           ))}
           <ContactButton />

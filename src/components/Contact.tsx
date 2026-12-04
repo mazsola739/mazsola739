@@ -23,7 +23,7 @@ export function ContactButton() {
     <>
       <button
         type="button"
-        className={`${headerButton.secondary} cursor-pointer`}
+        className={`${headerButton.labelled} cursor-pointer`}
         onClick={() => {
           dialog.current?.showModal()
           // Start in the Name field rather than on the x.
