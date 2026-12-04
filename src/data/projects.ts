@@ -248,7 +248,7 @@ export const projects: Project[] = [
     description:
       "I love puzzles, so when the DT Maze Challenge call came out, I signed up straight away. My program reads a 17×17 maze and finds the shortest way to the exit with A* search. It didn't win a place, but I enjoyed every minute, and you can replay its solutions on the site.",
     tags: ['TypeScript', 'Node.js', 'Docker'],
-    fun: 'Hackathon',
+    fun: 'Got lost',
     live: 'https://mazsola739.github.io/rika-hacka/',
     repo: 'https://github.com/mazsola739/rika-hacka',
     image: mazeEscapeSolver,
