@@ -23,7 +23,7 @@ export function ContactButton() {
     <>
       <button
         type="button"
-        className={`${headerButton.primary} cursor-pointer`}
+        className={`${headerButton.secondary} cursor-pointer`}
         onClick={() => {
           dialog.current?.showModal()
           // Start in the Name field rather than on the x.
@@ -32,7 +32,9 @@ export function ContactButton() {
         aria-haspopup="dialog"
         title={t.button}
       >
-        <MailIcon />
+        <span className="text-accent">
+          <MailIcon />
+        </span>
         <span className="sr-only md:not-sr-only">{t.button}</span>
       </button>
       {createPortal(
