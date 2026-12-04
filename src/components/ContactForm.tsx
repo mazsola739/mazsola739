@@ -6,7 +6,10 @@ import { button } from './button.ts'
 type Status = 'idle' | 'sending' | 'sent' | 'error'
 
 const field =
-  'w-full rounded-xl border border-line bg-field px-4 py-2.5 text-ink transition-colors hover:border-ink'
+  'w-full rounded-xl border border-line bg-field px-3 py-1.5 text-sm font-normal text-ink transition-colors hover:border-accent focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/25 focus-visible:outline-none'
+
+/** A field's caption: small and muted, like the year on a project card. */
+const caption = 'grid gap-1 text-xs font-semibold text-muted'
 
 /**
  * A message form. The site is static, so it posts straight to Web3Forms (https://web3forms.com),
@@ -44,8 +47,8 @@ export function ContactForm() {
   }
 
   return (
-    <form className="flex min-h-0 flex-1 flex-col gap-3.5" onSubmit={send}>
-      <label className="grid gap-1.5 text-sm font-semibold" htmlFor={`${id}-name`}>
+    <form className="flex min-h-0 flex-1 flex-col gap-3" onSubmit={send}>
+      <label className={caption} htmlFor={`${id}-name`}>
         {t.name}
         <input
           id={`${id}-name`}
@@ -56,7 +59,7 @@ export function ContactForm() {
           maxLength={100}
         />
       </label>
-      <label className="grid gap-1.5 text-sm font-semibold" htmlFor={`${id}-email`}>
+      <label className={caption} htmlFor={`${id}-email`}>
         {t.email}
         <input
           id={`${id}-email`}
@@ -69,13 +72,13 @@ export function ContactForm() {
         />
       </label>
       <label
-        className="flex min-h-0 shrink flex-col gap-1.5 text-sm font-semibold"
+        className="flex min-h-0 shrink flex-col gap-1 text-xs font-semibold text-muted"
         htmlFor={`${id}-message`}
       >
         {t.message}
         <textarea
           id={`${id}-message`}
-          className={`${field} h-40 min-h-16 shrink resize-y`}
+          className={`${field} h-32 min-h-16 shrink resize-y`}
           name="message"
           required
           maxLength={5000}
@@ -90,7 +93,8 @@ export function ContactForm() {
         aria-hidden="true"
       />
 
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+      {/* The Send button sits on the right, its status message to the left of it. */}
+      <div className="flex flex-row-reverse flex-wrap items-center gap-x-5 gap-y-3">
         <button
           className={`${button.primary} cursor-pointer disabled:cursor-wait disabled:opacity-60`}
           type="submit"
@@ -98,12 +102,12 @@ export function ContactForm() {
         >
           {status === 'sending' ? t.sending : t.send}
         </button>
-        <p className="font-semibold" role="status">
+        <p className="text-sm font-semibold" role="status">
           {status === 'sent' && t.sent}
           {status === 'error' && <span className="text-accent">{t.error}</span>}
         </p>
       </div>
-      <p className="text-xs text-muted">{t.privacy}</p>
+      <p className="text-[0.65rem] leading-snug text-muted">{t.privacy}</p>
     </form>
   )
 }

@@ -1,7 +1,7 @@
-/** The big pill button: the contact form's Send button. */
+/** The contact form's Send button: the same size and hover as the header's buttons. */
 export const button = {
   primary:
-    'inline-flex items-center gap-2 rounded-full border border-ink bg-ink px-5 py-2.5 font-semibold text-[0.95rem] text-surface transition-colors',
+    'inline-flex items-center gap-1.5 rounded-full border border-ink bg-ink px-3.5 py-1.5 text-sm font-semibold text-surface transition-colors hover:border-accent hover:bg-accent',
 }
 
 /**
