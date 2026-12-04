@@ -2,6 +2,7 @@ import { type FormEvent, useId, useState } from 'react'
 import { profile } from '../data/profile.ts'
 import { useStrings } from '../i18n/language.tsx'
 import { button } from './button.ts'
+import { fineText } from './text.ts'
 
 type Status = 'idle' | 'sending' | 'sent' | 'error'
 
@@ -107,7 +108,7 @@ export function ContactForm() {
           {status === 'error' && <span className="text-accent">{t.error}</span>}
         </p>
       </div>
-      <p className="text-[0.65rem] leading-snug text-muted">{t.privacy}</p>
+      <p className={fineText}>{t.privacy}</p>
     </form>
   )
 }

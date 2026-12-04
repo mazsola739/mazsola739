@@ -6,6 +6,7 @@ import { type Language, useLanguage, useStrings } from '../i18n/language.tsx'
 import { GrapesIcon, SproutIcon } from './icons.tsx'
 import { ProjectCard } from './ProjectCard.tsx'
 import { Section } from './Section.tsx'
+import { bodyText } from './text.ts'
 
 /**
  * Level colors from Noob up to Raisin, the sunset darkening into a wine-coloured raisin: orange,
@@ -104,7 +105,7 @@ function OrderSwitch({
       >
         {icon}
       </button>
-      <p className="text-muted">
+      <p className={bodyText}>
         {text}{' '}
         <span className="font-semibold text-ink">
           {/* A label that ends in an exclamation mark needs no full stop after it. */}
@@ -286,7 +287,7 @@ export function Projects() {
                     <p className="mt-0.5 mb-2 text-sm text-muted italic md:col-start-2">
                       {level.tagline}
                     </p>
-                    <p className="text-[0.95rem] hyphens-auto text-muted md:col-start-2 md:text-justify">
+                    <p className={`hyphens-auto md:col-start-2 md:text-justify ${bodyText}`}>
                       {level.description}
                     </p>
                   </div>

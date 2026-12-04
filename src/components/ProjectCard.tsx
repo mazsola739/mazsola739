@@ -4,6 +4,7 @@ import { useStrings } from '../i18n/language.tsx'
 import { cardButton } from './button.ts'
 import { CardBlooms } from './garden/CardBlooms.tsx'
 import { GitHubIcon, GitLabIcon, GlobeIcon } from './icons.tsx'
+import { bodyText } from './text.ts'
 
 /** The buttons sit above the card's cover link, so each opens on its own and lights up alone. */
 const aboveCover = 'relative z-1'
@@ -110,9 +111,7 @@ export function ProjectCard({ project }: { project: Project }) {
               </span>
             )}
           </div>
-          <p className="text-justify text-[0.95rem] hyphens-auto text-muted lg:text-sm lg:leading-relaxed">
-            {project.description}
-          </p>
+          <p className={`text-justify hyphens-auto ${bodyText}`}>{project.description}</p>
           {/* The tags belong to the text: what the project is made of. */}
           {project.tags.length > 0 && (
             <ul className="flex flex-wrap gap-1 pt-0.5" aria-label={t.technologies}>
