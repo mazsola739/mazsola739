@@ -50,8 +50,8 @@ export type Project = {
   /** Screenshot: put it in src/assets/projects/ and import it here. */
   image?: string
   /**
-   * Still being built: the card is a little greyer and its links don't open. The links stay
-   * filled in, so opening the card again only takes removing this line.
+   * Still being built: the card gets an "Under construction" label beside its title and goes to
+   * the end of its level. Its links open as usual.
    */
   underConstruction?: boolean
 }

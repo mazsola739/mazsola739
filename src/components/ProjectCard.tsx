@@ -16,48 +16,29 @@ const aboveCover = 'relative z-1'
  * The screenshot on top, below it the year and the links on one row, then the title, the whole
  * description and the tags. Cards side by side in a row are the same height.
  *
- * A card under construction is a little greyer and doesn't open: its buttons stay, but as plain
- * icons with a "coming soon" title, and the card has no cover link.
+ * A card under construction says so beside its title, and opens like any other.
  */
 export function ProjectCard({ project }: { project: Project }) {
   const main = project.live ? 'live' : 'repo'
   const t = useStrings().card
-  const closed = project.underConstruction === true
-  /** A link button, or while the card is closed, the same button greyed out and not clickable. */
-  const link = (href: string, className: string, title: string, label: string, icon: ReactNode) =>
-    closed ? (
-      <span
-        className={`${className} ${aboveCover} cursor-not-allowed opacity-50`}
-        title={t.underConstruction}
-        aria-disabled="true"
-      >
-        {icon}
-        <span className="sr-only">
-          {label} – {t.underConstruction}
-        </span>
-      </span>
-    ) : (
-      <a
-        className={`${className} ${aboveCover}`}
-        href={href}
-        target="_blank"
-        rel="noreferrer"
-        title={title}
-      >
-        {icon}
-        <span className="sr-only">{label}</span>
-      </a>
-    )
+  const building = project.underConstruction === true
+  /** A round link button at the bottom of the card. */
+  const link = (href: string, className: string, title: string, label: string, icon: ReactNode) => (
+    <a
+      className={`${className} ${aboveCover}`}
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      title={title}
+    >
+      {icon}
+      <span className="sr-only">{label}</span>
+    </a>
+  )
   return (
     // On phones the cards sit in a swipeable row (see Projects): fixed width, snapping into place.
     <div className="relative flex w-[min(85%,22rem)] shrink-0 snap-start md:w-auto">
-      <article
-        className={`relative flex flex-1 flex-col overflow-hidden rounded-2xl border border-line bg-card ${
-          closed
-            ? 'opacity-70 grayscale-[60%]'
-            : 'cursor-pointer transition-[scale,border-color,box-shadow] duration-200 hover:border-accent/60 hover:shadow-lg hover:shadow-ink/10 active:scale-[0.98] motion-reduce:transition-none'
-        }`}
-      >
+      <article className="relative flex flex-1 cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-card transition-[scale,border-color,box-shadow] duration-200 hover:border-accent/60 hover:shadow-lg hover:shadow-ink/10 active:scale-[0.98] motion-reduce:transition-none">
         {project.image && (
           <div className="overflow-hidden border-b border-line">
             <img
@@ -102,10 +83,10 @@ export function ProjectCard({ project }: { project: Project }) {
               </p>
             )}
           </div>
-          {/* A closed card says why beside its title, so it is clear why it doesn't open. */}
+          {/* A card under construction says so beside its title. */}
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <h4 className="text-lg leading-tight font-bold tracking-tight">{project.title}</h4>
-            {closed && (
+            {building && (
               <span className="rounded-full px-2 py-px text-[0.65rem] font-semibold whitespace-nowrap pill">
                 {t.underConstructionLabel}
               </span>
@@ -134,17 +115,15 @@ export function ProjectCard({ project }: { project: Project }) {
         {/* Clicking anywhere else on the card opens the main link too. This cover is a link of
             its own, hidden from screen readers and the keyboard (the buttons are there), so
             hovering the card doesn't light up the button. */}
-        {!closed && (
-          // biome-ignore lint/a11y/useAnchorContent: a mouse-only duplicate of the button link
-          <a
-            className="absolute inset-0 rounded-2xl"
-            href={project.live ?? project.repo}
-            target="_blank"
-            rel="noreferrer"
-            aria-hidden="true"
-            tabIndex={-1}
-          />
-        )}
+        {/* biome-ignore lint/a11y/useAnchorContent: a mouse-only duplicate of the button link */}
+        <a
+          className="absolute inset-0 rounded-2xl"
+          href={project.live ?? project.repo}
+          target="_blank"
+          rel="noreferrer"
+          aria-hidden="true"
+          tabIndex={-1}
+        />
       </article>
       <CardBlooms />
     </div>

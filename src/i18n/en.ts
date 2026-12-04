@@ -33,7 +33,6 @@ export type Strings = {
     gitlabOf: (title: string) => string
     technologies: string
     /** Title of a link button on a card that is still being built. */
-    underConstruction: string
     /** The label beside the title of a card that is still being built. */
     underConstructionLabel: string
   }
@@ -91,7 +90,6 @@ export const en: Strings = {
     gitlabTitle: 'Code on GitLab',
     gitlabOf: (title) => `Code of ${title} on GitLab`,
     technologies: 'Technologies',
-    underConstruction: 'Under construction, opening soon',
     underConstructionLabel: 'Under construction',
   },
   contact: {
