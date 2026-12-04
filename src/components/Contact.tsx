@@ -10,7 +10,8 @@ import { CloseIcon, MailIcon } from './icons.tsx'
  * The header's Contact me button and the window it opens, with the message form. The window is a
  * modal <dialog>: the page behind it is dimmed and out of reach, Esc or the x closes it, and so
  * does a click on the dimmed page around it. It is rendered at the end of <body>, not inside the
- * header, whose blurred background would otherwise trap it. No access key, no button.
+ * header, whose blurred background would otherwise trap it. The window never scrolls: on a short
+ * screen the message box gives up some of its height instead. No access key, no button.
  */
 export function ContactButton() {
   const dialog = useRef<HTMLDialogElement>(null)
@@ -37,14 +38,14 @@ export function ContactButton() {
         // biome-ignore lint/a11y/useKeyWithClickEvents: the click is only for the dimmed page around the window; Esc already closes it from the keyboard.
         <dialog
           ref={dialog}
-          className="m-auto max-h-[calc(100dvh-2rem)] w-[min(100%-2rem,30rem)] overflow-y-auto rounded-2xl border border-line bg-card text-ink opacity-100 shadow-2xl transition-[opacity,scale] duration-200 backdrop:bg-black/45 backdrop:backdrop-blur-sm motion-reduce:transition-none starting:open:scale-95 starting:open:opacity-0"
+          className="m-auto max-h-[calc(100dvh-2rem)] w-[min(100%-2rem,30rem)] flex-col overflow-y-auto rounded-2xl border border-line bg-card text-ink opacity-100 shadow-2xl transition-[opacity,scale] duration-200 backdrop:bg-black/45 backdrop:backdrop-blur-sm open:flex motion-reduce:transition-none starting:open:scale-95 starting:open:opacity-0"
           aria-labelledby="contact-title"
           onClick={(event) => {
             if (event.target === event.currentTarget) event.currentTarget.close()
           }}
         >
-          <div className="p-6 sm:p-7">
-            <div className="mb-5 flex items-start justify-between gap-4">
+          <div className="flex min-h-0 flex-1 flex-col p-6 sm:p-7">
+            <div className="mb-4 flex items-start justify-between gap-4">
               <div>
                 <h2 id="contact-title" className="text-xl font-bold">
                   {t.title}

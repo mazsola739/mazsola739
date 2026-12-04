@@ -96,8 +96,8 @@ export const en: Strings = {
   },
   contact: {
     button: 'Contact me',
-    title: 'Just a message away',
-    intro: "Tell me what's on your mind, my reply is already getting ready.",
+    title: 'Drop me a line',
+    intro: "A question, an idea or just a hello – my inbox isn't picky.",
     close: 'Close',
     name: 'Name',
     email: 'E-mail',

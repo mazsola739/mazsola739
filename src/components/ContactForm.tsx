@@ -44,7 +44,7 @@ export function ContactForm() {
   }
 
   return (
-    <form className="grid gap-4" onSubmit={send}>
+    <form className="flex min-h-0 flex-1 flex-col gap-3.5" onSubmit={send}>
       <label className="grid gap-1.5 text-sm font-semibold" htmlFor={`${id}-name`}>
         {t.name}
         <input
@@ -68,11 +68,14 @@ export function ContactForm() {
           maxLength={200}
         />
       </label>
-      <label className="grid gap-1.5 text-sm font-semibold" htmlFor={`${id}-message`}>
+      <label
+        className="flex min-h-0 shrink flex-col gap-1.5 text-sm font-semibold"
+        htmlFor={`${id}-message`}
+      >
         {t.message}
         <textarea
           id={`${id}-message`}
-          className={`${field} min-h-40 resize-y`}
+          className={`${field} h-40 min-h-16 shrink resize-y`}
           name="message"
           required
           maxLength={5000}

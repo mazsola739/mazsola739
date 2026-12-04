@@ -58,8 +58,8 @@ export const hu: Strings = {
   },
   contact: {
     button: 'Kapcsolat',
-    title: 'Csak egy üzenetnyire vagyok',
-    intro: 'Írd meg, mi jár a fejedben, a válaszom már készülődik.',
+    title: 'Írj nekem',
+    intro: 'Kérdés, ötlet vagy csak egy szia – a postaládám nem válogatós.',
     close: 'Bezárás',
     name: 'Név',
     email: 'E-mail',
