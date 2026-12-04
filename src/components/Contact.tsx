@@ -32,9 +32,7 @@ export function ContactButton() {
         aria-haspopup="dialog"
         title={t.button}
       >
-        <span className="text-accent">
-          <MailIcon />
-        </span>
+        <MailIcon />
         <span className="sr-only md:not-sr-only">{t.button}</span>
       </button>
       {createPortal(

@@ -7,8 +7,8 @@ export const button = {
 /**
  * The small pill buttons of the sticky header (CV, GitHub, GitLab, Contact me): only the icon on
  * phones, a size smaller there to leave the page more room; the icon and the label from md. They
- * are exactly as tall as the round language and theme buttons next to them, and all look alike:
- * Contact me only stands out by its raspberry envelope, and on hover they turn raspberry like every
+ * are exactly as tall as the round language and theme buttons next to them, and all look alike,
+ * night-blue icons included; on hover they turn raspberry like every
  * other round button on the page.
  */
 const pill =
