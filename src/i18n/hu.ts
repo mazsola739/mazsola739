@@ -20,7 +20,7 @@ export const hu: Strings = {
   },
   hero: { alsoCalled: 'Becenév: ', noun: 'főnév', seeAlso: 'Lásd még:' },
   header: { cvTitle: 'Az önéletrajzom', cvLabel: 'CV' },
-  language: { label: 'EN', switchTo: 'In English' },
+  language: { label: 'EN', name: 'English', switchTo: 'In English' },
   theme: {
     switchTo: (next) => (next === 'dark' ? 'Váltás sötét módra' : 'Váltás világos módra'),
     label: (next) => (next === 'dark' ? 'Sötét' : 'Világos'),

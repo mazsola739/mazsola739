@@ -12,7 +12,8 @@ export type Strings = {
   profile: Pick<Profile, 'name' | 'role' | 'roleNote' | 'definitions' | 'seeAlso'>
   hero: { alsoCalled: string; noun: string; seeAlso: string }
   header: { cvTitle: string; cvLabel: string }
-  language: { label: string; switchTo: string }
+  /** label: the other language's code, shown like an icon; name: that language's name, shown from lg. */
+  language: { label: string; name: string; switchTo: string }
   theme: {
     switchTo: (next: 'light' | 'dark') => string
     /** The theme button's short label from lg: the mode it switches to. */
@@ -64,7 +65,7 @@ export const en: Strings = {
   profile,
   hero: { alsoCalled: 'Also called ', noun: 'noun', seeAlso: 'See also:' },
   header: { cvTitle: 'My CV', cvLabel: 'CV' },
-  language: { label: 'HU', switchTo: 'Magyarul' },
+  language: { label: 'HU', name: 'Magyar', switchTo: 'Magyarul' },
   theme: {
     switchTo: (next) => `Switch to ${next} mode`,
     label: (next) => (next === 'dark' ? 'Dark' : 'Light'),
