@@ -41,7 +41,7 @@ export type Project = {
   tags: string[]
   /** A little joke about the project, after the tags: a pill in bold, so it stands out from them. */
   fun?: string
-  /** Live demo, e.g. a GitHub Pages URL. */
+  /** Live demo, e.g. a GitHub Pages or GitLab Pages URL. */
   live?: string
   /** Source code – only link public repos, private ones give visitors a 404. */
   repo?: string
@@ -125,9 +125,8 @@ export const projects: Project[] = [
       'The homework from my first junior front-end course, gathered in one bunch: everything from HTML through CSS to JavaScript, on one page.',
     tags: ['HTML', 'CSS', 'SCSS', 'Bootstrap', 'JavaScript', 'ESLint', 'Git'],
     fun: 'Noob',
-    live: 'https://mazsola739.github.io/rika-fl-hu1/',
-    repo: 'https://github.com/mazsola739/rika-fl-hu1',
-    gitlab: 'https://gitlab.com/mazsola739',
+    live: 'https://mazsola739.gitlab.io/rika-fl-hu1/',
+    gitlab: 'https://gitlab.com/mazsola739/rika-fl-hu1',
     image: frontEndLab,
   },
   {
@@ -174,9 +173,8 @@ export const projects: Project[] = [
       'The homework of a React Fundamentals course: a courses app that grew week by week, from components and routing to Redux and tests.',
     tags: ['React', 'JavaScript', 'Redux', 'React Router', 'CSS'],
     fun: 'Hodor',
-    live: 'https://mazsola739.github.io/rika-react-fundamentals/',
-    repo: 'https://github.com/mazsola739/rika-react-fundamentals',
-    gitlab: 'https://gitlab.com/mazsola739',
+    live: 'https://mazsola739.gitlab.io/rika-react-fundamentals/',
+    gitlab: 'https://gitlab.com/mazsola739/rika-react-fundamentals',
     image: reactFundamentals,
   },
   {
@@ -187,9 +185,8 @@ export const projects: Project[] = [
       'Out of curiosity, I built the same courses app I had written in React in Angular too, with forms, routing, services and an NgRx store. Sadly, Angular and I never became friends.',
     tags: ['Angular', 'TypeScript', 'NgRx', 'RxJS', 'SCSS'],
     fun: 'Not my taste',
-    live: 'https://mazsola739.github.io/rika-angular-fundamentals/',
-    repo: 'https://github.com/mazsola739/rika-angular-fundamentals',
-    gitlab: 'https://gitlab.com/mazsola739',
+    live: 'https://mazsola739.gitlab.io/rika-angular-fundamentals/',
+    gitlab: 'https://gitlab.com/mazsola739/rika-angular-fundamentals',
     image: angularFundamentals,
   },
   {
@@ -224,9 +221,8 @@ export const projects: Project[] = [
       'Towards the end of my junior years I started thinking T-shaped, so I had a taste of the back end too: in a Node.js mentoring program I practised by writing REST APIs and Express services.',
     tags: ['Node.js', 'TypeScript', 'Express', 'PostgreSQL', 'MikroORM', 'Jest'],
     fun: 'Teapot',
-    live: 'https://mazsola739.github.io/rika-nodejs/',
-    repo: 'https://github.com/mazsola739/rika-nodejs',
-    gitlab: 'https://gitlab.com/mazsola739',
+    live: 'https://mazsola739.gitlab.io/rika-nodejs/',
+    gitlab: 'https://gitlab.com/mazsola739/rika-nodejs',
     image: nodejsMentoring,
   },
   {
