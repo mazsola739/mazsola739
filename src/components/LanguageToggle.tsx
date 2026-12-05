@@ -1,8 +1,9 @@
 import { useLanguage, useStrings } from '../i18n/language.tsx'
+import { headerButton } from './button.ts'
 
 /**
- * EN ⇄ HU, next to the theme button and the same round shape. It shows the code of the other
- * language, and its name says, in that language, what it switches to.
+ * EN ⇄ HU, a header button like the others. On small screens it shows the code of the other
+ * language; from lg it says, in that language, what it switches to.
  */
 export function LanguageToggle() {
   const { language, setLanguage } = useLanguage()
@@ -12,13 +13,14 @@ export function LanguageToggle() {
   return (
     <button
       type="button"
-      className="grid size-7 cursor-pointer place-items-center rounded-full border border-line bg-button text-[0.65rem] font-bold tracking-wide text-ink transition-colors hover:border-accent hover:text-accent sm:size-9 sm:text-xs"
+      className={headerButton}
       onClick={() => setLanguage(next)}
       lang={next}
       aria-label={switchTo}
       title={switchTo}
     >
-      {label}
+      <span className="text-[0.65rem] font-bold tracking-wide sm:text-xs lg:hidden">{label}</span>
+      <span className="hidden lg:inline">{switchTo}</span>
     </button>
   )
 }

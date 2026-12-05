@@ -21,7 +21,10 @@ export const hu: Strings = {
   hero: { alsoCalled: 'Becenév: ', noun: 'főnév', seeAlso: 'Lásd még:' },
   header: { cvTitle: 'Az önéletrajzom', cvLabel: 'CV' },
   language: { label: 'EN', switchTo: 'In English' },
-  theme: { switchTo: (next) => (next === 'dark' ? 'Váltás sötét módra' : 'Váltás világos módra') },
+  theme: {
+    switchTo: (next) => (next === 'dark' ? 'Váltás sötét módra' : 'Váltás világos módra'),
+    label: (next) => (next === 'dark' ? 'Sötét' : 'Világos'),
+  },
   projects: {
     title: 'Projektek',
     // After a number, Hungarian nouns stay singular: 1 projekt, 5 projekt.

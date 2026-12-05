@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { useStrings } from '../i18n/language.tsx'
+import { headerButton, headerLabel } from './button.ts'
 import { MoonIcon, SunIcon } from './icons.tsx'
 
 type Theme = 'light' | 'dark'
@@ -24,7 +25,7 @@ const savedTheme = (): string | null => {
 /** Switches between the light and the dark theme and remembers the choice. */
 export function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>(readTheme)
-  const { switchTo } = useStrings().theme
+  const { switchTo, label } = useStrings().theme
 
   // Until the visitor picks a theme, follow the system setting when it changes.
   useEffect(() => {
@@ -68,12 +69,13 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      className="grid size-7 place-items-center rounded-full border border-line bg-button text-lg text-ink transition-colors hover:border-accent hover:text-accent sm:size-9"
+      className={headerButton}
       onClick={toggle}
       aria-label={switchTo(next)}
       title={switchTo(next)}
     >
       {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+      <span className={headerLabel}>{label(next)}</span>
     </button>
   )
 }

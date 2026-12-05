@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { profile } from '../data/profile.ts'
 import { useStrings } from '../i18n/language.tsx'
-import { cardButton, headerButton } from './button.ts'
+import { cardButton, headerButton, headerLabel } from './button.ts'
 import { ContactForm } from './ContactForm.tsx'
 import { CloseIcon, MailIcon } from './icons.tsx'
 
@@ -23,7 +23,7 @@ export function ContactButton() {
     <>
       <button
         type="button"
-        className={`${headerButton.labelled} cursor-pointer`}
+        className={headerButton}
         onClick={() => {
           dialog.current?.showModal()
           // Start in the Name field rather than on the x.
@@ -33,7 +33,7 @@ export function ContactButton() {
         title={t.button}
       >
         <MailIcon />
-        <span className="sr-only md:not-sr-only">{t.button}</span>
+        <span className={headerLabel}>{t.button}</span>
       </button>
       {createPortal(
         // biome-ignore lint/a11y/useKeyWithClickEvents: the click is only for the dimmed page around the window; Esc already closes it from the keyboard.

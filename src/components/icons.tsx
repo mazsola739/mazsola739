@@ -111,6 +111,40 @@ export function FileIcon({ className }: IconProps) {
   )
 }
 
+/**
+ * The CV button's icon: a sheet with a folded corner, a little square photo and two lines in its
+ * first row, and the letters CV below them, so it reads as a CV even without its label.
+ */
+export function CvIcon({ className }: IconProps) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      width="1.15em"
+      height="1.15em"
+      viewBox="0 0 24 24"
+      {...stroke}
+    >
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+      <rect x="7" y="5.5" width="4" height="4" rx="0.5" fill="currentColor" strokeWidth="1" />
+      <path d="M13 11h3" strokeWidth="1.5" />
+      <text
+        x="12"
+        y="18.6"
+        textAnchor="middle"
+        fontSize="7.5"
+        fontWeight="800"
+        fontFamily="inherit"
+        fill="currentColor"
+        stroke="none"
+      >
+        CV
+      </text>
+    </svg>
+  )
+}
+
 /** An x: closes the contact window. */
 export function CloseIcon({ className }: IconProps) {
   return (

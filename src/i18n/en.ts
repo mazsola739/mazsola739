@@ -13,7 +13,11 @@ export type Strings = {
   hero: { alsoCalled: string; noun: string; seeAlso: string }
   header: { cvTitle: string; cvLabel: string }
   language: { label: string; switchTo: string }
-  theme: { switchTo: (next: 'light' | 'dark') => string }
+  theme: {
+    switchTo: (next: 'light' | 'dark') => string
+    /** The theme button's short label from lg: the mode it switches to. */
+    label: (next: 'light' | 'dark') => string
+  }
   projects: {
     title: string
     count: (n: number) => string
@@ -61,7 +65,10 @@ export const en: Strings = {
   hero: { alsoCalled: 'Also called ', noun: 'noun', seeAlso: 'See also:' },
   header: { cvTitle: 'My CV', cvLabel: 'CV' },
   language: { label: 'HU', switchTo: 'Magyarul' },
-  theme: { switchTo: (next) => `Switch to ${next} mode` },
+  theme: {
+    switchTo: (next) => `Switch to ${next} mode`,
+    label: (next) => (next === 'dark' ? 'Dark' : 'Light'),
+  },
   projects: {
     title: 'Projects',
     count: (n) => `${n} ${n === 1 ? 'project' : 'projects'}`,

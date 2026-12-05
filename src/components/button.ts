@@ -5,19 +5,17 @@ export const button = {
 }
 
 /**
- * The buttons of the sticky header. CV, GitHub and GitLab are round icon buttons, the same size as
- * the language and theme buttons beside them; their names show as a tooltip. Contact me is the
- * only one with its label (from md), so it is easy to find without shouting. On phones it is round
- * too, a size smaller there to leave the page more room. All of them have night-blue icons and turn
- * raspberry on hover like every other round button on the page.
+ * The six buttons of the sticky header (CV, GitHub, GitLab, Contact me, language, theme). On phones
+ * and tablets they are all the same small circle with only an icon, a size smaller on phones to
+ * leave the page more room. From lg there is room for words: then they are pills of one width,
+ * each with its label (wrap the label in `headerLabel`). Night-blue icons, raspberry on hover like
+ * every other round button on the page.
  */
-const headerBase =
-  'inline-flex size-7 shrink-0 items-center justify-center gap-1.5 rounded-full border border-line bg-button text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent sm:size-9'
+export const headerButton =
+  'inline-flex size-7 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-line bg-button text-[0.95rem] font-semibold text-ink transition-colors hover:border-accent hover:text-accent sm:size-9 lg:w-28 lg:text-sm'
 
-export const headerButton = {
-  round: headerBase,
-  labelled: `${headerBase} md:w-auto md:px-3.5`,
-}
+/** A header button's label: read out by screen readers everywhere, shown from lg. */
+export const headerLabel = 'sr-only lg:not-sr-only'
 
 /**
  * The links at the bottom of a project card: round icon buttons, the site filled (a globe), the
