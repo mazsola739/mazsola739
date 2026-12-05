@@ -12,11 +12,11 @@ export type Strings = {
   profile: Pick<Profile, 'name' | 'role' | 'roleNote' | 'definitions' | 'seeAlso'>
   hero: { alsoCalled: string; noun: string; seeAlso: string }
   header: { cvTitle: string; cvLabel: string }
-  /** label: the other language's code, shown like an icon; name: that language's name, shown from lg. */
+  /** label: the other language's code, shown like an icon; name: that language's name, for screen readers. */
   language: { label: string; name: string; switchTo: string }
   theme: {
     switchTo: (next: 'light' | 'dark') => string
-    /** The theme button's short label from lg: the mode it switches to. */
+    /** The theme button's label for screen readers: the mode it switches to. */
     label: (next: 'light' | 'dark') => string
   }
   projects: {

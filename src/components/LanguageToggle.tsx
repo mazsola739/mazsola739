@@ -3,7 +3,7 @@ import { headerButton, headerLabel } from './button.ts'
 
 /**
  * EN ⇄ HU, a header button like the others. Its icon is the code of the other language in a
- * small frame; from lg the name of that language stands beside it.
+ * small frame; its name is there for screen readers.
  */
 export function LanguageToggle() {
   const { language, setLanguage } = useLanguage()

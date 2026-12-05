@@ -5,17 +5,17 @@ export const button = {
 }
 
 /**
- * The six buttons of the sticky header (CV, GitHub, GitLab, Contact me, language, theme). On phones
- * and tablets they are all the same small circle with only an icon, a size smaller on phones to
- * leave the page more room. From lg there is room for words: then they are pills of one width,
- * each with its label (wrap the label in `headerLabel`). Night-blue icons, raspberry on hover like
+ * The six buttons of the sticky header (CV, GitHub, GitLab, Contact me, language, theme): the same
+ * small circle with only an icon on every screen, a size smaller on phones to leave the page more
+ * room. Words on all six were too much for the eye; the label is kept for screen readers (wrap it
+ * in `headerLabel`) and the title shows it on hover. Night-blue icons, raspberry on hover like
  * every other round button on the page.
  */
 export const headerButton =
-  'inline-flex size-7 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-line bg-button text-[0.95rem] font-semibold text-ink transition-colors hover:border-accent hover:text-accent sm:size-9 lg:w-28 lg:text-sm'
+  'inline-flex size-7 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-line bg-button text-[0.95rem] font-semibold text-ink transition-colors hover:border-accent hover:text-accent sm:size-9'
 
-/** A header button's label: read out by screen readers everywhere, shown from lg. */
-export const headerLabel = 'sr-only lg:not-sr-only'
+/** A header button's label: read out by screen readers, not shown. */
+export const headerLabel = 'sr-only'
 
 /**
  * The links at the bottom of a project card: round icon buttons, the site filled (a globe), the
