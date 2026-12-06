@@ -287,7 +287,7 @@ export function Projects() {
                     <p className="mt-0.5 mb-2 text-sm text-muted italic md:col-start-2">
                       {level.tagline}
                     </p>
-                    <p className={`hyphens-auto md:col-start-2 md:text-justify ${bodyText}`}>
+                    <p className={`text-justify hyphens-auto md:col-start-2 ${bodyText}`}>
                       {level.description}
                     </p>
                   </div>
