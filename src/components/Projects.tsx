@@ -85,13 +85,15 @@ function OrderSwitch({
   const texts = useOrderTexts(order)
   const label = atBottom ? texts.bottomLabel : texts.label
   return (
-    <div className={`flex items-center gap-3 md:gap-x-3 ${className}`}>
+    // On a phone there is no line to run into the button: the words come first, and the button
+    // below them says what it does, so the small round button needs no sentence beside it.
+    <div className={`flex flex-col items-start gap-2.5 md:flex-row md:items-center md:gap-3 ${className}`}>
       <button
         type="button"
         data-stop={stop}
         aria-label={label}
         title={label}
-        className="relative grid h-8 w-12 shrink-0 cursor-pointer place-items-center rounded-full border-2 border-(--stop) bg-card text-lg text-ink ring-4 ring-page transition-colors hover:border-accent hover:text-accent"
+        className="relative order-2 flex h-9 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border-2 px-4 md:order-none md:h-8 md:w-12 md:px-0 border-(--stop) bg-card text-lg text-ink ring-4 ring-page transition-colors hover:border-accent hover:text-accent"
         style={{ '--stop': stop } as CSSProperties}
         onClick={(event) => {
           if (!atBottom) return onChange(next)
@@ -103,11 +105,15 @@ function OrderSwitch({
           window.scrollBy({ top: button.getBoundingClientRect().top - before, behavior: 'instant' })
         }}
       >
-        {icon}
+        <span aria-hidden="true">{icon}</span>
+        <span aria-hidden="true" className="text-sm font-semibold md:hidden">
+          {label}
+        </span>
       </button>
       <p className={bodyText}>
-        {text}{' '}
-        <span className="font-semibold text-ink">
+        {text}
+        <span className="hidden font-semibold text-ink md:inline">
+          {' '}
           {/* A label that ends in an exclamation mark needs no full stop after it. */}
           {label}
           {/[.!?]$/.test(label) ? '' : '.'}
