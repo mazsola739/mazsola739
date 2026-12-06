@@ -269,3 +269,11 @@
 /* SPDX-FileCopyrightText: 2026 R. Rika
    SPDX-License-Identifier: MIT
    Reusing this code is fine with my name kept on it, but please don't present it as your own original work. */
+
+/* Pictures: no long-press "Save image" menu on phones, no dragging them out, no selecting them
+   (see src/protectImages.ts for the right click). */
+img {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}

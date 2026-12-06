@@ -4,9 +4,12 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 import { LanguageProvider } from './i18n/language.tsx'
+import { protectImages } from './protectImages.ts'
 
 const root = document.getElementById('root')
 if (!root) throw new Error('Missing #root element in index.html')
+
+protectImages()
 
 createRoot(root).render(
   <StrictMode>
