@@ -230,6 +230,18 @@
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+  /* On a phone the browser bar can make the two snapshots a little different in size: shown at
+     their own size from the top, they are never stretched or squashed into each other (the
+     photo used to flatten for a moment). */
+  width: 100%;
+  height: 100%;
+  object-fit: none;
+  object-position: 50% 0;
+}
+
+/* The page's box stays put during the switch instead of morphing from the old size to the new. */
+::view-transition-group(root) {
+  animation: none;
 }
 
 ::view-transition-new(root) {

@@ -16,7 +16,7 @@ export const hu: Strings = {
       'Fejlesztő, aki 2020 óta kódol: egy sandboxban írt „Hello, world!”-del kezdte, ma már full-stack appokat épít.',
       'Valaki, akinek Claude a mindennapi programozótársa – vagy ő Claude-é, ezt még nem döntötték el (a GitHub Copilot és a ChatGPT is besegít).',
     ],
-    seeAlso: 'unicorn',
+    seeAlso: 'unikornis',
   },
   hero: { alsoCalled: 'Becenév: ', noun: 'főnév', seeAlso: 'Lásd még:' },
   header: { cvTitle: 'Az önéletrajzom', cvLabel: 'CV' },
