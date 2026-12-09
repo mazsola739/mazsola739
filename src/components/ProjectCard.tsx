@@ -134,17 +134,18 @@ export function ProjectCard({ project }: { project: Project }) {
           </div>
           <p className={`text-pretty ${bodyText}`}>{project.description}</p>
           {/* The card's foot, always at the bottom, so the pills of cards side by side line up.
-              The little joke hides among the technologies, in bold, at a spot of its own. */}
+              The little joke hides among the technologies, in bold, at a spot of its own; a dot
+              in the same colours parts each from the next. */}
           {(project.tags.length > 0 || project.fun) && (
             <ul
-              className="mt-auto flex flex-wrap gap-x-3 gap-y-1 border-t border-line pt-3"
+              className="mt-auto flex flex-wrap gap-y-1 border-t border-line pt-3"
               aria-label={t.technologies}
             >
               {pillsOf(project).map((pill) => (
                 <li
                   key={pill.label}
                   data-pill
-                  className={`inline-flex items-center gap-1 pill-ink text-[0.65rem] leading-normal ${pill.fun ? 'font-extrabold' : ''}`}
+                  className={`inline-flex items-center gap-1 pill-ink text-[0.65rem] leading-normal not-last:after:mx-2 not-last:after:font-extrabold not-last:after:content-['·'] ${pill.fun ? 'font-extrabold' : ''}`}
                 >
                   {pill.icon && <TagIconView icon={pill.icon} />}
                   {pill.label}
