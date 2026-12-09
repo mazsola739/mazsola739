@@ -16,13 +16,20 @@ type LanguageContext = { language: Language; setLanguage: (language: Language) =
 
 const Context = createContext<LanguageContext>({ language: 'en', setLanguage: () => {} })
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
+/** `title` picks the page's <title> from the texts: the portfolio's by default. */
+export function LanguageProvider({
+  children,
+  title = (strings) => strings.pageTitle,
+}: {
+  children: ReactNode
+  title?: (strings: Strings) => string
+}) {
   const [language, setLanguage] = useState<Language>(START_LANGUAGE)
 
   useEffect(() => {
     document.documentElement.lang = language
-    document.title = STRINGS[language].pageTitle
-  }, [language])
+    document.title = title(STRINGS[language])
+  }, [language, title])
 
   return <Context value={{ language, setLanguage }}>{children}</Context>
 }

@@ -11,7 +11,7 @@ export type Strings = {
   skipToContent: string
   profile: Pick<Profile, 'name' | 'role' | 'roleNote' | 'definitions' | 'seeAlso'>
   hero: { alsoCalled: string; noun: string; seeAlso: string }
-  header: { cvTitle: string; cvLabel: string }
+  header: { cvTitle: string; cvLabel: string; sponsorTitle: string; homeTitle: string }
   /** label: the other language's code, shown like an icon; name: that language's name, for screen readers. */
   language: { label: string; name: string; switchTo: string }
   theme: {
@@ -57,6 +57,29 @@ export type Strings = {
   }
   footer: { codingSince: (year: number) => string; madeWith: (year: number) => string }
   backToTop: string
+  /** The support page (support/index.html): the GitHub Sponsors tiers. */
+  support: {
+    pageTitle: string
+    label: string
+    title: string
+    intro: string[]
+    button: string
+    customAmount: string
+    tiersTitle: string
+    monthly: string
+    oneTime: string
+    perMonth: string
+    once: string
+    lucky: string
+    choose: (name: string) => string
+    goldenTitle: string
+    goldenSubtitle: string
+    goldenEmpty: string
+    projectsTitle: string
+    projectsSubtitle: string
+    portfolio: string
+    thanks: string
+  }
 }
 
 export const en: Strings = {
@@ -64,7 +87,12 @@ export const en: Strings = {
   skipToContent: 'Skip to content',
   profile,
   hero: { alsoCalled: 'Also called ', noun: 'noun', seeAlso: 'See also:' },
-  header: { cvTitle: 'My CV', cvLabel: 'CV' },
+  header: {
+    cvTitle: 'My CV',
+    cvLabel: 'CV',
+    sponsorTitle: 'Sponsor me',
+    homeTitle: 'Back to the portfolio',
+  },
   language: { label: 'HU', name: 'Magyar', switchTo: 'Magyarul' },
   theme: {
     switchTo: (next) => `Switch to ${next} mode`,
@@ -120,6 +148,32 @@ export const en: Strings = {
     madeWith: (year) => `© ${year} · Made with React and Vite, runs on GitHub Pages`,
   },
   backToTop: 'Back to top',
+  support: {
+    pageTitle: `Sponsor ${profile.nickname} – GitHub Sponsors`,
+    label: 'Open source · GitHub Sponsors',
+    title: 'Sponsor Rika',
+    intro: [
+      "I've been coding since 2020, from a first “Hello, world!” to full-stack apps and developer tools built together with AI. Most of what I make is open source: an npm package with 35,000+ downloads, a VS Code theme, and lately Rika AI Dev Kit, a toolkit for working with AI coding agents.",
+      'Your sponsorship buys me time to keep these tools maintained, documented and free, and to build the next ones. Thank you for being here. Don’t panic. 💙',
+    ],
+    button: 'Sponsor on GitHub',
+    customAmount: 'Any amount works: GitHub also lets you pick your own.',
+    tiersTitle: 'Pick your tier',
+    monthly: 'Monthly',
+    oneTime: 'One time',
+    perMonth: 'a month',
+    once: 'one time',
+    lucky: 'Lucky number',
+    choose: (name) => `Choose ${name} on GitHub Sponsors`,
+    goldenTitle: 'Golden sponsors',
+    goldenSubtitle: 'The Golden Unicorns, with a place of honour on this wall.',
+    goldenEmpty:
+      'This wall is still waiting for its first Golden Unicorn. ✨🦄 The spot is shiny, and it could be yours.',
+    projectsTitle: 'What you support',
+    projectsSubtitle: 'The open source projects your sponsorship keeps alive and growing.',
+    portfolio: 'Every project, from the first to the newest, is on my portfolio.',
+    thanks: 'Thank you for being here. So long, and thanks for all the support!',
+  },
 }
 
 // SPDX-FileCopyrightText: 2026 R. Rika

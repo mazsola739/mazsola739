@@ -3,7 +3,7 @@ import { isExternal, profile } from '../data/profile.ts'
 import { useStrings } from '../i18n/language.tsx'
 import { headerButton, headerLabel } from './button.ts'
 import { ContactButton } from './Contact.tsx'
-import { CvIcon, LinkIcon } from './icons.tsx'
+import { CvIcon, HeartIcon, LinkIcon } from './icons.tsx'
 import { LanguageToggle } from './LanguageToggle.tsx'
 import { ThemeToggle } from './ThemeToggle.tsx'
 
@@ -12,13 +12,21 @@ import { ThemeToggle } from './ThemeToggle.tsx'
  * scroll; on the right the CV, my links, the contact window, the language switch and the theme
  * button. On phones the header is slimmer and the buttons are icons only (their names are still
  * read out).
+ *
+ * `page` is the page it sits on. On the portfolio a heart leads to the support page; on the support
+ * page the photo and the name lead back to the portfolio.
  */
-export function Header() {
+export function Header({ page = 'portfolio' }: { page?: 'portfolio' | 'support' }) {
   const t = useStrings()
+  const onSupport = page === 'support'
   return (
     <header className="sticky top-0 z-10 bg-page/85 backdrop-blur-md">
       <div className="wrapper flex min-h-12 items-center justify-between gap-3 sm:min-h-16">
-        <a className="flex min-w-0 items-center gap-2.5" href="#top">
+        <a
+          className="flex min-w-0 items-center gap-2.5"
+          href={onSupport ? '../' : '#top'}
+          title={onSupport ? t.header.homeTitle : undefined}
+        >
           <span className="shrink-0 rounded-full bg-mane p-0.5">
             <img
               className="block size-7 rounded-full object-cover sm:size-9"
@@ -62,6 +70,12 @@ export function Header() {
               <span className={headerLabel}>{link.label}</span>
             </a>
           ))}
+          {!onSupport && (
+            <a className={headerButton} href="./support/" title={t.header.sponsorTitle}>
+              <HeartIcon className="text-accent" />
+              <span className={headerLabel}>{t.header.sponsorTitle}</span>
+            </a>
+          )}
           <ContactButton />
           <LanguageToggle />
           <ThemeToggle />

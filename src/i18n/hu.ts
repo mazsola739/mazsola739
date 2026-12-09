@@ -19,7 +19,12 @@ export const hu: Strings = {
     seeAlso: 'unikornis',
   },
   hero: { alsoCalled: 'Becenév: ', noun: 'főnév', seeAlso: 'Lásd még:' },
-  header: { cvTitle: 'Az önéletrajzom', cvLabel: 'CV' },
+  header: {
+    cvTitle: 'Az önéletrajzom',
+    cvLabel: 'CV',
+    sponsorTitle: 'Támogass',
+    homeTitle: 'Vissza a portfólióhoz',
+  },
   language: { label: 'EN', name: 'English', switchTo: 'In English' },
   theme: {
     switchTo: (next) => (next === 'dark' ? 'Váltás sötét módra' : 'Váltás világos módra'),
@@ -76,6 +81,33 @@ export const hu: Strings = {
   // The footer stays in English, like the names of the tools in it.
   footer: en.footer,
   backToTop: 'Vissza a tetejére',
+  support: {
+    pageTitle: 'Támogasd Rikát – GitHub Sponsors',
+    label: 'Nyílt forráskód · GitHub Sponsors',
+    title: 'Támogasd Rikát',
+    intro: [
+      '2020 óta kódolok: egy „Hello, world!”-del kezdtem, ma már full-stack appokat és fejlesztői eszközöket építek, az AI-jal együtt. Amit készítek, annak nagy része nyílt forráskódú: egy npm-csomag több mint 35 000 letöltéssel, egy VS Code-téma, és legújabban a Rika AI Dev Kit, egy eszközkészlet az AI kódoló agentekkel való munkához.',
+      'A támogatásod időt ad nekem arra, hogy ezeket az eszközöket karbantartsam, dokumentáljam és ingyenesen elérhetővé tegyem, és hogy megépítsem a következőket. Köszönöm, hogy itt vagy. Ne ess pánikba! 💙',
+    ],
+    button: 'Támogatás a GitHubon',
+    customAmount: 'Bármekkora összeg jól jön: a GitHubon saját összeget is választhatsz.',
+    tiersTitle: 'Válassz szintet',
+    monthly: 'Havonta',
+    oneTime: 'Egyszeri',
+    perMonth: 'havonta',
+    once: 'egyszer',
+    lucky: 'Szerencseszám',
+    choose: (name) => `${name} választása a GitHub Sponsorson`,
+    goldenTitle: 'Arany támogatók',
+    goldenSubtitle: 'Az Arany Unikornisok, díszhellyel ezen a falon.',
+    goldenEmpty:
+      'Ez a fal még az első Arany Unikornisára vár. ✨🦄 A hely csillog-villog, és lehet a tiéd is.',
+    projectsTitle: 'Amit támogatsz',
+    projectsSubtitle:
+      'A nyílt forráskódú projektek, amelyeket a támogatásod életben tart és növeszt.',
+    portfolio: 'Minden projektem, az elsőtől a legújabbig, a portfóliómon van.',
+    thanks: 'Köszönöm, hogy itt vagy. Viszlát, és kösz a sok támogatást!',
+  },
 }
 
 // SPDX-FileCopyrightText: 2026 R. Rika

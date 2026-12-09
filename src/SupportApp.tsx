@@ -1,0 +1,259 @@
+import unicorn from './assets/unicorn.webp'
+import { button } from './components/button.ts'
+import { Footer } from './components/Footer.tsx'
+import { FlowerField } from './components/garden/FlowerField.tsx'
+import { Header } from './components/Header.tsx'
+import { HeartIcon } from './components/icons.tsx'
+import { ProjectCard } from './components/ProjectCard.tsx'
+import { Section } from './components/Section.tsx'
+import { bodyText } from './components/text.ts'
+import { projectDescriptionsHu } from './data/projects.hu.ts'
+import { projects } from './data/projects.ts'
+import { tiersHu } from './data/sponsors.hu.ts'
+import {
+  goldenSponsors,
+  isGolden,
+  LUCKY,
+  sponsorsUrl,
+  supportedProjects,
+  type Tier,
+  tierKey,
+  tiers,
+} from './data/sponsors.ts'
+import { useLanguage, useStrings } from './i18n/language.tsx'
+
+/** Every link that leaves the site opens in a new tab. */
+const newTab = { target: '_blank', rel: 'noreferrer' } as const
+
+/**
+ * The support page: why sponsoring matters, the tiers of my GitHub Sponsors profile as cards, the
+ * wall of the Golden sponsors and the projects a sponsorship keeps going. Every tier leads to the
+ * Sponsors profile, where the sponsor picks it (or an amount of their own). No trackers, no forms:
+ * GitHub does the rest.
+ */
+export default function SupportApp() {
+  const t = useStrings()
+  return (
+    <div className="relative isolate overflow-x-clip">
+      <a
+        className="absolute -top-16 left-4 z-30 rounded-lg bg-ink px-4 py-2 text-surface focus:top-4"
+        href="#main"
+      >
+        {t.skipToContent}
+      </a>
+      <FlowerField />
+      <Header page="support" />
+      <main id="main">
+        <Intro />
+        <Tiers />
+        <GoldenWall />
+        <Supported />
+      </main>
+      <Footer />
+    </div>
+  )
+}
+
+/** The big Sponsor button: the contact form's Send button, a size larger. */
+function SponsorButton() {
+  const t = useStrings().support
+  return (
+    <a className={`${button.primary} px-5 py-2.5 text-base`} href={sponsorsUrl} {...newTab}>
+      <HeartIcon className="text-label" />
+      {t.button}
+    </a>
+  )
+}
+
+/** The page's hero: the label pill, the title in the sunset's colours, why it matters, the button. */
+function Intro() {
+  const t = useStrings().support
+  return (
+    <section
+      id="top"
+      className="wrapper grid place-items-center gap-x-10 pt-6 text-center md:grid-cols-[1fr_auto] md:justify-items-stretch md:pt-10 md:text-left"
+      aria-labelledby="support-title"
+    >
+      <div className="pb-6 md:pb-10">
+        <p className="mx-auto flex w-fit items-center gap-2 rounded-full border border-accent/40 bg-label py-1 pr-3 pl-1.5 text-[0.7rem] font-bold tracking-wider whitespace-nowrap text-accent uppercase min-[400px]:pr-4 min-[400px]:text-xs sm:text-sm sm:tracking-widest md:mx-0">
+          <img className="size-7 object-contain" src={unicorn} alt="" width={28} height={28} />
+          <span>{t.label}</span>
+        </p>
+        <h1
+          id="support-title"
+          className="mx-auto mt-4 mb-3 w-fit text-mane text-[clamp(2.5rem,7vw,4.75rem)] leading-[1.1] font-bold tracking-tight md:mx-0"
+        >
+          {t.title}
+        </h1>
+        <div className="mx-auto max-w-150 space-y-3 text-left text-[clamp(1rem,2vw,1.15rem)] leading-snug text-pretty text-muted md:mx-0">
+          {t.intro.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+        <div className="mt-6 flex flex-col items-center gap-2 md:items-start">
+          <SponsorButton />
+          <p className="text-sm text-muted">{t.customAmount}</p>
+        </div>
+      </div>
+
+      {/* The unicorn in a round frame of the sunset, where the portfolio has my photo. */}
+      <div className="order-first mb-6 rounded-full bg-mane p-1 shadow-xl shadow-ink/15 md:order-none md:mb-10">
+        <div className="grid aspect-square w-34 place-items-center rounded-full bg-card sm:w-40 md:w-[clamp(10rem,19vw,14rem)]">
+          <img className="w-3/5" src={unicorn} alt="" width={160} height={192} />
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/** A tier in the visitor's language; without a Hungarian text, the English one. */
+function useLocalTier(tier: Tier): Tier {
+  const { language } = useLanguage()
+  const hu = language === 'hu' ? tiersHu[tierKey(tier)] : undefined
+  return hu ? { ...tier, ...hu } : tier
+}
+
+/**
+ * A tier as a card: the emoji, the name, the price and what the sponsor gets. The whole card opens
+ * the Sponsors profile. Lucky numbers get a clover pill; the Golden Unicorns shine in gold.
+ */
+function TierCard({ tier: data }: { tier: Tier }) {
+  const t = useStrings().support
+  const tier = useLocalTier(data)
+  const golden = isGolden(data)
+  const lucky = LUCKY.includes(data.amount)
+  return (
+    <li
+      className={`relative flex flex-col gap-2 rounded-2xl border p-5 transition-[scale,border-color,box-shadow] duration-200 hover:shadow-lg active:scale-[0.98] motion-reduce:transition-none ${
+        golden
+          ? 'border-2 border-gold bg-[linear-gradient(160deg,color-mix(in_oklab,var(--color-gold)_28%,var(--color-card)),var(--color-card)_70%)] shadow-gold/30 hover:shadow-gold/40'
+          : 'border-line bg-card hover:border-accent/60 hover:shadow-ink/10'
+      }`}
+    >
+      <div className="flex items-start justify-between gap-2">
+        <span aria-hidden="true" className="text-4xl leading-none">
+          {tier.emoji}
+        </span>
+        {(lucky || golden) && (
+          <span
+            className={`rounded-full px-2 py-px text-[0.65rem] font-semibold whitespace-nowrap ${
+              golden ? 'bg-gold text-midnight' : 'pill'
+            }`}
+          >
+            {golden ? 'VIP' : `🍀 ${t.lucky}`}
+          </span>
+        )}
+      </div>
+      <h4 className="text-lg leading-tight font-bold tracking-tight">{tier.name}</h4>
+      <p className="flex items-baseline gap-1.5">
+        <span className="text-3xl font-extrabold tracking-tight text-accent tabular-nums">
+          ${tier.amount}
+        </span>
+        <span className="text-sm text-muted">{tier.oneTime ? t.once : t.perMonth}</span>
+      </p>
+      <p className={bodyText}>{tier.perks}</p>
+      {/* The whole card is the link; its name says which tier it is. */}
+      <a
+        className="absolute inset-0 rounded-2xl"
+        href={sponsorsUrl}
+        aria-label={t.choose(tier.name)}
+        title={t.choose(tier.name)}
+        {...newTab}
+      />
+    </li>
+  )
+}
+
+function Tiers() {
+  const t = useStrings().support
+  const monthly = tiers.filter((tier) => !tier.oneTime)
+  const oneTime = tiers.filter((tier) => tier.oneTime)
+  return (
+    <Section id="tiers" title={t.tiersTitle}>
+      <h3 className="mb-4 text-2xl font-extrabold tracking-tight">{t.monthly}</h3>
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {monthly.map((tier) => (
+          <TierCard key={tierKey(tier)} tier={tier} />
+        ))}
+      </ul>
+      <h3 className="mt-10 mb-4 text-2xl font-extrabold tracking-tight">{t.oneTime}</h3>
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {oneTime.map((tier) => (
+          <TierCard key={tierKey(tier)} tier={tier} />
+        ))}
+      </ul>
+      <p className="mt-6 text-center text-sm text-muted">{t.customAmount}</p>
+    </Section>
+  )
+}
+
+/** The Golden sponsors: their names (and logos) in gold, or a shiny empty spot until the first. */
+function GoldenWall() {
+  const t = useStrings().support
+  return (
+    <Section id="golden" title={t.goldenTitle} subtitle={t.goldenSubtitle}>
+      {goldenSponsors.length > 0 ? (
+        <ul className="flex flex-wrap gap-3">
+          {goldenSponsors.map((sponsor) => (
+            <li key={sponsor.href}>
+              <a
+                className="flex items-center gap-2 rounded-full border-2 border-gold bg-card py-1.5 pr-4 pl-2 font-semibold transition-colors hover:border-accent hover:text-accent"
+                href={sponsor.href}
+                {...newTab}
+              >
+                {sponsor.logo ? (
+                  <img className="size-7 rounded-full" src={sponsor.logo} alt="" />
+                ) : (
+                  <span aria-hidden="true">✨🦄</span>
+                )}
+                {sponsor.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className="grid min-h-32 place-items-center gap-4 rounded-2xl border-2 border-dashed border-gold bg-surface/25 p-6 text-center text-[0.95rem] text-muted">
+          <p className="max-w-120 text-pretty">{t.goldenEmpty}</p>
+          <SponsorButton />
+        </div>
+      )}
+    </Section>
+  )
+}
+
+/** The projects a sponsorship supports: the portfolio's own cards. */
+function Supported() {
+  const t = useStrings().support
+  const { language } = useLanguage()
+  const shown = supportedProjects
+    .map((title) => projects.find((project) => project.title === title))
+    .filter((project) => project !== undefined)
+    .map((project) =>
+      language === 'hu' && projectDescriptionsHu[project.title]
+        ? { ...project, description: projectDescriptionsHu[project.title] }
+        : project,
+    )
+  return (
+    <Section id="projects" title={t.projectsTitle} subtitle={t.projectsSubtitle}>
+      {/* Phones: a row of cards to swipe through, as on the portfolio. From md: a grid. */}
+      <div className="-mx-4 flex snap-x snap-mandatory scroll-px-4 [scrollbar-width:none] gap-4 overflow-x-auto px-4 py-5 md:mx-0 md:grid md:grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] md:overflow-visible md:p-0 lg:grid-cols-3 lg:gap-5">
+        {shown.map((project) => (
+          <ProjectCard key={project.title} project={project} />
+        ))}
+      </div>
+      <p className={`mt-8 text-center ${bodyText}`}>
+        <a
+          className="font-semibold text-ink underline decoration-accent underline-offset-4 hover:text-accent"
+          href="../"
+        >
+          {t.portfolio}
+        </a>
+      </p>
+      <p className="mt-2 text-center font-semibold text-ink">{t.thanks} 🦄</p>
+    </Section>
+  )
+}
+
+// SPDX-FileCopyrightText: 2026 R. Rika
+// SPDX-License-Identifier: MIT
+// Reusing this code is fine with my name kept on it, but please don't present it as your own original work.
