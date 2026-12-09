@@ -7,22 +7,24 @@ import { CardBlooms } from './garden/CardBlooms.tsx'
 import { GitHubIcon, GitLabIcon, GlobeIcon } from './icons.tsx'
 import { bodyText } from './text.ts'
 
-/** A pill's icon: a one-colour brand logo, a colour logo file, or an emoji. */
+/** A pill's icon in the pill's own colours: a logo, or an emoji, which the gradient turns into
+ *  a one-colour silhouette; the two colour logo files in grey. */
 function TagIconView({ icon }: { icon: TagIcon }) {
   if (icon.kind === 'emoji') {
     return (
-      <span aria-hidden="true" className="text-[0.55rem] leading-none">
+      <span aria-hidden="true" className="text-[0.55rem] leading-none opacity-75 grayscale">
         {icon.emoji}
       </span>
     )
   }
-  if (icon.kind === 'image') return <img src={icon.src} alt="" className="size-2.5" />
+  if (icon.kind === 'image')
+    return <img src={icon.src} alt="" className="size-2.5 opacity-75 grayscale" />
   return (
     <svg
       viewBox="0 0 24 24"
       aria-hidden="true"
       className="size-2.5 shrink-0"
-      fill={icon.color ?? 'currentColor'}
+      fill="var(--pill-from)"
     >
       <path d={icon.path} />
     </svg>
@@ -142,7 +144,7 @@ export function ProjectCard({ project }: { project: Project }) {
                 <li
                   key={pill.label}
                   data-pill
-                  className={`inline-flex items-center gap-1 rounded-full py-px pr-1.5 text-[0.6rem] leading-normal pill ${pill.fun ? 'pl-1.5 font-extrabold' : 'pl-1'}`}
+                  className={`inline-flex items-center gap-1 rounded-full pill-ink py-px pr-1.5 text-[0.6rem] leading-normal ${pill.fun ? 'pl-1.5 font-extrabold' : 'pl-1'}`}
                 >
                   {pill.icon && <TagIconView icon={pill.icon} />}
                   {pill.label}

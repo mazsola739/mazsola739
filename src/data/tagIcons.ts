@@ -7,7 +7,6 @@ import {
   siClaudecode,
   siCodewars,
   siCss,
-  siCssmodules,
   siDocker,
   siEslint,
   siExpress,
@@ -46,21 +45,12 @@ import vscode from '../assets/tech/vscode.svg'
  *  logo file where Simple Icons has none, or an emoji for browser features and ideas without a
  *  logo of their own. */
 export type TagIcon =
-  | { kind: 'logo'; path: string; color?: string }
+  | { kind: 'logo'; path: string }
   | { kind: 'image'; src: string }
   | { kind: 'emoji'; emoji: string }
 
-/** The brand colour, unless it is so dark or so light that it would vanish on one of the
- *  themes' cards: then the pill's own text colour. */
-const logo = (icon: SimpleIcon): TagIcon => {
-  const [r, g, b] = [0, 2, 4].map((i) => Number.parseInt(icon.hex.slice(i, i + 2), 16) / 255)
-  const light = 0.2126 * r + 0.7152 * g + 0.0722 * b
-  return {
-    kind: 'logo',
-    path: icon.path,
-    color: light > 0.12 && light < 0.85 ? `#${icon.hex}` : undefined,
-  }
-}
+/** Only the logo's shape: the pill paints it in the timeline's colour. */
+const logo = (icon: SimpleIcon): TagIcon => ({ kind: 'logo', path: icon.path })
 const emoji = (e: string): TagIcon => ({ kind: 'emoji', emoji: e })
 
 export const tagIcons: Record<string, TagIcon> = {
@@ -76,7 +66,8 @@ export const tagIcons: Record<string, TagIcon> = {
   CLI: emoji('⌨️'),
   Codewars: logo(siCodewars),
   CSS: logo(siCss),
-  'CSS Modules': logo(siCssmodules),
+  // The CSS Modules logo is a word mark, unreadable this small: the CSS shield instead.
+  'CSS Modules': logo(siCss),
   'Data visualisation': emoji('📊'),
   Docker: logo(siDocker),
   Emotion: emoji('👩‍🎤'),
@@ -90,7 +81,7 @@ export const tagIcons: Record<string, TagIcon> = {
   IndexedDB: emoji('🗄️'),
   JavaScript: logo(siJavascript),
   Jest: logo(siJest),
-  'Lively Wallpaper': emoji('🖼️'),
+  'Lively Wallpaper': emoji('✨'),
   MCP: logo(siModelcontextprotocol),
   MikroORM: emoji('🗃️'),
   MobX: logo(siMobx),

@@ -110,6 +110,19 @@
     linear-gradient(90deg, var(--pill-from), var(--pill-to)) border-box;
 }
 
+/* A card's skill pill as ink: no fill, the word and its outline in the timeline's colours,
+   running left to right like the stripe beside the card. --pill-ink-lift brightens them on
+   the night-blue cards. */
+@utility pill-ink {
+  --pill-from: color-mix(in oklab, var(--pill-a, var(--color-sky)), white var(--pill-ink-lift, 0%));
+  --pill-to: color-mix(in oklab, var(--pill-b, var(--color-sky)), white var(--pill-ink-lift, 0%));
+  border: 1px solid var(--pill-from);
+  background: linear-gradient(90deg, var(--pill-from), var(--pill-to));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
 /* The sunset stripe, from raspberry to sunflower yellow. */
 @utility bg-mane {
   background-image: linear-gradient(
@@ -183,6 +196,7 @@
        instead, so the wine-coloured pills don't sink into the blue. */
     --pill-tint: 12%;
     --pill-lift: 30%;
+    --pill-ink-lift: 40%;
     --color-mane-1: #ff5a95;
     --color-mane-2: #ff7ab0;
     --color-mane-3: #ff8f86;
