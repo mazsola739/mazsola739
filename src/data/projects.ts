@@ -9,6 +9,7 @@ import noPressure from '../assets/projects/no-pressure.webp'
 import nodejsMentoring from '../assets/projects/nodejs-mentoring.webp'
 import projectRampup from '../assets/projects/project-rampup.webp'
 import reactFundamentals from '../assets/projects/react-fundamentals.webp'
+import rikaAiDevkit from '../assets/projects/rika-ai-devkit.webp'
 import rikaBuild from '../assets/projects/rika-build.webp'
 import rikaCheatSheets from '../assets/projects/rika-cheat-sheets.webp'
 import rikaDataRefinement from '../assets/projects/rika-data-refinement.webp'
@@ -396,6 +397,18 @@ export const projects: Project[] = [
     repo: 'https://github.com/mazsola739/wicked-plan',
     image: wickedPlan,
     underConstruction: true,
+  },
+  {
+    title: 'Rika AI Dev Kit',
+    level: 4,
+    year: '2026',
+    description:
+      'These tools took shape during my everyday work with AI, and I felt they were worth sharing with the world. Every AI coding agent gets a short overview of the project, the checks and tests report only what failed, and several agents work on one repository without stepping on each other, with a shared task board and a web page to watch them. As Claude Code plugins and an npm package.',
+    tags: ['Bun', 'JavaScript', 'Git', 'Claude Code', 'MCP', 'GitHub Actions'],
+    fun: "Don't panic",
+    live: 'https://mazsola739.github.io/rika-ai-devkit/',
+    repo: 'https://github.com/mazsola739/rika-ai-devkit',
+    image: rikaAiDevkit,
   },
 ]
 
