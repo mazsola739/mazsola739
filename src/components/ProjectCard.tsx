@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { type ReactNode, useLayoutEffect, useRef } from 'react'
 import type { Project } from '../data/projects.ts'
 import { type TagIcon, tagIcons } from '../data/tagIcons.ts'
 import { useStrings } from '../i18n/language.tsx'
@@ -46,6 +46,28 @@ function pillsOf(project: Project) {
   return pills
 }
 
+/** Marks the skills that end a line (the next one wrapped below), so their dot can hide. The
+ *  dot keeps its room, only turns invisible, so hiding it never changes where the lines break. */
+function useLineEnds() {
+  const list = useRef<HTMLUListElement>(null)
+  useLayoutEffect(() => {
+    const ul = list.current
+    if (!ul) return
+    const mark = () => {
+      const items = [...ul.children] as HTMLElement[]
+      items.forEach((li, i) => {
+        const next = items[i + 1]
+        li.toggleAttribute('data-line-end', !!next && next.offsetTop > li.offsetTop)
+      })
+    }
+    mark()
+    const observer = new ResizeObserver(mark)
+    observer.observe(ul)
+    return () => observer.disconnect()
+  }, [])
+  return list
+}
+
 /** The buttons sit above the card's cover link, so each opens on its own and lights up alone. */
 const aboveCover = 'relative z-1'
 
@@ -61,6 +83,7 @@ const aboveCover = 'relative z-1'
 export function ProjectCard({ project }: { project: Project }) {
   const main = project.live ? 'live' : 'repo'
   const t = useStrings().card
+  const skills = useLineEnds()
   const building = project.underConstruction === true
   /** A round link button at the bottom of the card. */
   const link = (href: string, className: string, title: string, label: string, icon: ReactNode) => (
@@ -138,6 +161,7 @@ export function ProjectCard({ project }: { project: Project }) {
               in the same colours parts each from the next. */}
           {(project.tags.length > 0 || project.fun) && (
             <ul
+              ref={skills}
               className="mt-auto flex flex-wrap gap-y-1 border-t border-line pt-3"
               aria-label={t.technologies}
             >
@@ -145,7 +169,7 @@ export function ProjectCard({ project }: { project: Project }) {
                 <li
                   key={pill.label}
                   data-pill
-                  className={`inline-flex items-center gap-1 pill-ink text-[0.65rem] leading-normal not-last:after:mx-2 not-last:after:font-extrabold not-last:after:content-['·'] ${pill.fun ? 'font-extrabold' : ''}`}
+                  className={`inline-flex items-center gap-1 pill-ink text-[0.65rem] leading-normal not-last:after:mx-2 not-last:after:font-extrabold not-last:after:content-['·'] data-line-end:after:invisible ${pill.fun ? 'font-extrabold' : ''}`}
                 >
                   {pill.icon && <TagIconView icon={pill.icon} />}
                   {pill.label}
