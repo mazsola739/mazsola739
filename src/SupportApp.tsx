@@ -49,7 +49,7 @@ export default function SupportApp() {
         <GoldenWall />
         <Supported />
       </main>
-      <Footer />
+      <Footer page="support" />
     </div>
   )
 }

@@ -15,7 +15,7 @@ import { ArrowUpIcon } from './icons.tsx'
  * of the window, so it is clear there is more below. The up button would have nowhere to go there
  * anyway.
  */
-export function Footer() {
+export function Footer({ page = 'portfolio' }: { page?: 'portfolio' | 'support' }) {
   const year = new Date().getFullYear()
   const scrolled = useScrolled()
   const t = useStrings()
@@ -39,7 +39,18 @@ export function Footer() {
               {t.footer.codingSince(profile.codingSince)}
               <span className="sm:hidden"> · React + Vite</span>
             </p>
-            <p className="hidden truncate text-xs sm:block">{t.footer.madeWith(year)}</p>
+            <p className="hidden truncate text-xs sm:block">
+              {t.footer.madeWith(year)}
+              {/* The way to the support page; on the support page itself there is no need. */}
+              {page === 'portfolio' && (
+                <>
+                  {' · '}
+                  <a className="font-semibold text-accent hover:underline" href="./support/">
+                    ♥ {t.header.sponsorTitle}
+                  </a>
+                </>
+              )}
+            </p>
           </div>
         </div>
         <a

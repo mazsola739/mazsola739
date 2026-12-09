@@ -4,7 +4,7 @@ Full-stack developer. I've been coding since 2020: from a first “Hello, world!
 Since 2025 I've been sharpening my skills with AI, with GitHub Copilot and Claude as my everyday pair programmers.
 
 **[Portfolio](https://mazsola739.github.io/mazsola739/)** · **[CV](https://mazsola739.github.io/rika-cv/)** ·
-[GitLab](https://gitlab.com/mazsola739)
+[GitLab](https://gitlab.com/mazsola739) · 💙 [Sponsor me](https://mazsola739.github.io/mazsola739/support/)
 
 ## Highlights
 
