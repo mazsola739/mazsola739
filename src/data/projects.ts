@@ -124,7 +124,7 @@ export const projects: Project[] = [
     year: '2021',
     description:
       'The homework from my first junior front-end course, gathered in one bunch: everything from HTML through CSS to JavaScript, on one page.',
-    tags: ['HTML', 'CSS', 'SCSS', 'Bootstrap', 'JavaScript', 'ESLint', 'Git'],
+    tags: ['HTML', 'CSS', 'Sass', 'Bootstrap', 'JavaScript', 'ESLint', 'Git'],
     fun: 'Noob',
     live: 'https://mazsola739.gitlab.io/rika-fl-hu1/',
     gitlab: 'https://gitlab.com/mazsola739/rika-fl-hu1',
@@ -184,7 +184,7 @@ export const projects: Project[] = [
     year: '2021',
     description:
       'Out of curiosity, I built the same courses app I had written in React in Angular too, with forms, routing, services and an NgRx store. Sadly, Angular and I never became friends.',
-    tags: ['Angular', 'TypeScript', 'NgRx', 'RxJS', 'SCSS'],
+    tags: ['Angular', 'TypeScript', 'NgRx', 'RxJS', 'Sass'],
     fun: 'Not my taste',
     live: 'https://mazsola739.gitlab.io/rika-angular-fundamentals/',
     gitlab: 'https://gitlab.com/mazsola739/rika-angular-fundamentals',
@@ -232,7 +232,7 @@ export const projects: Project[] = [
     year: '2023',
     description:
       'I had to build this blog when applying for a project: a responsive blog from a Figma design, with paginated posts from a mock API, detail pages, tags, reading time and a light / dark theme. A static export, so it runs on GitHub Pages too.',
-    tags: ['Next.js', 'React', 'TypeScript', 'SCSS modules'],
+    tags: ['Next.js', 'React', 'TypeScript', 'Sass modules'],
     fun: 'Yet another framework',
     live: 'https://mazsola739.github.io/rika-nextjs-blog/',
     repo: 'https://github.com/mazsola739/rika-nextjs-blog',
@@ -256,7 +256,7 @@ export const projects: Project[] = [
     year: '2024',
     description:
       'It grew out of the homework of an advanced React course: a streaming-site-style movie and TV show browser with an Express back end that covers every move of a REST API, from fetching titles to adding, editing and deleting them (GET, POST, PUT, DELETE). On the live site it runs in the browser, without a server.',
-    tags: ['React', 'TypeScript', 'Redux Toolkit', 'Axios', 'Emotion', 'Formik'],
+    tags: ['React', 'TypeScript', 'Redux', 'Axios', 'Emotion', 'Formik'],
     live: 'https://mazsola739.github.io/rikaflix/',
     repo: 'https://github.com/mazsola739/rikaflix',
     image: rikaflix,
