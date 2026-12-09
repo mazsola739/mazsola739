@@ -84,7 +84,7 @@ export const projectDescriptionsHu: Record<string, string> = {
   'Wicked Plan':
     'Nem hivatalos rajongói oldal egy streamingen futó műsor nyomán. Még dolgozom rajta.',
   'Rika AI Dev Kit':
-    'Ezek az eszközök az AI-jal végzett mindennapi munkám során alakultak ki, és úgy éreztem, érdemes megosztani őket a világgal. Minden AI kódoló agent rövid áttekintést kap a projektről, az ellenőrzések és a tesztek csak azt jelentik, ami elbukott, és több agent dolgozhat egy repón úgy, hogy nem lépnek egymás lábára, közös feladattáblával és egy weboldallal, ahol nyomon követhetők. Claude Code pluginként és npm-csomagként.',
+    'Ezek az eszközök az AI-jal végzett mindennapi munkám során alakultak ki, és úgy éreztem, érdemes megosztani őket a világgal. Minden AI kódoló agent rövid áttekintést kap a projektről, az ellenőrzések és a tesztek csak azt jelentik, ami elbukott, és több agent dolgozhat egymás mellett egy repón úgy, hogy nem akadályozzák egymás munkáját, közös feladattáblával és egy weboldallal, ahol nyomon követhetők. Claude Code pluginként és npm-csomagként.',
 }
 
 // SPDX-FileCopyrightText: 2026 R. Rika
