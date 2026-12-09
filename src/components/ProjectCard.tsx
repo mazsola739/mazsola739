@@ -137,14 +137,14 @@ export function ProjectCard({ project }: { project: Project }) {
               The little joke hides among the technologies, in bold, at a spot of its own. */}
           {(project.tags.length > 0 || project.fun) && (
             <ul
-              className="mt-auto flex flex-wrap gap-1 border-t border-line pt-3"
+              className="mt-auto flex flex-wrap gap-x-3 gap-y-1 border-t border-line pt-3"
               aria-label={t.technologies}
             >
               {pillsOf(project).map((pill) => (
                 <li
                   key={pill.label}
                   data-pill
-                  className={`inline-flex items-center gap-1 rounded-full pill-ink py-px pr-1.5 text-[0.6rem] leading-normal ${pill.fun ? 'pl-1.5 font-extrabold' : 'pl-1'}`}
+                  className={`inline-flex items-center gap-1 pill-ink text-[0.65rem] leading-normal ${pill.fun ? 'font-extrabold' : ''}`}
                 >
                   {pill.icon && <TagIconView icon={pill.icon} />}
                   {pill.label}

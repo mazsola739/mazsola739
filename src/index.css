@@ -110,13 +110,12 @@
     linear-gradient(90deg, var(--pill-from), var(--pill-to)) border-box;
 }
 
-/* A card's skill pill as ink: no fill, the word and its outline in the timeline's colours,
+/* A card's skill as ink: no fill, no outline, the word and its icon in the timeline's colours,
    running left to right like the stripe beside the card. --pill-ink-lift brightens them on
    the night-blue cards. */
 @utility pill-ink {
   --pill-from: color-mix(in oklab, var(--pill-a, var(--color-sky)), white var(--pill-ink-lift, 0%));
   --pill-to: color-mix(in oklab, var(--pill-b, var(--color-sky)), white var(--pill-ink-lift, 0%));
-  border: 1px solid var(--pill-from);
   background: linear-gradient(90deg, var(--pill-from), var(--pill-to));
   background-clip: text;
   -webkit-background-clip: text;
