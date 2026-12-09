@@ -24,7 +24,7 @@ function TagIconView({ icon }: { icon: TagIcon }) {
       viewBox="0 0 24 24"
       aria-hidden="true"
       className="size-2.5 shrink-0"
-      fill="var(--pill-from)"
+      fill="var(--pill-icon, var(--pill-from))"
     >
       <path d={icon.path} />
     </svg>

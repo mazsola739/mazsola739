@@ -117,6 +117,14 @@
   --pill-from: color-mix(in oklab, var(--pill-a, var(--color-sky)), white var(--pill-ink-lift, 0%));
   --pill-to: color-mix(in oklab, var(--pill-b, var(--color-sky)), white var(--pill-ink-lift, 0%));
   background: linear-gradient(90deg, var(--pill-from), var(--pill-to));
+  /* On the light cards a colour may be no lighter than --pill-ink-max-l: the yellow turns
+     mustard and the orange deepens, while the darker pinks and purples stay as they are. */
+  --pill-icon: oklch(from var(--pill-from) min(l, var(--pill-ink-max-l, 1)) c h);
+  background: linear-gradient(
+    90deg,
+    oklch(from var(--pill-from) min(l, var(--pill-ink-max-l, 1)) c h),
+    oklch(from var(--pill-to) min(l, var(--pill-ink-max-l, 1)) c h)
+  );
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -167,6 +175,8 @@
   /* A soft glow at the top of the page that fades into the page color: morning light in the
      light theme, moonlight in the dark one (overridden below). */
   :root {
+    /* How light a card skill may be on the light cards (pill-ink). */
+    --pill-ink-max-l: 0.62;
     --page-glow: radial-gradient(70rem 34rem at 30% 0, #c1e8f2, transparent 70%);
   }
 
@@ -196,6 +206,7 @@
     --pill-tint: 12%;
     --pill-lift: 30%;
     --pill-ink-lift: 40%;
+    --pill-ink-max-l: 1;
     --color-mane-1: #ff5a95;
     --color-mane-2: #ff7ab0;
     --color-mane-3: #ff8f86;
