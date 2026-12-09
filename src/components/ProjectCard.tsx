@@ -49,7 +49,7 @@ export function ProjectCard({ project }: { project: Project }) {
             />
           </div>
         )}
-        <div className="flex flex-col gap-2.5 p-4 sm:p-5">
+        <div className="flex flex-1 flex-col gap-2.5 p-4 sm:p-5">
           {/* The year and the links share the top row: the links stay at hand without a row of
               their own, and the text below gets the room. */}
           <div className="flex min-h-9 shrink-0 items-center justify-between gap-3">
@@ -93,18 +93,28 @@ export function ProjectCard({ project }: { project: Project }) {
             )}
           </div>
           <p className={`text-pretty ${bodyText}`}>{project.description}</p>
-          {/* The tags belong to the text: what the project is made of. */}
-          {project.tags.length > 0 && (
-            <ul className="flex flex-wrap gap-1.5 pt-0.5" aria-label={t.technologies}>
-              {project.tags.map((tag) => (
-                <li key={tag} data-pill className="rounded-full px-2 py-px text-[0.7rem] pill">
-                  {tag}
-                </li>
-              ))}
-            </ul>
+          {/* The card's foot, under a thin line and always at the bottom, so the pills of cards side
+              by side sit at the same height: what the project is made of on the left, the little
+              joke as a pill of its own on the right. */}
+          {(project.tags.length > 0 || project.fun) && (
+            <div className="mt-auto flex items-end gap-3 border-t border-line pt-3">
+              <ul className="flex flex-1 flex-wrap gap-1.5" aria-label={t.technologies}>
+                {project.tags.map((tag) => (
+                  <li key={tag} data-pill className="rounded-full px-2 py-px text-[0.7rem] pill">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+              {project.fun && (
+                <span
+                  data-pill
+                  className="shrink-0 rounded-full px-2 py-px text-[0.7rem] font-semibold whitespace-nowrap pill"
+                >
+                  {project.fun}
+                </span>
+              )}
+            </div>
           )}
-          {/* The little joke is not a technology: a quiet italic line under the pills. */}
-          {project.fun && <p className="text-[0.8rem] text-muted italic">{project.fun}</p>}
         </div>
         {/* Clicking anywhere else on the card opens the main link too. This cover is a link of
             its own, hidden from screen readers and the keyboard (the buttons are there), so
