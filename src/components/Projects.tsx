@@ -295,9 +295,7 @@ export function Projects() {
                     <p className="mt-0.5 mb-2 text-sm text-muted italic md:col-start-2">
                       {level.tagline}
                     </p>
-                    <p className={`text-justify hyphens-auto md:col-start-2 ${bodyText}`}>
-                      {level.description}
-                    </p>
+                    <p className={`text-pretty md:col-start-2 ${bodyText}`}>{level.description}</p>
                   </div>
                 </div>
                 {/* Phones: a row of cards to swipe through, edge to edge, the next card peeking in

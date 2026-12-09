@@ -93,7 +93,7 @@
   margin-inline: auto;
 }
 
-/* A skill pill on a card: a tinted fill and a thin border, both running left to right from
+/* A skill pill on a card: a pale tinted fill and a thin border, both running left to right from
    --pill-a to --pill-b, the colours of the timeline beside it (set by Projects). --pill-lift
    mixes white into both colours, so the pills stay light enough on the night-blue cards. */
 @utility pill {
@@ -103,8 +103,8 @@
   background:
     linear-gradient(
       90deg,
-      color-mix(in oklab, var(--pill-from) var(--pill-tint, 30%), var(--color-card)),
-      color-mix(in oklab, var(--pill-to) var(--pill-tint, 30%), var(--color-card))
+      color-mix(in oklab, var(--pill-from) var(--pill-tint, 14%), var(--color-card)),
+      color-mix(in oklab, var(--pill-to) var(--pill-tint, 14%), var(--color-card))
     )
     padding-box,
     linear-gradient(90deg, var(--pill-from), var(--pill-to)) border-box;
@@ -181,7 +181,7 @@
     --color-level-0: #ffd84d;
     /* Less tint on the night-blue cards, where a strong yellow turns olive; a little white
        instead, so the wine-coloured pills don't sink into the blue. */
-    --pill-tint: 22%;
+    --pill-tint: 12%;
     --pill-lift: 30%;
     --color-mane-1: #ff5a95;
     --color-mane-2: #ff7ab0;

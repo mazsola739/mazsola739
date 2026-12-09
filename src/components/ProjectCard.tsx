@@ -92,25 +92,19 @@ export function ProjectCard({ project }: { project: Project }) {
               </span>
             )}
           </div>
-          <p className={`text-justify hyphens-auto ${bodyText}`}>{project.description}</p>
+          <p className={`text-pretty ${bodyText}`}>{project.description}</p>
           {/* The tags belong to the text: what the project is made of. */}
           {project.tags.length > 0 && (
-            <ul className="flex flex-wrap gap-1 pt-0.5" aria-label={t.technologies}>
+            <ul className="flex flex-wrap gap-1.5 pt-0.5" aria-label={t.technologies}>
               {project.tags.map((tag) => (
-                <li key={tag} data-pill className="rounded-full px-1.5 py-px text-[0.6rem] pill">
+                <li key={tag} data-pill className="rounded-full px-2 py-px text-[0.7rem] pill">
                   {tag}
                 </li>
               ))}
-              {project.fun && (
-                <li
-                  data-pill
-                  className="rounded-full px-1.5 py-px text-[0.6rem] font-semibold pill"
-                >
-                  {project.fun}
-                </li>
-              )}
             </ul>
           )}
+          {/* The little joke is not a technology: a quiet italic line under the pills. */}
+          {project.fun && <p className="text-[0.8rem] text-muted italic">{project.fun}</p>}
         </div>
         {/* Clicking anywhere else on the card opens the main link too. This cover is a link of
             its own, hidden from screen readers and the keyboard (the buttons are there), so
