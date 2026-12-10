@@ -383,7 +383,12 @@ function ProjectLevels() {
                       ) : (
                         <span className="h-8 w-12 shrink-0 rounded-md bg-line/40" />
                       )}
-                      <span className="min-w-0 truncate font-medium">{project.title}</span>
+                      <span
+                        className="line-clamp-2 min-w-0 leading-tight font-medium"
+                        title={project.title}
+                      >
+                        {project.shortTitle ?? project.title}
+                      </span>
                     </>
                   )
                   return (

@@ -35,6 +35,8 @@ export type Level = {
 
 export type Project = {
   title: string
+  /** A shorter title for tight spots, like the level lists of the support page. */
+  shortTitle?: string
   /** Which level (Level.id) the project belongs to. */
   level: number
   year: string
@@ -342,6 +344,7 @@ export const projects: Project[] = [
   },
   {
     title: "Rika's One Night Ultimate Game",
+    shortTitle: 'One Night Ultimate Game',
     level: 4,
     year: '2022–2026',
     description:
