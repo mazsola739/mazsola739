@@ -159,10 +159,10 @@ export const en: Strings = {
     pageTitle: `Sponsor ${profile.nickname} – GitHub Sponsors`,
     label: 'Open source',
     labelNote: 'Powered by you',
-    title: `Become a sponsor to ${profile.nickname}`,
+    title: `Sponsor ${profile.nickname}`,
     intro: [
-      "I've been coding since 2020, from a first “Hello, world!” to full-stack apps and developer tools built together with AI. Most of what I make is open source: an npm package with 35,000+ downloads, a VS Code theme, and lately Rika AI Dev Kit, a toolkit for working with AI coding agents.",
-      'Your sponsorship buys me time to keep these tools maintained, documented and free, and to build the next ones. Thank you for being here. Don’t panic. 💙',
+      "I've been coding since 2020, from a first “Hello, world!” to full-stack apps, games, mentoring and developer tools built together with AI. Some of it you can download and use yourself: an npm package with 35,000+ downloads, a VS Code theme, and lately Rika AI Dev Kit, a toolkit for working with AI coding agents.",
+      'Your sponsorship buys me time for all of it: to keep my projects maintained, documented and free, and to build the next ones. Thank you for being here. Don’t panic. 💙',
     ],
     button: 'Sponsor on GitHub',
     customAmount: 'Any amount works: GitHub also lets you pick your own.',

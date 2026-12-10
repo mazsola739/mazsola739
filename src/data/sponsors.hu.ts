@@ -2,25 +2,25 @@
 export const tiersHu: Record<string, { name: string; tagline: string; rewards: string[] }> = {
   '3-monthly': {
     name: 'Gumikacsa',
-    tagline: 'Háp. Én magyarázok, te figyelsz, a bug elmenekül.',
-    rewards: ['A neved a támogatók listáján, egy kis kacsával'],
+    tagline: 'Háp. Én elmagyarázom a kódom, te bólogatsz.',
+    rewards: ['Egy kiskacsa a neved mellett a támogatói listán'],
   },
   '7-monthly': {
     name: 'Szerencsehetes',
-    tagline: 'A havi talizmánom.',
+    tagline: 'Minden hónapban te hozod a szerencsét.',
     rewards: ['A neved egy lóherével egy általad választott Noob projektben'],
   },
   '14-monthly': {
     name: 'Programozótárs',
-    tagline: 'Natasa és Sura jóváhagyja, főleg úgy, hogy ráül a billentyűzetre.',
+    tagline: 'Natasa és Sura minden sort átnéz, amikor épp nem alszik rajta.',
     rewards: [
       'A neved egy általad választott Junior projektben',
-      'Elsőként hallasz az új eszközökről',
+      'Korai betekintés abba, amin épp dolgozom',
     ],
   },
   '39-monthly': {
     name: 'Unikornis',
-    tagline: 'Ritka, varázslatos, és mellettem áll.',
+    tagline: 'Olyan ritka, mint egy bugmentes kiadás.',
     rewards: [
       'A neved vagy a logód egy általad választott Medior projektben',
       'Elsőként hallasz az új eszközökről',
@@ -28,11 +28,11 @@ export const tiersHu: Record<string, { name: string; tagline: string; rewards: s
   },
   '77-monthly': {
     name: 'Arany Unikornis',
-    tagline: 'Színarany. Tiéd a VIP-hely.',
+    tagline: 'Aranyat ér.',
     rewards: [
       'A logód egy általad választott Mazsola projekt tetején',
       'Egy köszönet a portfóliómon',
-      'A kéréseid előre kerülnek',
+      'A feature-kéréseid előre kerülnek',
     ],
   },
   '7-once': {
@@ -42,17 +42,17 @@ export const tiersHu: Record<string, { name: string; tagline: string; rewards: s
   },
   '27-once': {
     name: 'Bogár a 27. sorban',
-    tagline: 'Megvan, lecsaptuk, együtt.',
+    tagline: 'Ez nem bug, hanem feature.',
     rewards: ['A neved a támogatók listáján, egy katicával'],
   },
   '39-once': {
     name: 'Mazsola',
-    tagline: 'Luna lassan rád pislog. Ez macskául azt jelenti: szeretlek.',
+    tagline: 'Luna, a legbolyhosabb cicám, köszönetet dorombol.',
     rewards: ['A neved egy általad választott Noob projektben'],
   },
   '42-once': {
     name: 'A Válasz',
-    tagline: 'Az élet, a világmindenség meg a nyílt forráskód. A törölközőt ne felejtsd!',
+    tagline: 'A válasz az életre, a világmindenségre, meg mindenre. A törölközőt ne felejtsd!',
     rewards: ['A neved egy általad választott Junior projektben'],
   },
   '82-once': {
@@ -62,7 +62,7 @@ export const tiersHu: Record<string, { name: string; tagline: string; rewards: s
   },
   '128-once': {
     name: '128 bites',
-    tagline: '128 = 2⁷, a szülinapom pedig 02. 07. Torta mindenkinek! 🎂',
+    tagline: '2⁷ = 128, én pedig 02. 07-én születtem. Véletlen? Nem hiszem.',
     rewards: ['A neved vagy a logód egy általad választott Mazsola projektben'],
   },
   '314-once': {

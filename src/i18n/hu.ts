@@ -85,10 +85,10 @@ export const hu: Strings = {
     pageTitle: 'Támogasd Rikát – GitHub Sponsors',
     label: 'Nyílt forráskód',
     labelNote: 'Általad hajtva',
-    title: 'Légy Rika támogatója',
+    title: 'Támogasd Rikát',
     intro: [
-      '2020 óta kódolok: egy „Hello, world!”-del kezdtem, ma már full-stack appokat és fejlesztői eszközöket építek, az AI-jal együtt. Amit készítek, annak nagy része nyílt forráskódú: egy npm-csomag több mint 35 000 letöltéssel, egy VS Code-téma, és legújabban a Rika AI Dev Kit, egy eszközkészlet az AI kódoló agentekkel való munkához.',
-      'A támogatásod időt ad nekem arra, hogy ezeket az eszközöket karbantartsam, dokumentáljam és ingyenesen elérhetővé tegyem, és hogy megépítsem a következőket. Köszönöm, hogy itt vagy. Ne ess pánikba! 💙',
+      '2020 óta kódolok: egy „Hello, world!”-del kezdtem, ma már full-stack appokat, játékokat és fejlesztői eszközöket építek, az AI-jal együtt, és mentorálok is. Ezek közül néhányat le is tölthetsz és használhatsz: egy npm-csomag több mint 35 000 letöltéssel, egy VS Code-téma, és legújabban a Rika AI Dev Kit, egy eszközkészlet az AI kódoló agentekkel való munkához.',
+      'A támogatásod időt ad mindehhez: hogy a projektjeimet karbantartsam, dokumentáljam és ingyenesen elérhetővé tegyem, és hogy megépítsem a következőket. Köszönöm, hogy itt vagy. Ne ess pánikba! 💙',
     ],
     button: 'Támogatás a GitHubon',
     customAmount: 'Bármekkora összeg jól jön: a GitHubon saját összeget is választhatsz.',

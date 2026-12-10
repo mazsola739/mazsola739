@@ -107,7 +107,6 @@ function Intro() {
         </div>
         <div className="mt-6 flex flex-col items-center gap-2 md:items-start">
           <SponsorButton />
-          <p className="text-sm text-muted">{t.customAmount}</p>
         </div>
       </div>
 

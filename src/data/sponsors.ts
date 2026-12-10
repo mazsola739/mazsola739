@@ -50,7 +50,7 @@ export const tiers: Tier[] = [
     name: 'Rubber Duck',
     tierId: 693928,
     emoji: '🦆',
-    tagline: 'Quack. I explain, you listen, the bug runs away.',
+    tagline: 'Quack. I explain my code, you nod along.',
     rewards: ['Your name on the sponsors list, with a little duck'],
   },
   {
@@ -67,8 +67,8 @@ export const tiers: Tier[] = [
     oneTime: false,
     name: 'Pair Programmer',
     emoji: '💻',
-    tagline: 'Natasa and Sura approve, mostly by sitting on the keyboard.',
-    rewards: ['Your name in a Junior project you pick', 'First to hear about new tools'],
+    tagline: 'Natasa and Sura review every line, whenever they are not napping on it.',
+    rewards: ['Your name in a Junior project you pick', 'Early access to what I am building'],
   },
   {
     amount: 39,
@@ -76,7 +76,7 @@ export const tiers: Tier[] = [
     name: 'Unicorn',
     tierId: 693931,
     emoji: '🦄',
-    tagline: 'Rare, magical, and on my side.',
+    tagline: 'As rare as a bug-free release.',
     rewards: ['Your name or logo in a Medior project you pick', 'First to hear about new tools'],
   },
   {
@@ -84,11 +84,11 @@ export const tiers: Tier[] = [
     oneTime: false,
     name: 'Golden Unicorn',
     emoji: '✨🦄',
-    tagline: 'Pure gold. The VIP seat is yours.',
+    tagline: 'Worth its weight in gold.',
     rewards: [
       'Your logo at the top of a Raisin project you pick',
       'A thank-you on my portfolio',
-      'Your wishes jump the queue',
+      'Your feature requests go first',
     ],
   },
   {
@@ -104,7 +104,7 @@ export const tiers: Tier[] = [
     oneTime: true,
     name: 'Bug in Line 27',
     emoji: '🐛',
-    tagline: 'Found it, squashed it, together.',
+    tagline: "It's not a bug, it's a feature.",
     rewards: ['Your name on the sponsors list, with a ladybug'],
   },
   {
@@ -112,7 +112,7 @@ export const tiers: Tier[] = [
     oneTime: true,
     name: 'Raisin',
     emoji: '🍇',
-    tagline: "Luna gives you a slow blink. That's cat for love.",
+    tagline: 'Luna, my fluffiest cat, purrs a thank-you.',
     rewards: ['Your name in a Noob project you pick'],
   },
   {
@@ -120,7 +120,7 @@ export const tiers: Tier[] = [
     oneTime: true,
     name: 'The Answer',
     emoji: '🌌',
-    tagline: "Life, the universe and open source. Don't forget your towel.",
+    tagline: "The answer to life, the universe and everything. Don't forget your towel.",
     rewards: ['Your name in a Junior project you pick'],
   },
   {
@@ -136,7 +136,7 @@ export const tiers: Tier[] = [
     oneTime: true,
     name: '128-bit',
     emoji: '🤖',
-    tagline: '128 = 2⁷, and 2/7 is my birthday. Cake for everyone. 🎂',
+    tagline: '2⁷ = 128, and I was born on 2/7. Coincidence? I think not.',
     rewards: ['Your name or logo in a Raisin project you pick'],
   },
   {
