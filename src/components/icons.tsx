@@ -2,7 +2,7 @@
  * Small inline icons for links. They are decorative (the link text says where it goes),
  * so they are hidden from screen readers and take the text colour and size (1em).
  * GitHub mark: Octicons (MIT). GitLab tanuki: Simple Icons (CC0). Globe, LinkedIn, mail, file,
- * close (x) and arrow up: Lucide (ISC). Heart: Tabler Icons (MIT).
+ * close (x), arrow up, gem, grid and crown: Lucide (ISC). Heart: Tabler Icons (MIT).
  */
 type IconProps = { className?: string }
 
@@ -276,6 +276,60 @@ export function HeartIcon({ className }: IconProps) {
       {...stroke}
     >
       <path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" />
+    </svg>
+  )
+}
+
+/** The support page's tiers: a gem. */
+export function GemIcon({ className }: IconProps) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      width="1em"
+      height="1em"
+      viewBox="0 0 24 24"
+      {...stroke}
+    >
+      <path d="M6 3h12l4 6-10 13L2 9Z" />
+      <path d="M11 3 8 9l4 13 4-13-3-6" />
+      <path d="M2 9h20" />
+    </svg>
+  )
+}
+
+/** The support page's projects, by level: a grid of four. */
+export function GridIcon({ className }: IconProps) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      width="1em"
+      height="1em"
+      viewBox="0 0 24 24"
+      {...stroke}
+    >
+      <rect width="7" height="7" x="3" y="3" rx="1" />
+      <rect width="7" height="7" x="14" y="3" rx="1" />
+      <rect width="7" height="7" x="14" y="14" rx="1" />
+      <rect width="7" height="7" x="3" y="14" rx="1" />
+    </svg>
+  )
+}
+
+/** The support page's Golden sponsors: a crown. */
+export function CrownIcon({ className }: IconProps) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      width="1em"
+      height="1em"
+      viewBox="0 0 24 24"
+      {...stroke}
+    >
+      <path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" />
+      <path d="M5 21h14" />
     </svg>
   )
 }

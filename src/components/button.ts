@@ -5,9 +5,9 @@ export const button = {
 }
 
 /**
- * The six buttons of the sticky header (CV, GitHub, GitLab, Contact me, language, theme): the same
- * small circle with only an icon on every screen, a size smaller on phones to leave the page more
- * room. Words on all six were too much for the eye; the label is kept for screen readers (wrap it
+ * The buttons of the sticky header (CV, GitHub, GitLab, Contact me, language, theme, and the
+ * support page's sections): the same small circle with only an icon on every screen, a size
+ * smaller on phones to leave the page more room. Words on all of them were too much for the eye; the label is kept for screen readers (wrap it
  * in `headerLabel`) and the title shows it on hover. Night-blue icons, raspberry on hover like
  * every other round button on the page.
  */

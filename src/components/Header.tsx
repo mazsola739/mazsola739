@@ -3,12 +3,16 @@ import { isExternal, profile } from '../data/profile.ts'
 import { useStrings } from '../i18n/language.tsx'
 import { headerButton, headerLabel } from './button.ts'
 import { ContactButton } from './Contact.tsx'
-import { CvIcon, HeartIcon, LinkIcon } from './icons.tsx'
+import { CrownIcon, CvIcon, GemIcon, GridIcon, HeartIcon, LinkIcon } from './icons.tsx'
 import { LanguageToggle } from './LanguageToggle.tsx'
 import { ThemeToggle } from './ThemeToggle.tsx'
 
-/** The support page's sections in its menu, by their ids on the page. */
-const supportSections = ['tiers', 'levels', 'golden'] as const
+/** The support page's sections in its menu, by their ids on the page, each with its icon. */
+const supportSections = [
+  { id: 'tiers', Icon: GemIcon },
+  { id: 'levels', Icon: GridIcon },
+  { id: 'golden', Icon: CrownIcon },
+] as const
 
 /**
  * The sticky header: my photo and name on the left, so visitors still see who I am while they
@@ -51,13 +55,10 @@ export function Header({ page = 'portfolio' }: { page?: 'portfolio' | 'support' 
 
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           {onSupport &&
-            supportSections.map((id) => (
-              <a
-                key={id}
-                className="rounded-full px-2 py-1 text-xs font-semibold text-ink transition-colors hover:text-accent sm:px-3 sm:text-sm"
-                href={`#${id}`}
-              >
-                {t.header.supportNav[id]}
+            supportSections.map(({ id, Icon }) => (
+              <a key={id} className={headerButton} href={`#${id}`} title={t.header.supportNav[id]}>
+                <Icon />
+                <span className={headerLabel}>{t.header.supportNav[id]}</span>
               </a>
             ))}
           {!onSupport && profile.cv && (
