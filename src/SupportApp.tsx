@@ -141,17 +141,6 @@ const rarityCard: Record<Rarity, string> = {
   vip: 'border-gold bg-[linear-gradient(160deg,color-mix(in_oklab,var(--color-gold)_28%,var(--color-card)),var(--color-card)_70%)] shadow-gold/30 hover:shadow-gold/40',
 }
 
-/**
- * A tier's rarity colour on its card, as on the portfolio's project cards: the foot band in a
- * pastel of it (card-band reads --band-a and --band-b), the gold tiers with a gold outline too.
- */
-const rarityBand: Record<Rarity, string> = {
-  common: '[--band-a:var(--color-emerald-500)] [--band-b:var(--color-emerald-500)]',
-  rare: '[--band-a:var(--color-sky-500)] [--band-b:var(--color-sky-500)]',
-  elite: '[--band-a:var(--color-violet-500)] [--band-b:var(--color-violet-500)]',
-  vip: '[--band-a:var(--color-gold)] [--band-b:var(--color-gold)] [--band-tint:30%] border-gold',
-}
-
 /** The rarity label: a small chip in the card's colour, mixed with the ink so it reads in both themes. */
 const rarityChip: Record<Rarity, string> = {
   common:
@@ -177,11 +166,10 @@ function useLocalTier(tier: Tier): Tier {
 }
 
 /**
- * A tier as a card in the style of the portfolio's project cards: the badge (or the emoji,
- * without one) with the name and the price beside it, the rarity chip in the corner and the line
- * to smile at; what the sponsor gets on the foot band, in the rarity's colour. Every card in a row
- * is as tall as the others. The whole card opens the Sponsors profile; the gold tiers wear a VIP
- * chip on the badge.
+ * A tier as a compact card, four in a row, so the tiers take little scrolling: the badge (or the
+ * emoji, without one) with the name and the price beside it, the rarity chip in the corner, then
+ * the line to smile at and what the sponsor gets. The whole card opens the Sponsors profile. The
+ * gold tiers shine in gold, with a VIP chip.
  */
 function TierCard({ tier: data }: { tier: Tier }) {
   const t = useStrings().support
@@ -190,53 +178,50 @@ function TierCard({ tier: data }: { tier: Tier }) {
   const level = rarity(data)
   return (
     <li
-      className={`relative flex flex-col overflow-hidden rounded-2xl border border-line bg-card transition-[scale,border-color,box-shadow] duration-200 hover:border-accent/60 hover:shadow-lg hover:shadow-ink/10 active:scale-[0.98] motion-reduce:transition-none ${rarityBand[level]}`}
+      className={`relative flex flex-col gap-1.5 rounded-2xl border-2 p-3.5 transition-[scale,box-shadow] duration-200 hover:shadow-lg active:scale-[0.98] motion-reduce:transition-none ${rarityCard[level]}`}
     >
       <p
-        className={`absolute top-3 right-3 rounded-full border px-1.5 py-px text-[0.55rem] font-semibold tracking-widest uppercase ${rarityChip[level]}`}
+        className={`absolute top-2.5 right-2.5 rounded-full border px-1.5 py-px text-[0.55rem] font-semibold tracking-widest uppercase ${rarityChip[level]}`}
       >
         {t.rarity[level]}
       </p>
-      <div className="flex flex-col gap-2.5 p-4">
-        <div className="flex items-center gap-3">
-          <div className="relative shrink-0">
-            {badges[tierKey(data)] ? (
-              <img
-                className="size-14 rounded-full"
-                src={badges[tierKey(data)]}
-                alt=""
-                width={256}
-                height={256}
-                loading="lazy"
-              />
-            ) : (
-              <span aria-hidden="true" className="text-3xl leading-none">
-                {tier.emoji}
-              </span>
-            )}
-            {/* The gold tiers wear a VIP chip on the badge. */}
-            {golden && (
-              <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full bg-gold px-2 py-px text-[0.65rem] font-semibold whitespace-nowrap text-midnight shadow-sm">
-                VIP
-              </span>
-            )}
-          </div>
-          <div className="flex min-w-0 flex-col gap-0.5 pt-3">
-            <h4 className="text-lg leading-tight font-bold tracking-tight">{tier.name}</h4>
-            <p className="flex items-baseline gap-1.5 whitespace-nowrap">
-              <span className="text-2xl font-extrabold tracking-tight text-accent tabular-nums">
-                ${tier.amount}
-              </span>
-              <span className="text-xs text-muted">{tier.oneTime ? t.once : t.perMonth}</span>
-            </p>
-          </div>
+      <div className="flex items-center gap-2.5">
+        <div className="relative shrink-0">
+          {badges[tierKey(data)] ? (
+            <img
+              className="size-14 rounded-full"
+              src={badges[tierKey(data)]}
+              alt=""
+              width={256}
+              height={256}
+              loading="lazy"
+            />
+          ) : (
+            <span aria-hidden="true" className="text-3xl leading-none">
+              {tier.emoji}
+            </span>
+          )}
+          {/* The gold tiers wear a VIP chip on the badge. */}
+          {golden && (
+            <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full bg-gold px-2 py-px text-[0.65rem] font-semibold whitespace-nowrap text-midnight shadow-sm">
+              VIP
+            </span>
+          )}
         </div>
-        <p className={`text-pretty italic ${bodyText}`}>{tier.tagline}</p>
+        <div className="flex min-w-0 flex-col gap-0.5 pt-3">
+          <h4 className="leading-tight font-bold tracking-tight">{tier.name}</h4>
+          <p className="flex items-baseline gap-1.5 whitespace-nowrap">
+            <span className="text-2xl font-extrabold tracking-tight text-accent tabular-nums">
+              ${tier.amount}
+            </span>
+            <span className="text-xs text-muted">{tier.oneTime ? t.once : t.perMonth}</span>
+          </p>
+        </div>
       </div>
-      {/* The foot band: what the sponsor gets. */}
-      <ul className="mt-auto flex flex-col gap-1 px-4 py-3 card-band">
+      <p className="text-xs leading-snug text-muted italic">{tier.tagline}</p>
+      <ul className="flex flex-col gap-1">
         {tier.rewards.map((reward) => (
-          <li key={reward} className="flex gap-1.5 text-[0.8rem] leading-snug text-ink">
+          <li key={reward} className="flex gap-1.5 text-[0.8rem] leading-snug text-muted">
             <span aria-hidden="true" className={rarityStar[level]}>
               ✦
             </span>
@@ -257,10 +242,15 @@ function TierCard({ tier: data }: { tier: Tier }) {
 }
 
 /**
- * The tiers in a grid, four in a row on wide screens, every card as wide and as tall as the
- * others.
+ * The tiers in rows, centred, every card as wide as the others and as tall as the others in its
+ * row. On wide screens the five monthly tiers fit one row; the seven one-time tiers would be too
+ * narrow in one, so they sit four and three.
  */
-const tierGrid = 'grid auto-rows-fr gap-3 sm:grid-cols-2 lg:grid-cols-4'
+const tierRows = 'flex flex-wrap justify-center gap-3 *:w-full sm:*:w-[calc((100%-0.75rem)/2)]'
+const tierColumns: Record<Group, string> = {
+  monthly: 'lg:*:w-[calc((100%-3rem)/5)]',
+  oneTime: 'lg:*:w-[calc((100%-2.25rem)/4)]',
+}
 
 /** The two groups of tiers, in the order of the switch. */
 const groups = ['monthly', 'oneTime'] as const
@@ -330,7 +320,7 @@ function Tiers() {
         <p className="text-muted">{note}</p>
       </div>
       <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-${group}`}>
-        <ul className={tierGrid}>
+        <ul className={`${tierRows} ${tierColumns[group]}`}>
           {shown.map((tier) => (
             <TierCard key={tierKey(tier)} tier={tier} />
           ))}
