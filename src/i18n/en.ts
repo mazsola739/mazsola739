@@ -12,7 +12,14 @@ export type Strings = {
   skipToContent: string
   profile: Pick<Profile, 'name' | 'role' | 'roleNote' | 'definitions' | 'seeAlso'>
   hero: { alsoCalled: string; noun: string; seeAlso: string }
-  header: { cvTitle: string; cvLabel: string; sponsorTitle: string; homeTitle: string }
+  header: {
+    cvTitle: string
+    cvLabel: string
+    sponsorTitle: string
+    homeTitle: string
+    /** The support page's own menu: its sections. */
+    supportNav: { tiers: string; levels: string; golden: string }
+  }
   /** label: the other language's code, shown like an icon; name: that language's name, for screen readers. */
   language: { label: string; name: string; switchTo: string }
   theme: {
@@ -82,6 +89,7 @@ export type Strings = {
     goldenTitle: string
     goldenSubtitle: string
     goldenEmpty: string
+    goldenSample: string
     projectsTitle: string
     projectsSubtitle: string
     portfolio: string
@@ -99,6 +107,7 @@ export const en: Strings = {
     cvLabel: 'CV',
     sponsorTitle: 'Sponsor me',
     homeTitle: 'Back to the portfolio',
+    supportNav: { tiers: 'Tiers', levels: 'Projects', golden: 'Sponsors' },
   },
   language: { label: 'HU', name: 'Magyar', switchTo: 'Magyarul' },
   theme: {
@@ -175,10 +184,11 @@ export const en: Strings = {
     once: 'one time',
     rarity: { common: 'Common', rare: 'Rare', elite: 'Elite', vip: 'Legendary' },
     choose: (name) => `Choose ${name} on GitHub Sponsors`,
-    levelsTitle: 'Which project is which level',
-    levelsSubtitle: 'Pick your project here. Each one opens live.',
+    levelsTitle: 'Pick your project',
+    levelsSubtitle: 'Your tier says the level, you pick the project. Each one opens live.',
     goldenTitle: 'Golden sponsors',
     goldenSubtitle: 'The Golden Unicorns, with a place of honour on this wall.',
+    goldenSample: 'Sample',
     goldenEmpty:
       'This wall is still waiting for its first Golden Unicorn. ✨🦄 The spot is shiny, and it could be yours.',
     projectsTitle: 'What you support',

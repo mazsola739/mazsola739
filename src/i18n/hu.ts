@@ -24,6 +24,7 @@ export const hu: Strings = {
     cvLabel: 'CV',
     sponsorTitle: 'Támogass',
     homeTitle: 'Vissza a portfólióhoz',
+    supportNav: { tiers: 'Szintek', levels: 'Projektek', golden: 'Támogatók' },
   },
   language: { label: 'EN', name: 'English', switchTo: 'In English' },
   theme: {
@@ -101,10 +102,12 @@ export const hu: Strings = {
     once: 'egyszer',
     rarity: { common: 'Gyakori', rare: 'Ritka', elite: 'Elit', vip: 'Legendás' },
     choose: (name) => `${name} választása a GitHub Sponsorson`,
-    levelsTitle: 'Melyik projekt melyik szint',
-    levelsSubtitle: 'Itt választhatsz projektet. Mindegyik élőben nyílik meg.',
+    levelsTitle: 'Válassz projektet',
+    levelsSubtitle:
+      'A támogatásod szintje dönti el a projekt szintjét, a projektet te választod. Mindegyik élőben nyílik meg.',
     goldenTitle: 'Arany támogatók',
     goldenSubtitle: 'Az Arany Unikornisok, díszhellyel ezen a falon.',
+    goldenSample: 'Minta',
     goldenEmpty:
       'Ez a fal még az első Arany Unikornisára vár. ✨🦄 A hely csillog-villog, és lehet a tiéd is.',
     projectsTitle: 'Amit támogatsz',

@@ -1,4 +1,5 @@
 import { type CSSProperties, useLayoutEffect, useRef } from 'react'
+import goldenSample from './assets/golden-sample.webp'
 import unicorn from './assets/tiers/39-monthly.webp'
 import roleUnicorn from './assets/unicorn.webp'
 import { button } from './components/button.ts'
@@ -9,6 +10,7 @@ import { HeartIcon } from './components/icons.tsx'
 import { ProjectCard } from './components/ProjectCard.tsx'
 import { Section } from './components/Section.tsx'
 import { bodyText } from './components/text.ts'
+import { profile } from './data/profile.ts'
 import { levelsHu, projectDescriptionsHu } from './data/projects.hu.ts'
 import { levels, projects } from './data/projects.ts'
 import { tiersHu } from './data/sponsors.hu.ts'
@@ -280,9 +282,28 @@ function GoldenWall() {
           ))}
         </ul>
       ) : (
-        <div className="grid min-h-32 place-items-center gap-4 rounded-2xl border-2 border-dashed border-gold bg-surface/25 p-6 text-center text-[0.95rem] text-muted">
-          <p className="max-w-120 text-pretty">{t.goldenEmpty}</p>
-          <SponsorButton />
+        <div className="grid items-center gap-6 rounded-2xl border-2 border-dashed border-gold bg-surface/25 p-6 md:grid-cols-[auto_1fr]">
+          {/* A sample of a place on the wall, with me in it, so a sponsor sees what they get. */}
+          <figure className="relative mx-auto flex w-56 flex-col items-center gap-2 rounded-2xl border-2 border-gold bg-[linear-gradient(160deg,color-mix(in_oklab,var(--color-gold)_28%,var(--color-card)),var(--color-card)_70%)] p-5 text-center shadow-lg shadow-gold/30">
+            <span className="absolute -top-3 rounded-full bg-gold px-3 py-0.5 text-[0.65rem] font-semibold tracking-widest text-midnight uppercase">
+              {t.goldenSample}
+            </span>
+            <img
+              className="size-24 rounded-full border-4 border-gold object-cover"
+              src={goldenSample}
+              alt=""
+              width={192}
+              height={192}
+            />
+            <figcaption className="grid gap-0.5">
+              <span className="text-lg font-bold">{profile.nickname}</span>
+              <span className="text-sm text-muted">✨🦄 Golden Unicorn</span>
+            </figcaption>
+          </figure>
+          <div className="grid place-items-center gap-4 text-center text-[0.95rem] text-muted md:place-items-start md:text-left">
+            <p className="max-w-120 text-pretty">{t.goldenEmpty}</p>
+            <SponsorButton />
+          </div>
         </div>
       )}
     </Section>
@@ -312,15 +333,14 @@ function useEvenBands() {
   return root
 }
 
-/** A level's colour on the support page, like loot: green, blue, purple, gold. */
-const levelColor: Record<number, string> = {
-  1: 'border-emerald-500/70 text-emerald-600',
-  2: 'border-sky-500/70 text-sky-600',
-  3: 'border-violet-500/80 text-violet-600',
-  4: 'border-gold text-amber-600',
-}
+/** Each level in its colour, like loot: Noob green, Junior blue, Medior purple, Raisin gold. */
+const levelRarity: Record<number, Rarity> = { 1: 'common', 2: 'rare', 3: 'elite', 4: 'vip' }
 
-/** Which project belongs to which level, for the rewards; every name opens the project live. */
+/**
+ * Which project belongs to which level, for the rewards: a column per level in its colour, with
+ * the level's joke on top and its projects as small cards with their screenshot. Every project
+ * opens live (or its code, without a live page).
+ */
 function ProjectLevels() {
   const t = useStrings().support
   const { language } = useLanguage()
@@ -328,29 +348,55 @@ function ProjectLevels() {
     <Section id="levels" title={t.levelsTitle} subtitle={t.levelsSubtitle}>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {levels.map((level) => {
-          const title = language === 'hu' ? (levelsHu[level.id]?.title ?? level.title) : level.title
+          const text = language === 'hu' ? { ...level, ...levelsHu[level.id] } : level
+          const color = levelRarity[level.id] ?? 'common'
           const mine = projects.filter((project) => project.level === level.id)
           return (
             <li
               key={level.id}
-              className={`rounded-2xl border-2 bg-card p-4 ${levelColor[level.id]}`}
+              className={`flex flex-col gap-3 rounded-2xl border-2 p-4 ${rarityCard[color]}`}
             >
-              <h4 className="mb-2 text-lg font-bold">{title}</h4>
-              <ul className="flex flex-col gap-1 text-ink">
+              <div className="flex items-baseline justify-between gap-2">
+                <h4 className="text-xl font-bold tracking-tight">{text.title}</h4>
+                <span
+                  className={`rounded-full border px-2 py-px text-[0.6rem] font-semibold tracking-widest uppercase tabular-nums ${rarityChip[color]}`}
+                >
+                  {mine.length}
+                </span>
+              </div>
+              <p className="-mt-2 text-sm text-muted italic">{text.tagline}</p>
+              <ul className="flex flex-col gap-1.5">
                 {mine.map((project) => {
                   const href = project.live ?? project.repo ?? project.gitlab
+                  const inner = (
+                    <>
+                      {project.image ? (
+                        <img
+                          className="h-8 w-12 shrink-0 rounded-md object-cover object-top"
+                          src={project.image}
+                          alt=""
+                          loading="lazy"
+                        />
+                      ) : (
+                        <span className="h-8 w-12 shrink-0 rounded-md bg-line/40" />
+                      )}
+                      <span className="min-w-0 truncate font-medium">{project.title}</span>
+                    </>
+                  )
                   return (
                     <li key={project.title}>
                       {href ? (
                         <a
-                          className="underline decoration-current/40 underline-offset-4 hover:text-accent"
+                          className="flex items-center gap-2.5 rounded-lg p-1 text-sm text-ink transition-colors hover:bg-surface/50 hover:text-accent"
                           href={href}
                           {...newTab}
                         >
-                          {project.title}
+                          {inner}
                         </a>
                       ) : (
-                        project.title
+                        <span className="flex items-center gap-2.5 p-1 text-sm text-muted">
+                          {inner}
+                        </span>
                       )}
                     </li>
                   )

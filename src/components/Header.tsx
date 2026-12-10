@@ -7,6 +7,9 @@ import { CvIcon, HeartIcon, LinkIcon } from './icons.tsx'
 import { LanguageToggle } from './LanguageToggle.tsx'
 import { ThemeToggle } from './ThemeToggle.tsx'
 
+/** The support page's sections in its menu, by their ids on the page. */
+const supportSections = ['tiers', 'levels', 'golden'] as const
+
 /**
  * The sticky header: my photo and name on the left, so visitors still see who I am while they
  * scroll; on the right the CV, my links, the contact window, the language switch and the theme
@@ -14,7 +17,8 @@ import { ThemeToggle } from './ThemeToggle.tsx'
  * read out).
  *
  * `page` is the page it sits on. On the portfolio a heart leads to the support page; on the support
- * page the photo and the name lead back to the portfolio.
+ * page the photo and the name lead back to the portfolio, and its sections take the place of the CV
+ * and my links.
  */
 export function Header({ page = 'portfolio' }: { page?: 'portfolio' | 'support' }) {
   const t = useStrings()
@@ -46,7 +50,17 @@ export function Header({ page = 'portfolio' }: { page?: 'portfolio' | 'support' 
         </a>
 
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
-          {profile.cv && (
+          {onSupport &&
+            supportSections.map((id) => (
+              <a
+                key={id}
+                className="rounded-full px-2 py-1 text-xs font-semibold text-ink transition-colors hover:text-accent sm:px-3 sm:text-sm"
+                href={`#${id}`}
+              >
+                {t.header.supportNav[id]}
+              </a>
+            ))}
+          {!onSupport && profile.cv && (
             <a
               className={headerButton}
               href={profile.cv}
@@ -58,18 +72,19 @@ export function Header({ page = 'portfolio' }: { page?: 'portfolio' | 'support' 
               <span className={headerLabel}>{t.header.cvLabel}</span>
             </a>
           )}
-          {profile.links.map((link) => (
-            <a
-              key={link.href}
-              className={headerButton}
-              href={link.href}
-              title={link.label}
-              {...(isExternal(link.href) && { target: '_blank', rel: 'noreferrer' })}
-            >
-              <LinkIcon href={link.href} />
-              <span className={headerLabel}>{link.label}</span>
-            </a>
-          ))}
+          {!onSupport &&
+            profile.links.map((link) => (
+              <a
+                key={link.href}
+                className={headerButton}
+                href={link.href}
+                title={link.label}
+                {...(isExternal(link.href) && { target: '_blank', rel: 'noreferrer' })}
+              >
+                <LinkIcon href={link.href} />
+                <span className={headerLabel}>{link.label}</span>
+              </a>
+            ))}
           {!onSupport && (
             <a className={headerButton} href="./support/" title={t.header.sponsorTitle}>
               <HeartIcon className="text-accent" />
