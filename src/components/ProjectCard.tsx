@@ -31,21 +31,6 @@ function TagIconView({ icon }: { icon: TagIcon }) {
   )
 }
 
-/** The card's pills: the technologies with their icons, and the little joke slipped in among
- *  them at a spot that looks random but stays put (picked from the title). */
-function pillsOf(project: Project) {
-  const pills: { label: string; icon?: TagIcon; fun?: boolean }[] = project.tags.map((tag) => ({
-    label: tag,
-    icon: tagIcons[tag],
-  }))
-  if (project.fun) {
-    let hash = 0
-    for (const ch of project.title) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0
-    pills.splice(hash % (pills.length + 1), 0, { label: project.fun, fun: true })
-  }
-  return pills
-}
-
 /** Marks the skills that end a line (the next one wrapped below), so their dot can hide. The
  *  dot keeps its room, only turns invisible, so hiding it never changes where the lines break. */
 function useLineEnds() {
@@ -146,9 +131,14 @@ export function ProjectCard({ project }: { project: Project }) {
               </p>
             )}
           </div>
-          {/* A card under construction says so beside its title. */}
+          {/* Beside the title, as small pills: the little joke, and whether it is under construction. */}
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <h4 className="text-lg leading-tight font-bold tracking-tight">{project.title}</h4>
+            {project.fun && (
+              <span className="rounded-full px-2 py-px text-[0.65rem] font-semibold whitespace-nowrap pill">
+                {project.fun}
+              </span>
+            )}
             {building && (
               <span className="rounded-full px-2 py-px text-[0.65rem] font-semibold whitespace-nowrap pill">
                 {t.underConstructionLabel}
@@ -156,24 +146,23 @@ export function ProjectCard({ project }: { project: Project }) {
             )}
           </div>
           <p className={`text-pretty ${bodyText}`}>{project.description}</p>
-          {/* The card's foot, always at the bottom, so the pills of cards side by side line up.
-              The little joke hides among the technologies, in bold, at a spot of its own; a dot
-              in the same colours parts each from the next. */}
-          {(project.tags.length > 0 || project.fun) && (
+          {/* The card's foot: the technologies, a dot in the same colours between each. Every
+              card and every foot is as tall as the tallest on the page (useTimeline). */}
+          {project.tags.length > 0 && (
             <ul
               ref={skills}
               data-band
-              className="-mx-4 mt-auto -mb-4 flex flex-wrap gap-y-1 px-4 pt-3 pb-4 card-band sm:-mx-5 sm:-mb-5 sm:px-5 sm:pb-4"
+              className="-mx-4 mt-auto -mb-4 flex flex-wrap content-start gap-y-1 px-4 pt-3 pb-4 card-band sm:-mx-5 sm:-mb-5 sm:px-5 sm:pb-4"
               aria-label={t.technologies}
             >
-              {pillsOf(project).map((pill) => (
+              {project.tags.map((tag) => (
                 <li
-                  key={pill.label}
+                  key={tag}
                   data-pill
-                  className={`inline-flex items-center gap-1 pill-ink text-[0.65rem] leading-normal not-last:after:mx-2 not-last:after:font-extrabold not-last:after:content-['·'] data-line-end:after:invisible ${pill.fun ? 'font-extrabold' : ''}`}
+                  className="inline-flex items-center gap-1 pill-ink text-[0.65rem] leading-normal not-last:after:mx-2 not-last:after:font-extrabold not-last:after:content-['·'] data-line-end:after:invisible"
                 >
-                  {pill.icon && <TagIconView icon={pill.icon} />}
-                  {pill.label}
+                  {tagIcons[tag] && <TagIconView icon={tagIcons[tag]} />}
+                  {tag}
                 </li>
               ))}
             </ul>

@@ -145,6 +145,15 @@ function useTimeline(order: Order) {
     const root = box.current
     if (!root || !order) return
     const paint = () => {
+      // Every card foot as tall as the tallest, then every card as tall as the tallest, all
+      // over the page: each is measured at its own height first, then all get the largest.
+      const evenOut = (items: HTMLElement[]) => {
+        for (const item of items) item.style.minHeight = ''
+        const tallest = Math.max(0, ...items.map((item) => item.offsetHeight))
+        for (const item of items) item.style.minHeight = `${tallest}px`
+      }
+      evenOut([...root.querySelectorAll<HTMLElement>('[data-band]')])
+      evenOut([...root.querySelectorAll<HTMLElement>('article')])
       const top = root.getBoundingClientRect().top
       // Each stop is the middle of a badge (1rem below the top of its level); the hidden 00 on
       // phones is left out.
