@@ -1,4 +1,4 @@
-import unicorn from './assets/unicorn.webp'
+import unicorn from './assets/tiers/39-monthly.webp'
 import { button } from './components/button.ts'
 import { Footer } from './components/Footer.tsx'
 import { FlowerField } from './components/garden/FlowerField.tsx'
@@ -83,7 +83,7 @@ function Intro() {
     >
       <div className="pb-6 md:pb-10">
         <p className="mx-auto flex w-fit items-center gap-2 rounded-full border border-accent/40 bg-label py-1 pr-3 pl-1.5 text-[0.7rem] font-bold tracking-wider whitespace-nowrap text-accent uppercase min-[400px]:pr-4 min-[400px]:text-xs sm:text-sm sm:tracking-widest md:mx-0">
-          <img className="size-7 object-contain" src={unicorn} alt="" width={28} height={28} />
+          <img className="size-7 rounded-full" src={unicorn} alt="" width={28} height={28} />
           <span>{t.label}</span>
         </p>
         <h1
@@ -103,12 +103,14 @@ function Intro() {
         </div>
       </div>
 
-      {/* The unicorn in a round frame of the sunset, where the portfolio has my photo. */}
-      <div className="order-first mb-6 rounded-full bg-mane p-1 shadow-xl shadow-ink/15 md:order-none md:mb-10">
-        <div className="grid aspect-square w-34 place-items-center rounded-full bg-card sm:w-40 md:w-[clamp(10rem,19vw,14rem)]">
-          <img className="w-3/5" src={unicorn} alt="" width={160} height={192} />
-        </div>
-      </div>
+      {/* The Unicorn tier's badge, where the portfolio has my photo. */}
+      <img
+        className="order-first mb-6 aspect-square w-34 rounded-full shadow-xl shadow-ink/15 sm:w-40 md:order-none md:mb-10 md:w-[clamp(10rem,19vw,14rem)]"
+        src={unicorn}
+        alt=""
+        width={256}
+        height={256}
+      />
     </section>
   )
 }
@@ -121,7 +123,7 @@ function useLocalTier(tier: Tier): Tier {
 }
 
 /**
- * A tier as a card: the badge (or the emoji, without one), the name, the price and what the sponsor gets. The whole card opens
+ * A tier as a card: the badge (or the emoji, without one) with the name and the price beside it, and what the sponsor gets. The whole card opens
  * the Sponsors profile. Lucky numbers get a clover pill; the Golden Unicorns shine in gold.
  */
 function TierCard({ tier: data }: { tier: Tier }) {
@@ -137,38 +139,45 @@ function TierCard({ tier: data }: { tier: Tier }) {
           : 'border-line bg-card hover:border-accent/60 hover:shadow-ink/10'
       }`}
     >
-      <div className="flex items-start justify-between gap-2">
-        {badges[tierKey(data)] ? (
-          <img
-            className="size-20 rounded-full"
-            src={badges[tierKey(data)]}
-            alt=""
-            width={256}
-            height={256}
-            loading="lazy"
-          />
-        ) : (
-          <span aria-hidden="true" className="text-4xl leading-none">
-            {tier.emoji}
-          </span>
-        )}
-        {(lucky || golden) && (
-          <span
-            className={`rounded-full px-2 py-px text-[0.65rem] font-semibold whitespace-nowrap ${
-              golden ? 'bg-gold text-midnight' : 'pill'
-            }`}
-          >
-            {golden ? 'VIP' : `🍀 ${t.lucky}`}
-          </span>
-        )}
+      <div className="flex items-center gap-3">
+        <div className="relative shrink-0">
+          {badges[tierKey(data)] ? (
+            <img
+              className="size-18 rounded-full"
+              src={badges[tierKey(data)]}
+              alt=""
+              width={256}
+              height={256}
+              loading="lazy"
+            />
+          ) : (
+            <span aria-hidden="true" className="text-4xl leading-none">
+              {tier.emoji}
+            </span>
+          )}
+          {/* Lucky numbers wear a clover on the badge, the gold tiers a VIP chip. */}
+          {(lucky || golden) && (
+            <span
+              className={`absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full px-2 py-px text-[0.65rem] font-semibold whitespace-nowrap shadow-sm ${
+                golden ? 'bg-gold text-midnight' : 'pill'
+              }`}
+              title={golden ? undefined : t.lucky}
+            >
+              {golden ? 'VIP' : '🍀'}
+              {!golden && <span className="sr-only">{t.lucky}</span>}
+            </span>
+          )}
+        </div>
+        <div className="flex min-w-0 flex-col gap-1">
+          <h4 className="text-lg leading-tight font-bold tracking-tight">{tier.name}</h4>
+          <p className="flex items-baseline gap-1.5 whitespace-nowrap">
+            <span className="text-3xl font-extrabold tracking-tight text-accent tabular-nums">
+              ${tier.amount}
+            </span>
+            <span className="text-sm text-muted">{tier.oneTime ? t.once : t.perMonth}</span>
+          </p>
+        </div>
       </div>
-      <h4 className="text-lg leading-tight font-bold tracking-tight">{tier.name}</h4>
-      <p className="flex items-baseline gap-1.5">
-        <span className="text-3xl font-extrabold tracking-tight text-accent tabular-nums">
-          ${tier.amount}
-        </span>
-        <span className="text-sm text-muted">{tier.oneTime ? t.once : t.perMonth}</span>
-      </p>
       <p className={bodyText}>{tier.perks}</p>
       {/* The whole card is the link; its name says which tier it is. */}
       <a

@@ -45,7 +45,7 @@ export const tiers: Tier[] = [
     name: 'Pair Programmer',
     emoji: '💻',
     perks:
-      'Natasa (grey) and Sura (black): two cats, one keyboard, and you code along with us. Your name on the sponsors list and early word of new tools.',
+      'Natasa and Sura review every line I write, mostly by sitting on the keyboard. Your name on the sponsors list and early word of new tools.',
   },
   {
     amount: 39,

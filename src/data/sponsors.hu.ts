@@ -11,7 +11,7 @@ export const tiersHu: Record<string, { name: string; perks: string }> = {
   '14-monthly': {
     name: 'Programozótárs',
     perks:
-      'Natasa (szürke) és Sura (fekete): két cica, egy billentyűzet, és te velünk kódolsz. A neved a támogatók listáján, és elsőként hallasz az új eszközökről.',
+      'Natasa és Sura minden soromat átnézik, főleg úgy, hogy ráülnek a billentyűzetre. A neved a támogatók listáján, és elsőként hallasz az új eszközökről.',
   },
   '39-monthly': {
     name: 'Unikornis',
