@@ -147,7 +147,7 @@ export const projects: Project[] = [
     level: 1,
     year: '2021',
     description:
-      'Useful snippets, development principles and a roadmap where I wanted to see my own progress. I collected them from day one, and after a while there were so many that they got a site of their own. That way they are easy to take in at a glance, and new things keep being added.',
+      'Snippets, development principles and a roadmap to track my own progress. I’ve collected them since day one, until they outgrew my notes and got a site of their own, where new things keep turning up.',
     tags: ['HTML', 'CSS', 'JavaScript'],
     fun: 'Cheat sheet',
     live: 'https://mazsola739.github.io/rika-cheat-sheets/',
@@ -207,7 +207,7 @@ export const projects: Project[] = [
     level: 2,
     year: '2021–2022',
     description:
-      "My first junior job: a mobile app for construction sites, to order materials and plant hire and to record deliveries. To show what I worked on, I rebuilt it with my own design and a made-up company. My very first task was the landing page: the client praised it more than once, and I've always been really proud of it.",
+      'My first junior job: a mobile app for construction sites, for ordering materials and plant hire and recording deliveries. I rebuilt it with my own design and a made-up company. The landing page was my very first task, and the client praised it more than once.',
     tags: ['React', 'TypeScript', 'React Router', 'CSS Modules'],
     fun: 'Once upon a site',
     live: 'https://mazsola739.github.io/rika-build/',
@@ -255,7 +255,7 @@ export const projects: Project[] = [
     level: 3,
     year: '2024',
     description:
-      'It grew out of the homework of an advanced React course: a streaming-site-style movie and TV show browser with an Express back end that covers every move of a REST API, from fetching titles to adding, editing and deleting them (GET, POST, PUT, DELETE). On the live site it runs in the browser, without a server.',
+      'Born from an advanced React course’s homework: a streaming-style browser for films and series, with an Express back end that handles every REST move, from listing titles to adding, editing and deleting them. On the live site it runs right in the browser.',
     tags: ['React', 'TypeScript', 'Redux', 'Axios', 'Emotion', 'Formik'],
     live: 'https://mazsola739.github.io/rikaflix/',
     repo: 'https://github.com/mazsola739/rikaflix',

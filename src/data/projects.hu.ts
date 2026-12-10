@@ -43,7 +43,7 @@ export const projectDescriptionsHu: Record<string, string> = {
   'Front-end Lab':
     'Az első junior front-end tanfolyamom házi feladatai, egy csokorba gyűjtve: minden a HTML-től a CSS-en át a JavaScriptig, egy oldalon.',
   'Rika Cheat Sheets':
-    'Hasznos snippetek, fejlesztési elvek és egy roadmap, amin a saját fejlődésemet is látni akartam. Az első naptól gyűjtögettem őket, és egy idő után annyi lett, hogy saját oldalt kaptak. Így vizuálisan is jól átláthatók, és a mai napig bővülnek új dolgokkal.',
+    'Snippetek, fejlesztési elvek és egy roadmap, amin a saját fejlődésemet követem. Az első naptól gyűjtöm őket, míg ki nem nőtték a jegyzeteimet, és saját oldalt kaptak, ahol azóta is újabb dolgok bukkannak fel.',
   "Rika's Skill Visualizer":
     'A legeslegelső React-projektem. Mindig szerettem, ha valamit képben is láthatok, ezért eszembe jutott: mi lenne, ha a megtanult skilljeim úgy rajzolódnának ki, mint egy fa az ágaival?',
   'React Fundamentals':
@@ -51,7 +51,7 @@ export const projectDescriptionsHu: Record<string, string> = {
   'Angular Fundamentals':
     'Kíváncsiságból ugyanazt a kurzus-appot, amit Reactben megírtam, Angularban is elkészítettem, űrlapokkal, routinggal, service-ekkel és NgRx store-ral. Sajnos az Angular és én nem lettünk barátok.',
   RikaBuild:
-    'Az első junior munkám: mobilapp építkezéseknek, anyag- és gépbérlés rendeléséhez és a szállítások rögzítéséhez. Hogy meg tudjam mutatni, min dolgoztam, újraépítettem saját dizájnnal és egy kitalált céggel. A legelső feladatom a landing page volt: az ügyfél többször is megdicsérte, és mindig is nagyon büszke voltam rá.',
+    'Az első junior munkám: mobilapp építkezéseknek, anyag- és gépbérlés rendeléséhez és a szállítások rögzítéséhez. Újraépítettem saját dizájnnal és egy kitalált céggel. A landing page volt a legelső feladatom, és az ügyfél többször is megdicsérte.',
   'Project Ramp-up':
     'Junior fejlesztőként meg kellett mutatnom az ügyfélnek, mire vagyok képes: ez volt a ramp-up feladatom. Böngésző a JSONPlaceholder API posztjaihoz, albumaihoz, fotóihoz, felhasználóihoz és teendőihez, React Queryvel, Axiosszal és Sass-szal.',
   'Node.js Mentoring':
@@ -61,7 +61,7 @@ export const projectDescriptionsHu: Record<string, string> = {
   'Maze Escape Solver':
     'Imádom a fejtörőket, így amikor megjelent a DT Maze Challenge felhívása, azonnal jelentkeztem. A programom beolvas egy 17×17-es labirintust, és A* kereséssel megkeresi a kijáratig vezető legrövidebb utat. Helyezést nem értem el vele, de minden percét élveztem, és az oldalon a megoldásai interaktívan visszajátszhatók.',
   Rikaflix:
-    'Egy haladó React-tanfolyam házi feladatából nőtt ki: streamingoldal-stílusú film- és sorozatböngésző Express-backenddel, amelyben a REST API minden mozdulata benne van, a címek lekérésétől a felvételen és a szerkesztésen át a törlésig (GET, POST, PUT, DELETE). Az élő oldalon a böngészőben fut, szerver nélkül.',
+    'Egy haladó React-tanfolyam házi feladatából született: streamingoldal-stílusú film- és sorozatböngésző Express-backenddel, amely a REST minden mozdulatát tudja, a címek listázásától a felvételen és szerkesztésen át a törlésig. Az élő oldalon egyenesen a böngészőben fut.',
   'Rika Mentoring':
     'A mentorálás évei alatt épített React-projektjeim, 50 leckébe rendezve az első lépésektől a haladóig, magyarul és angolul. Még épül: egyelőre csak az 1. lecke kész, a többi kártya üres.',
   'json-tabifier':
