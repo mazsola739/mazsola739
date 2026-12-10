@@ -130,8 +130,9 @@ export function ProjectCard({ project }: { project: Project }) {
             <p className="text-xs font-semibold text-muted">{project.year}</p>
             <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
               <h4 className="text-lg leading-tight font-bold tracking-tight">{project.title}</h4>
+              {/* The joke in the card's own timeline colour, like its link buttons. */}
               {project.fun && (
-                <span className="rounded-full px-2 py-px text-[0.65rem] font-semibold whitespace-nowrap pill">
+                <span className="rounded-full px-2 py-px text-[0.65rem] font-semibold whitespace-nowrap pill [--pill-a:var(--band-a)] [--pill-b:var(--band-a)] [--pill-tint:28%]">
                   {project.fun}
                 </span>
               )}

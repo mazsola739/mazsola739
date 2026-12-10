@@ -21,7 +21,7 @@ export function LanguageToggle() {
     >
       <span
         aria-hidden="true"
-        className="rounded-[0.25rem] border-[1.5px] border-current px-[0.2rem] py-px text-[0.55rem] leading-none font-extrabold tracking-wide sm:text-[0.6rem]"
+        className="rounded-[0.2rem] border border-current px-[0.18rem] py-px text-[0.45rem] leading-none font-semibold tracking-wide sm:text-[0.5rem]"
       >
         {label}
       </span>

@@ -44,7 +44,8 @@ export function Hero() {
             <li key={definition}>{definition}</li>
           ))}
         </ol>
-        <p className="mt-2.5 text-[0.95rem] text-muted">
+        {/* Left-aligned under the list's text, like a dictionary entry. */}
+        <p className="mx-auto mt-2.5 max-w-150 pl-6 text-left text-[0.95rem] text-muted md:mx-0">
           <em className="font-serif">{t.hero.seeAlso}</em>{' '}
           <strong className="text-ink">{t.profile.seeAlso}</strong>
         </p>

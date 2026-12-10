@@ -124,17 +124,18 @@ export function CvIcon({ className }: IconProps) {
       height="1.15em"
       viewBox="0 0 24 24"
       {...stroke}
+      strokeWidth="1.4"
     >
       <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
       <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-      <rect x="7" y="5.5" width="4" height="4" rx="0.5" fill="currentColor" strokeWidth="1" />
-      <path d="M13 11h3" strokeWidth="1.5" />
+      <rect x="7" y="5.5" width="3.6" height="3.6" rx="0.6" strokeWidth="1.1" />
+      <path d="M12.6 6.6h2.4M12.6 8.6h3.6" strokeWidth="1.1" />
       <text
         x="12"
         y="18.6"
         textAnchor="middle"
-        fontSize="7.5"
-        fontWeight="800"
+        fontSize="6.5"
+        fontWeight="600"
         fontFamily="inherit"
         fill="currentColor"
         stroke="none"
