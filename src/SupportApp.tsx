@@ -22,6 +22,13 @@ import {
 } from './data/sponsors.ts'
 import { useLanguage, useStrings } from './i18n/language.tsx'
 
+/** Each tier's badge, by tierKey: src/assets/tiers/7-monthly.webp and so on. */
+const badges = Object.fromEntries(
+  Object.entries(
+    import.meta.glob<string>('./assets/tiers/*.webp', { eager: true, import: 'default' }),
+  ).map(([path, url]) => [path.slice(path.lastIndexOf('/') + 1, -'.webp'.length), url]),
+)
+
 /** Every link that leaves the site opens in a new tab. */
 const newTab = { target: '_blank', rel: 'noreferrer' } as const
 
@@ -114,7 +121,7 @@ function useLocalTier(tier: Tier): Tier {
 }
 
 /**
- * A tier as a card: the emoji, the name, the price and what the sponsor gets. The whole card opens
+ * A tier as a card: the badge (or the emoji, without one), the name, the price and what the sponsor gets. The whole card opens
  * the Sponsors profile. Lucky numbers get a clover pill; the Golden Unicorns shine in gold.
  */
 function TierCard({ tier: data }: { tier: Tier }) {
@@ -131,9 +138,20 @@ function TierCard({ tier: data }: { tier: Tier }) {
       }`}
     >
       <div className="flex items-start justify-between gap-2">
-        <span aria-hidden="true" className="text-4xl leading-none">
-          {tier.emoji}
-        </span>
+        {badges[tierKey(data)] ? (
+          <img
+            className="size-20 rounded-full"
+            src={badges[tierKey(data)]}
+            alt=""
+            width={256}
+            height={256}
+            loading="lazy"
+          />
+        ) : (
+          <span aria-hidden="true" className="text-4xl leading-none">
+            {tier.emoji}
+          </span>
+        )}
         {(lucky || golden) && (
           <span
             className={`rounded-full px-2 py-px text-[0.65rem] font-semibold whitespace-nowrap ${
