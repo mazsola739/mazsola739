@@ -99,6 +99,7 @@ export const hu: Strings = {
     oneTimeNote: 'A jutalmak egy évig tartanak.',
     perMonth: 'havonta',
     once: 'egyszer',
+    rarity: { common: 'Gyakori', rare: 'Ritka', elite: 'Elit', vip: 'Legendás' },
     choose: (name) => `${name} választása a GitHub Sponsorson`,
     levelsTitle: 'Melyik projekt melyik szint',
     levelsSubtitle: 'Itt választhatsz projektet. Mindegyik élőben nyílik meg.',

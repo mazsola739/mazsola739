@@ -1,4 +1,5 @@
 import { type Profile, profile } from '../data/profile.ts'
+import type { Rarity } from '../data/sponsors.ts'
 
 /**
  * The English texts of the page around the data: buttons, labels, the order switch, the footer.
@@ -73,6 +74,8 @@ export type Strings = {
     oneTimeNote: string
     perMonth: string
     once: string
+    /** A tier's rarity as a label on its card, like loot in a game. */
+    rarity: Record<Rarity, string>
     choose: (name: string) => string
     levelsTitle: string
     levelsSubtitle: string
@@ -170,6 +173,7 @@ export const en: Strings = {
     oneTimeNote: 'The rewards last a year.',
     perMonth: 'a month',
     once: 'one time',
+    rarity: { common: 'Common', rare: 'Rare', elite: 'Elite', vip: 'Legendary' },
     choose: (name) => `Choose ${name} on GitHub Sponsors`,
     levelsTitle: 'Which project is which level',
     levelsSubtitle: 'Pick your project here. Each one opens live.',

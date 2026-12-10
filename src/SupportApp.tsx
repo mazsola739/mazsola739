@@ -133,6 +133,16 @@ const rarityCard: Record<Rarity, string> = {
   vip: 'border-gold bg-[linear-gradient(160deg,color-mix(in_oklab,var(--color-gold)_28%,var(--color-card)),var(--color-card)_70%)] shadow-gold/30 hover:shadow-gold/40',
 }
 
+/** The rarity label: a small chip in the card's colour, mixed with the ink so it reads in both themes. */
+const rarityChip: Record<Rarity, string> = {
+  common:
+    'border-emerald-500/60 text-[color-mix(in_oklab,var(--color-emerald-500)_65%,var(--color-ink))]',
+  rare: 'border-sky-500/60 text-[color-mix(in_oklab,var(--color-sky-500)_65%,var(--color-ink))]',
+  elite:
+    'border-violet-500/60 text-[color-mix(in_oklab,var(--color-violet-500)_65%,var(--color-ink))]',
+  vip: 'border-gold text-[color-mix(in_oklab,var(--color-gold)_55%,var(--color-ink))]',
+}
+
 const rarityStar: Record<Rarity, string> = {
   common: 'text-emerald-500',
   rare: 'text-sky-500',
@@ -184,6 +194,11 @@ function TierCard({ tier: data }: { tier: Tier }) {
           )}
         </div>
         <div className="flex min-w-0 flex-col gap-1">
+          <p
+            className={`w-fit rounded-full border px-2 py-px text-[0.6rem] font-semibold tracking-widest uppercase ${rarityChip[level]}`}
+          >
+            {t.rarity[level]}
+          </p>
           <h4 className="text-lg leading-tight font-bold tracking-tight">{tier.name}</h4>
           <p className="flex items-baseline gap-1.5 whitespace-nowrap">
             <span className="text-3xl font-extrabold tracking-tight text-accent tabular-nums">
