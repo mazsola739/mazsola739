@@ -235,14 +235,14 @@ function TierCard({ tier: data }: { tier: Tier }) {
 }
 
 /**
- * The tiers in rows, centred, every card as wide as the others and as tall as the others in its
- * row. On wide screens the five monthly tiers fit one row; the seven one-time tiers would be too
- * narrow in one, so they sit four and three.
+ * The tiers in a grid, every card the same size, in both groups: five in a row on wide screens,
+ * as tall as the tallest monthly card. The seven one-time tiers sit five and two, the two
+ * centred: on a ten-column grid every card spans two, and the sixth starts at the fourth column.
  */
-const tierRows = 'flex flex-wrap justify-center gap-3 *:w-full sm:*:w-[calc((100%-0.75rem)/2)]'
+const tierGrid = 'grid auto-rows-fr gap-3 sm:grid-cols-2 lg:auto-rows-[minmax(16.25rem,1fr)]'
 const tierColumns: Record<Group, string> = {
-  monthly: 'lg:*:w-[calc((100%-3rem)/5)]',
-  oneTime: 'lg:*:w-[calc((100%-2.25rem)/4)]',
+  monthly: 'lg:grid-cols-5',
+  oneTime: 'lg:grid-cols-10 lg:*:col-span-2 lg:[&>:nth-child(6)]:col-start-4',
 }
 
 /** The two groups of tiers, in the order of the switch. */
@@ -313,7 +313,7 @@ function Tiers() {
         <p className="text-muted">{note}</p>
       </div>
       <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-${group}`}>
-        <ul className={`${tierRows} ${tierColumns[group]}`}>
+        <ul className={`${tierGrid} ${tierColumns[group]}`}>
           {shown.map((tier) => (
             <TierCard key={tierKey(tier)} tier={tier} />
           ))}
