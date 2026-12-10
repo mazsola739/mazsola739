@@ -32,7 +32,7 @@ const cardPill = 'grid size-9 place-items-center rounded-full border text-lg tra
  * pink would fade into the pastel.
  */
 const cardLinkBase =
-  'grid size-9 place-items-center rounded-full border text-lg text-[#2a2463] shadow-md transition-colors hover:border-[#c8215e] hover:text-[#c8215e]'
+  'grid size-9 place-items-center rounded-full border text-[0.95rem] text-[#2a2463] shadow-md transition-colors hover:border-[#c8215e] hover:text-[#c8215e]'
 
 export const cardLink = {
   primary: `${cardLinkBase} border-(--band-a,var(--color-sky)) bg-[color-mix(in_oklab,var(--band-a,var(--color-sky))_40%,white)]`,
