@@ -1,4 +1,11 @@
-import { type CSSProperties, useLayoutEffect, useRef } from 'react'
+import {
+  type CSSProperties,
+  type KeyboardEvent,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
 import goldenSample from './assets/golden-sample.webp'
 import unicorn from './assets/tiers/39-monthly.webp'
 import roleUnicorn from './assets/unicorn.webp'
@@ -235,31 +242,85 @@ function TierCard({ tier: data }: { tier: Tier }) {
 }
 
 /**
- * Both groups of tiers in the same grid, four in a row on wide screens, so every card is as wide
- * and as tall as the others and the tiers take little scrolling.
+ * The tiers in a grid, four in a row on wide screens, every card as wide and as tall as the
+ * others.
  */
 const tierGrid = 'grid auto-rows-fr gap-3 sm:grid-cols-2 lg:grid-cols-4'
 
+/** The two groups of tiers, in the order of the switch. */
+const groups = ['monthly', 'oneTime'] as const
+type Group = (typeof groups)[number]
+
+/**
+ * The tiers, one group at a time behind a Monthly | One time switch, like on the Sponsors profile
+ * itself, so they take little scrolling. Monthly comes first: it is what keeps the work going. The
+ * switch is a tab list: the arrow keys move between the two.
+ */
 function Tiers() {
   const t = useStrings().support
-  const monthly = tiers.filter((tier) => !tier.oneTime)
-  const oneTime = tiers.filter((tier) => tier.oneTime)
+  const [group, setGroup] = useState<Group>('monthly')
+  const id = useId()
+  const tabs = useRef<Record<Group, HTMLButtonElement | null>>({ monthly: null, oneTime: null })
+  const shown = tiers.filter((tier) => tier.oneTime === (group === 'oneTime'))
+  const note = group === 'monthly' ? t.monthlyNote : t.oneTimeNote
+
+  /** Left and right (and Home, End) move to the other tab and pick it. */
+  const onKeyDown = (event: KeyboardEvent) => {
+    const keys: Record<string, Group> = {
+      ArrowLeft: 'monthly',
+      Home: 'monthly',
+      ArrowRight: 'oneTime',
+      End: 'oneTime',
+    }
+    const next = keys[event.key]
+    if (!next) return
+    event.preventDefault()
+    setGroup(next)
+    tabs.current[next]?.focus()
+  }
+
   return (
     <Section id="tiers" title={t.tiersTitle}>
-      <h3 className="text-2xl font-extrabold tracking-tight">{t.monthly}</h3>
-      <p className="mt-1 mb-4 text-muted">{t.monthlyNote}</p>
-      <ul className={tierGrid}>
-        {monthly.map((tier) => (
-          <TierCard key={tierKey(tier)} tier={tier} />
-        ))}
-      </ul>
-      <h3 className="mt-8 text-2xl font-extrabold tracking-tight">{t.oneTime}</h3>
-      <p className="mt-1 mb-4 text-muted">{t.oneTimeNote}</p>
-      <ul className={tierGrid}>
-        {oneTime.map((tier) => (
-          <TierCard key={tierKey(tier)} tier={tier} />
-        ))}
-      </ul>
+      <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div
+          role="tablist"
+          aria-label={t.tiersTitle}
+          className="inline-flex rounded-full border border-line bg-button p-1"
+          onKeyDown={onKeyDown}
+        >
+          {groups.map((g) => {
+            const selected = g === group
+            return (
+              <button
+                key={g}
+                ref={(el) => {
+                  tabs.current[g] = el
+                }}
+                id={`${id}-${g}`}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                aria-controls={`${id}-panel`}
+                tabIndex={selected ? 0 : -1}
+                className={`cursor-pointer rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
+                  selected ? 'bg-ink text-surface' : 'text-ink hover:text-accent'
+                }`}
+                onClick={() => setGroup(g)}
+              >
+                {g === 'monthly' ? t.monthly : t.oneTime}
+              </button>
+            )
+          })}
+        </div>
+        <p className="text-muted">{note}</p>
+      </div>
+      <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-${group}`}>
+        <ul className={tierGrid}>
+          {shown.map((tier) => (
+            <TierCard key={tierKey(tier)} tier={tier} />
+          ))}
+        </ul>
+      </div>
       <p className="mt-6 text-center text-sm text-muted">{t.customAmount}</p>
     </Section>
   )
