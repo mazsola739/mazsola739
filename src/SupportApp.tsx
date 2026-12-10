@@ -7,6 +7,7 @@ import {
   useState,
 } from 'react'
 import goldenSample from './assets/golden-sample.webp'
+import heroUnicorn from './assets/hero-unicorn.webp'
 import roleUnicorn from './assets/unicorn.webp'
 import { button } from './components/button.ts'
 import { Footer } from './components/Footer.tsx'
@@ -118,10 +119,10 @@ function Intro() {
         </div>
       </div>
 
-      {/* The Unicorn tier's badge, where the portfolio has my photo. */}
+      {/* A unicorn with a pink and purple mane, where the portfolio has my photo. */}
       <img
         className="order-first mb-6 aspect-square w-34 rounded-full shadow-xl shadow-ink/15 sm:w-40 md:order-none md:mb-10 md:w-[clamp(10rem,19vw,14rem)]"
-        src="../tiers/39-monthly.webp"
+        src={heroUnicorn}
         alt=""
         width={256}
         height={256}
