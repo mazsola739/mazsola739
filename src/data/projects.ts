@@ -346,16 +346,7 @@ export const projects: Project[] = [
     year: '2022–2026',
     description:
       'One of my favourite board games, One Night Ultimate Werewolf and its expansions, made digital, for up to 12 players at once. I started it in 2022 and wrote the code by hand for a long time; in 2026 I finished it with Claude.',
-    tags: [
-      'Rust',
-      'Axum',
-      'WebSocket',
-      'React',
-      'TypeScript',
-      'MobX',
-      'Tailwind CSS',
-      'Playwright',
-    ],
+    tags: ['Rust', 'Axum', 'WebSocket', 'React', 'TypeScript', 'MobX', 'Tailwind CSS'],
     live: 'https://mazsola739.github.io/rika-onug-showcase/',
     image: rikaOnug,
   },

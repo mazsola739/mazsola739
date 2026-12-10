@@ -38,7 +38,6 @@ import {
   siTypescript,
   siVite,
 } from 'simple-icons'
-import playwright from '../assets/tech/playwright.svg'
 import vscode from '../assets/tech/vscode.svg'
 
 /** What a skill pill shows before its name: a brand logo (Simple Icons, one colour), a colour
@@ -90,7 +89,6 @@ export const tagIcons: Record<string, TagIcon> = {
   'Node.js': logo(siNodedotjs),
   npm: logo(siNpm),
   PlantUML: emoji('🌱'),
-  Playwright: { kind: 'image', src: playwright },
   PostgreSQL: logo(siPostgresql),
   Python: logo(siPython),
   React: logo(siReact),
