@@ -16,12 +16,12 @@ export const tiersHu: Record<string, { name: string; perks: string }> = {
   '39-monthly': {
     name: 'Unikornis',
     perks:
-      'A másik szerencseszámom, a legritkább fajta támogatóknak. A neved vagy a logód a Rika AI Dev Kit README-jében, egy unikornissal.',
+      'A legritkább fajta támogatóknak. A neved vagy a logód a Rika AI Dev Kit README-jében, egy unikornissal.',
   },
   '77-monthly': {
     name: 'Arany Unikornis',
     perks:
-      'Két szerencsehetes, a támogatóim arany VIP-je. A neved vagy a logód kiemelve a Rika AI Dev Kit README-jében és a weboldalán, egy köszönet a portfóliómon, és a kéréseid kerülnek sorra először.',
+      'A támogatóim arany VIP-je. A neved vagy a logód kiemelve a Rika AI Dev Kit README-jében és a weboldalán, egy köszönet a portfóliómon, és a kéréseid kerülnek sorra először.',
   },
   '7-once': {
     name: 'Kis mazsola',
@@ -34,7 +34,7 @@ export const tiersHu: Record<string, { name: string; perks: string }> = {
   '39-once': {
     name: 'Mazsola',
     perks:
-      'A szerencseszámom, és Luna, a hosszú szőrű fehér cicám dorombol neked. Egy évig a neved a támogatók listáján.',
+      'Luna, a hosszú szőrű fehér cicám dorombol neked. Egy évig a neved a támogatók listáján.',
   },
   '42-once': {
     name: 'A Válasz',
@@ -44,7 +44,7 @@ export const tiersHu: Record<string, { name: string; perks: string }> = {
   '82-once': {
     name: "'82 óta",
     perks:
-      '1982. február 7-én születtem (igen, egy szerencsehetes), a 8 bites időkben. Egy évig a neved vagy a logód a Rika AI Dev Kit README-jében.',
+      '1982. február 7-én születtem, a 8 bites időkben. Egy évig a neved vagy a logód a Rika AI Dev Kit README-jében.',
   },
   '128-once': {
     name: '128 bites',

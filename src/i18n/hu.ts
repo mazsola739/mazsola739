@@ -96,7 +96,6 @@ export const hu: Strings = {
     oneTime: 'Egyszeri',
     perMonth: 'havonta',
     once: 'egyszer',
-    lucky: 'Szerencseszám',
     choose: (name) => `${name} választása a GitHub Sponsorson`,
     goldenTitle: 'Arany támogatók',
     goldenSubtitle: 'Az Arany Unikornisok, díszhellyel ezen a falon.',

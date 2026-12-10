@@ -70,7 +70,6 @@ export type Strings = {
     oneTime: string
     perMonth: string
     once: string
-    lucky: string
     choose: (name: string) => string
     goldenTitle: string
     goldenSubtitle: string
@@ -163,7 +162,6 @@ export const en: Strings = {
     oneTime: 'One time',
     perMonth: 'a month',
     once: 'one time',
-    lucky: 'Lucky number',
     choose: (name) => `Choose ${name} on GitHub Sponsors`,
     goldenTitle: 'Golden sponsors',
     goldenSubtitle: 'The Golden Unicorns, with a place of honour on this wall.',

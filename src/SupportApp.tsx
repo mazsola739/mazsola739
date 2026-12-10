@@ -13,7 +13,6 @@ import { tiersHu } from './data/sponsors.hu.ts'
 import {
   goldenSponsors,
   isGolden,
-  LUCKY,
   sponsorsUrl,
   supportedProjects,
   type Tier,
@@ -124,13 +123,12 @@ function useLocalTier(tier: Tier): Tier {
 
 /**
  * A tier as a card: the badge (or the emoji, without one) with the name and the price beside it, and what the sponsor gets. The whole card opens
- * the Sponsors profile. Lucky numbers get a clover pill; the Golden Unicorns shine in gold.
+ * the Sponsors profile. The gold tiers shine in gold, with a VIP chip.
  */
 function TierCard({ tier: data }: { tier: Tier }) {
   const t = useStrings().support
   const tier = useLocalTier(data)
   const golden = isGolden(data)
-  const lucky = LUCKY.includes(data.amount)
   return (
     <li
       className={`relative flex flex-col gap-2 rounded-2xl border p-5 transition-[scale,border-color,box-shadow] duration-200 hover:shadow-lg active:scale-[0.98] motion-reduce:transition-none ${
@@ -155,16 +153,10 @@ function TierCard({ tier: data }: { tier: Tier }) {
               {tier.emoji}
             </span>
           )}
-          {/* Lucky numbers wear a clover on the badge, the gold tiers a VIP chip. */}
-          {(lucky || golden) && (
-            <span
-              className={`absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full px-2 py-px text-[0.65rem] font-semibold whitespace-nowrap shadow-sm ${
-                golden ? 'bg-gold text-midnight' : 'pill'
-              }`}
-              title={golden ? undefined : t.lucky}
-            >
-              {golden ? 'VIP' : '🍀'}
-              {!golden && <span className="sr-only">{t.lucky}</span>}
+          {/* The gold tiers wear a VIP chip on the badge. */}
+          {golden && (
+            <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full bg-gold px-2 py-px text-[0.65rem] font-semibold whitespace-nowrap text-midnight shadow-sm">
+              VIP
             </span>
           )}
         </div>

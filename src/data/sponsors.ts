@@ -17,9 +17,6 @@ export type Tier = {
 /** The key of a tier, for its Hungarian text: "7-monthly", "39-once". */
 export const tierKey = (tier: Tier) => `${tier.amount}-${tier.oneTime ? 'once' : 'monthly'}`
 
-/** 7 and 39 are my lucky numbers: their tiers get a clover. */
-export const LUCKY = [7, 39]
-
 /** The gold tiers, the VIPs: the Golden Unicorn (monthly) and the Legendary Pi (one time). */
 export const isGolden = (tier: Tier) =>
   tier.name === 'Golden Unicorn' || tier.name === 'Legendary Pi'
@@ -53,7 +50,7 @@ export const tiers: Tier[] = [
     name: 'Unicorn',
     emoji: '🦄',
     perks:
-      'My other lucky number, for the rarest kind of sponsor. Your name or logo in the Rika AI Dev Kit README, with a unicorn.',
+      'For the rarest kind of sponsor. Your name or logo in the Rika AI Dev Kit README, with a unicorn.',
   },
   {
     amount: 77,
@@ -61,7 +58,7 @@ export const tiers: Tier[] = [
     name: 'Golden Unicorn',
     emoji: '✨🦄',
     perks:
-      'Two lucky sevens, the gold VIP of my sponsors. Your name or logo highlighted in the Rika AI Dev Kit README and on its website, a thank-you on my portfolio, and your feature requests go first.',
+      'The gold VIP of my sponsors. Your name or logo highlighted in the Rika AI Dev Kit README and on its website, a thank-you on my portfolio, and your feature requests go first.',
   },
   {
     amount: 7,
@@ -83,8 +80,7 @@ export const tiers: Tier[] = [
     oneTime: true,
     name: 'Raisin',
     emoji: '🍇',
-    perks:
-      'My lucky number, and Luna, my fluffy white cat, purrs for you. Your name on the sponsors list for a year.',
+    perks: 'Luna, my fluffy white cat, purrs for you. Your name on the sponsors list for a year.',
   },
   {
     amount: 42,
@@ -100,7 +96,7 @@ export const tiers: Tier[] = [
     name: "Since '82",
     emoji: '🕹️',
     perks:
-      'Born on 7 February 1982 (yes, a lucky seven), in the 8-bit days. Your name or logo in the Rika AI Dev Kit README for a year.',
+      'Born on 7 February 1982, in the 8-bit days. Your name or logo in the Rika AI Dev Kit README for a year.',
   },
   {
     amount: 128,
