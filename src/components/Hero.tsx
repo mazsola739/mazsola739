@@ -47,7 +47,13 @@ export function Hero() {
         {/* Left-aligned under the list's text, like a dictionary entry. */}
         <p className="mx-auto mt-2.5 max-w-150 pl-6 text-left text-[0.95rem] text-muted md:mx-0">
           <em className="font-serif">{t.hero.seeAlso}</em>{' '}
-          <strong className="text-ink">{t.profile.seeAlso}</strong>
+          {/* The unicorn is the sponsor page's mascot: the dictionary's cross-reference leads there. */}
+          <a
+            className="font-bold text-ink underline decoration-accent/50 decoration-dotted underline-offset-4 transition-colors hover:text-accent"
+            href="./support/"
+          >
+            {t.profile.seeAlso}
+          </a>
         </p>
       </div>
 

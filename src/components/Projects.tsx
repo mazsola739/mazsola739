@@ -225,7 +225,7 @@ function EndBadge({ raisinFirst }: { raisinFirst: boolean }) {
   return (
     <div aria-hidden="true" data-stop={color} className="mt-12 hidden md:block">
       <span
-        className="relative inline-flex h-8 w-12 items-center justify-center rounded-full text-base font-extrabold text-white tabular-nums ring-4 ring-page [text-shadow:0_1px_2px_rgb(0_0_0/0.3)]"
+        className="relative inline-flex h-8 w-12 items-center justify-center rounded-full text-base font-semibold text-white tabular-nums ring-4 ring-page [text-shadow:0_1px_2px_rgb(0_0_0/0.3)]"
         style={{ backgroundColor: color }}
       >
         {raisinFirst ? (
@@ -296,12 +296,12 @@ export function Projects() {
                   {/* From md: badge on the left, the text next to it; stays in view while scrolling. */}
                   <div className="md:sticky md:top-24 md:grid md:grid-cols-[3rem_1fr] md:items-start md:gap-x-3">
                     <span
-                      className={`inline-block w-12 rounded-full bg-(--level) py-1 text-center text-base font-extrabold tabular-nums ring-4 ring-page ${BADGE_TEXT[rank % BADGE_TEXT.length]}`}
+                      className={`inline-block w-12 rounded-full bg-(--level) py-1 text-center text-base font-semibold tabular-nums ring-4 ring-page ${BADGE_TEXT[rank % BADGE_TEXT.length]}`}
                     >
                       {String(level.id).padStart(2, '0')}
                     </span>
                     <h3 className="mt-1 flex flex-wrap items-baseline gap-x-2 md:mt-0.5">
-                      <span className="text-2xl leading-tight font-extrabold tracking-tight">
+                      <span className="text-2xl leading-tight font-bold tracking-tight">
                         {level.title}
                       </span>
                       {items.length > 0 && (
