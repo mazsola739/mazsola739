@@ -233,7 +233,7 @@ function TierCard({ tier: data }: { tier: Tier }) {
 }
 
 /** Both groups of tiers in the same grid, so every card is as wide and as tall as the others. */
-const tierGrid = 'grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-4'
+const tierGrid = 'grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3'
 
 function Tiers() {
   const t = useStrings().support
