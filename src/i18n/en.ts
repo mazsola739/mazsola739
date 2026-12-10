@@ -90,8 +90,6 @@ export type Strings = {
     goldenSubtitle: string
     goldenEmpty: string
     goldenSample: string
-    projectsTitle: string
-    projectsSubtitle: string
     portfolio: string
     thanks: string
   }
@@ -191,8 +189,6 @@ export const en: Strings = {
     goldenSample: 'Sample',
     goldenEmpty:
       'This wall is still waiting for its first Golden Unicorn. ✨🦄 The spot is shiny, and it could be yours.',
-    projectsTitle: 'What you support',
-    projectsSubtitle: 'The open source projects your sponsorship keeps alive and growing.',
     portfolio: 'Every project, from the first to the newest, is on my portfolio.',
     thanks: 'Thank you for being here. So long, and thanks for all the support!',
   },

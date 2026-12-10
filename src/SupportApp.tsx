@@ -1,11 +1,4 @@
-import {
-  type CSSProperties,
-  type KeyboardEvent,
-  useId,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from 'react'
+import { type KeyboardEvent, useId, useRef, useState } from 'react'
 import goldenSample from './assets/golden-sample.webp'
 import heroUnicorn from './assets/hero-unicorn.webp'
 import roleUnicorn from './assets/unicorn.webp'
@@ -14,11 +7,10 @@ import { Footer } from './components/Footer.tsx'
 import { FlowerField } from './components/garden/FlowerField.tsx'
 import { Header } from './components/Header.tsx'
 import { HeartIcon } from './components/icons.tsx'
-import { ProjectCard } from './components/ProjectCard.tsx'
 import { Section } from './components/Section.tsx'
 import { bodyText } from './components/text.ts'
 import { profile } from './data/profile.ts'
-import { levelsHu, projectDescriptionsHu } from './data/projects.hu.ts'
+import { levelsHu } from './data/projects.hu.ts'
 import { levels, projects } from './data/projects.ts'
 import { tiersHu } from './data/sponsors.hu.ts'
 import {
@@ -27,7 +19,6 @@ import {
   type Rarity,
   rarity,
   sponsorsUrl,
-  supportedProjects,
   type Tier,
   tierKey,
   tiers,
@@ -47,7 +38,7 @@ const newTab = { target: '_blank', rel: 'noreferrer' } as const
 
 /**
  * The support page: why sponsoring matters, the tiers of my GitHub Sponsors profile as cards, the
- * wall of the Golden sponsors and the projects a sponsorship keeps going. Every tier leads to the
+ * projects of each level, the wall of the Golden sponsors and a goodbye. Every tier leads to the
  * Sponsors profile, where the sponsor picks it (or an amount of their own). No trackers, no forms:
  * GitHub does the rest.
  */
@@ -68,7 +59,7 @@ export default function SupportApp() {
         <Tiers />
         <ProjectLevels />
         <GoldenWall />
-        <Supported />
+        <Goodbye />
       </main>
       <Footer page="support" />
     </div>
@@ -379,29 +370,6 @@ function GoldenWall() {
   )
 }
 
-/**
- * The cards' foot bands all as tall as the tallest, as on the portfolio, so the skills sit on one
- * line from card to card. Measured again whenever the row changes size.
- */
-function useEvenBands() {
-  const root = useRef<HTMLDivElement>(null)
-  useLayoutEffect(() => {
-    const el = root.current
-    if (!el) return
-    const even = () => {
-      const bands = [...el.querySelectorAll<HTMLElement>('[data-band]')]
-      for (const band of bands) band.style.minHeight = ''
-      const tallest = Math.max(0, ...bands.map((band) => band.offsetHeight))
-      for (const band of bands) band.style.minHeight = `${tallest}px`
-    }
-    even()
-    const observer = new ResizeObserver(even)
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
-  return root
-}
-
 /** Each level in its colour, like loot: Noob green, Junior blue, Medior purple, Raisin gold. */
 const levelRarity: Record<number, Rarity> = { 1: 'common', 2: 'rare', 3: 'elite', 4: 'vip' }
 
@@ -484,45 +452,12 @@ function ProjectLevels() {
   )
 }
 
-/** The projects a sponsorship supports: the portfolio's own cards. */
-function Supported() {
+/** The goodbye under the last section: where every project is, and a thank-you. */
+function Goodbye() {
   const t = useStrings().support
-  const { language } = useLanguage()
-  const shown = supportedProjects
-    .map((title) => projects.find((project) => project.title === title))
-    .filter((project) => project !== undefined)
-    .map((project) =>
-      language === 'hu' && projectDescriptionsHu[project.title]
-        ? { ...project, description: projectDescriptionsHu[project.title] }
-        : project,
-    )
-  const cards = useEvenBands()
   return (
-    <Section id="projects" title={t.projectsTitle} subtitle={t.projectsSubtitle}>
-      {/* Phones: a row of cards to swipe through, as on the portfolio. From md: a grid. */}
-      <div
-        ref={cards}
-        className="-mx-4 flex snap-x snap-mandatory scroll-px-4 [scrollbar-width:none] gap-4 overflow-x-auto px-4 py-5 md:mx-0 md:grid md:grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] md:overflow-visible md:p-0 lg:grid-cols-3 lg:gap-5"
-      >
-        {shown.map((project) => {
-          // No timeline here: each card takes its own level's colour, as its band, skills,
-          // buttons and joke would have on the portfolio.
-          const rank = levels.findIndex((level) => level.id === project.level)
-          const color = `var(--color-level-${rank + 1})`
-          const vars = {
-            '--band-a': color,
-            '--band-b': color,
-            '--pill-a': color,
-            '--pill-b': color,
-          }
-          return (
-            <div key={project.title} className="contents" style={vars as CSSProperties}>
-              <ProjectCard project={project} />
-            </div>
-          )
-        })}
-      </div>
-      <p className={`mt-8 text-center ${bodyText}`}>
+    <div className="wrapper pb-[clamp(1.5rem,4vw,2.5rem)]">
+      <p className={`text-center ${bodyText}`}>
         <a
           className="font-semibold text-ink underline decoration-accent underline-offset-4 hover:text-accent"
           href="../"
@@ -531,7 +466,7 @@ function Supported() {
         </a>
       </p>
       <p className="mt-2 text-center font-semibold text-ink">{t.thanks} 🦄</p>
-    </Section>
+    </div>
   )
 }
 

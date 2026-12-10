@@ -110,9 +110,6 @@ export const hu: Strings = {
     goldenSample: 'Minta',
     goldenEmpty:
       'Ez a fal még az első Arany Unikornisára vár. ✨🦄 A hely csillog-villog, és lehet a tiéd is.',
-    projectsTitle: 'Amit támogatsz',
-    projectsSubtitle:
-      'A nyílt forráskódú projektek, amelyeket a támogatásod életben tart és növeszt.',
     portfolio: 'Minden projektem, az elsőtől a legújabbig, a portfóliómon van.',
     thanks: 'Köszönöm, hogy itt vagy. Viszlát, és kösz a sok támogatást!',
   },

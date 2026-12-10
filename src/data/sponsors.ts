@@ -170,9 +170,6 @@ export type Sponsor = { name: string; href: string; logo?: string }
  */
 export const goldenSponsors: Sponsor[] = []
 
-/** The projects a sponsorship supports: their cards come from projects.ts. */
-export const supportedProjects = ['Rika AI Dev Kit', 'json-tabifier', 'Rika Unicorn Theme']
-
 // SPDX-FileCopyrightText: 2026 R. Rika
 // SPDX-License-Identifier: MIT
 // Reusing this code is fine with my name kept on it, but please don't present it as your own original work.
