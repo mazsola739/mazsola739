@@ -45,7 +45,7 @@ export const tiers: Tier[] = [
     tierId: 693929,
     emoji: '🍀',
     tagline: 'My monthly lucky charm.',
-    rewards: ['Your name with a clover in a small project you pick: Matchmaker, Rika Ipsum…'],
+    rewards: ['Your name with a clover in a Noob project you pick: Matchmaker, Rika Ipsum…'],
   },
   {
     amount: 14,
@@ -54,7 +54,7 @@ export const tiers: Tier[] = [
     emoji: '💻',
     tagline: 'Natasa and Sura approve, mostly by sitting on the keyboard.',
     rewards: [
-      'Your name in a big project you pick: Rikaflix, Unicorn Theme…',
+      'Your name in a Junior project you pick: RikaBuild, Next.js Blog…',
       'First to hear about new tools',
     ],
   },
@@ -66,7 +66,7 @@ export const tiers: Tier[] = [
     emoji: '🦄',
     tagline: 'Rare, magical, and on my side.',
     rewards: [
-      'Your name or logo in the Rika AI Dev Kit README, with a unicorn',
+      'Your name or logo in a Medior project you pick: Rikaflix, Unicorn Theme…',
       'First to hear about new tools',
     ],
   },
@@ -77,7 +77,7 @@ export const tiers: Tier[] = [
     emoji: '✨🦄',
     tagline: 'Pure gold. The VIP seat is yours.',
     rewards: [
-      'Your logo at the top of the Rika AI Dev Kit README and website',
+      'Your logo at the top of a Raisin project you pick: Rika AI Dev Kit, Wicked Plan…',
       'A thank-you on my portfolio',
       'Your wishes jump the queue',
     ],
@@ -104,7 +104,7 @@ export const tiers: Tier[] = [
     name: 'Raisin',
     emoji: '🍇',
     tagline: "Luna gives you a slow blink. That's cat for love.",
-    rewards: ['Your name in a small project you pick: Matchmaker, Rika Ipsum…'],
+    rewards: ['Your name in a Noob project you pick: Matchmaker, Rika Ipsum…'],
   },
   {
     amount: 42,
@@ -112,7 +112,7 @@ export const tiers: Tier[] = [
     name: 'The Answer',
     emoji: '🌌',
     tagline: "Life, the universe and open source. Don't forget your towel.",
-    rewards: ['Your name in a big project you pick: Rikaflix, Wicked Plan…'],
+    rewards: ['Your name in a Junior project you pick: RikaBuild, Next.js Blog…'],
   },
   {
     amount: 82,
@@ -120,7 +120,7 @@ export const tiers: Tier[] = [
     name: "Since '82",
     emoji: '🕹️',
     tagline: 'Old school, with an 8-bit heart.',
-    rewards: ['Your name or logo in two big projects you pick'],
+    rewards: ['Your name or logo in a Medior project you pick: Rikaflix, Unicorn Theme…'],
   },
   {
     amount: 128,
@@ -128,7 +128,7 @@ export const tiers: Tier[] = [
     name: '128-bit',
     emoji: '🤖',
     tagline: '128 = 2⁷, and 2/7 is my birthday. Cake for everyone. 🎂',
-    rewards: ['Your name or logo in the Rika AI Dev Kit README'],
+    rewards: ['Your name or logo in a Raisin project you pick: Rika AI Dev Kit, Wicked Plan…'],
   },
   {
     amount: 314,
@@ -137,7 +137,7 @@ export const tiers: Tier[] = [
     emoji: '🥧',
     tagline: 'An irrational amount of thanks.',
     rewards: [
-      'Your logo at the top of the Rika AI Dev Kit README and website',
+      'Your logo at the top of a Raisin project you pick: Rika AI Dev Kit, Wicked Plan…',
       'A place on the Golden sponsors wall',
     ],
   },
