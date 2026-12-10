@@ -61,6 +61,7 @@ export type Strings = {
   support: {
     pageTitle: string
     label: string
+    labelNote: string
     title: string
     intro: string[]
     button: string
@@ -153,7 +154,8 @@ export const en: Strings = {
   backToTop: 'Back to top',
   support: {
     pageTitle: `Sponsor ${profile.nickname} – GitHub Sponsors`,
-    label: 'Open source, powered by you',
+    label: 'Open source',
+    labelNote: 'Powered by you',
     title: `Become a sponsor to ${profile.nickname}`,
     intro: [
       "I've been coding since 2020, from a first “Hello, world!” to full-stack apps and developer tools built together with AI. Most of what I make is open source: an npm package with 35,000+ downloads, a VS Code theme, and lately Rika AI Dev Kit, a toolkit for working with AI coding agents.",

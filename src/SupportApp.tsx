@@ -1,5 +1,6 @@
 import { type CSSProperties, useLayoutEffect, useRef } from 'react'
 import unicorn from './assets/tiers/39-monthly.webp'
+import roleUnicorn from './assets/unicorn.webp'
 import { button } from './components/button.ts'
 import { Footer } from './components/Footer.tsx'
 import { FlowerField } from './components/garden/FlowerField.tsx'
@@ -87,8 +88,11 @@ function Intro() {
     >
       <div className="pb-6 md:pb-10">
         <p className="mx-auto flex w-fit items-center gap-2 rounded-full border border-accent/40 bg-label py-1 pr-3 pl-1.5 text-[0.7rem] font-bold tracking-wider whitespace-nowrap text-accent uppercase min-[400px]:pr-4 min-[400px]:text-xs sm:text-sm sm:tracking-widest md:mx-0">
-          <img className="size-7 rounded-full" src={unicorn} alt="" width={28} height={28} />
-          <span>{t.label}</span>
+          <img className="size-7 object-contain" src={roleUnicorn} alt="" width={28} height={28} />
+          <span>
+            {t.label}
+            <span className="font-semibold opacity-75"> · {t.labelNote}</span>
+          </span>
         </p>
         <h1
           id="support-title"

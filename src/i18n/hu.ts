@@ -83,7 +83,8 @@ export const hu: Strings = {
   backToTop: 'Vissza a tetejére',
   support: {
     pageTitle: 'Támogasd Rikát – GitHub Sponsors',
-    label: 'Nyílt forráskód, általad hajtva',
+    label: 'Nyílt forráskód',
+    labelNote: 'Általad hajtva',
     title: 'Légy Rika támogatója',
     intro: [
       '2020 óta kódolok: egy „Hello, world!”-del kezdtem, ma már full-stack appokat és fejlesztői eszközöket építek, az AI-jal együtt. Amit készítek, annak nagy része nyílt forráskódú: egy npm-csomag több mint 35 000 letöltéssel, egy VS Code-téma, és legújabban a Rika AI Dev Kit, egy eszközkészlet az AI kódoló agentekkel való munkához.',
