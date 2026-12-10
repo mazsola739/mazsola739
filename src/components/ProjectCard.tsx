@@ -69,6 +69,9 @@ export function ProjectCard({ project }: { project: Project }) {
   const t = useStrings().card
   const skills = useLineEnds()
   const building = project.underConstruction === true
+  // Shown without the "Rika" / "Rika's" in front (names like RikaBuild stay whole); the data
+  // keeps the full title, as other parts look projects up by it.
+  const title = project.title.replace(/^Rika(?:['’]s)? /, '')
   /** A round link button on the card's screenshot. */
   const link = (href: string, className: string, title: string, label: string, icon: ReactNode) => (
     <a
@@ -86,23 +89,17 @@ export function ProjectCard({ project }: { project: Project }) {
   const links = (project.live || project.repo || project.gitlab) && (
     <>
       {project.live &&
-        link(project.live, cardLink.primary, t.liveTitle, t.liveOf(project.title), <GlobeIcon />)}
+        link(project.live, cardLink.primary, t.liveTitle, t.liveOf(title), <GlobeIcon />)}
       {project.repo &&
         link(
           project.repo,
           project.live ? cardLink.secondary : cardLink.primary,
           t.codeTitle,
-          t.codeOf(project.title),
+          t.codeOf(title),
           <GitHubIcon />,
         )}
       {project.gitlab &&
-        link(
-          project.gitlab,
-          cardLink.secondary,
-          t.gitlabTitle,
-          t.gitlabOf(project.title),
-          <GitLabIcon />,
-        )}
+        link(project.gitlab, cardLink.secondary, t.gitlabTitle, t.gitlabOf(title), <GitLabIcon />)}
     </>
   )
   return (
@@ -116,7 +113,7 @@ export function ProjectCard({ project }: { project: Project }) {
             <img
               className="aspect-16/10 w-full object-cover object-top"
               src={project.image}
-              alt={t.screenshot(project.title)}
+              alt={t.screenshot(title)}
               loading="lazy"
             />
             {links && <p className="absolute right-3 bottom-3 flex gap-2">{links}</p>}
@@ -129,7 +126,7 @@ export function ProjectCard({ project }: { project: Project }) {
           <div>
             <p className="text-xs font-semibold text-muted">{project.year}</p>
             <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
-              <h4 className="text-lg leading-tight font-bold tracking-tight">{project.title}</h4>
+              <h4 className="text-lg leading-tight font-bold tracking-tight">{title}</h4>
               {/* The joke in the card's own timeline colour, like its link buttons. */}
               {project.fun && (
                 <span className="rounded-full px-2 py-px text-[0.65rem] font-semibold whitespace-nowrap pill [--pill-a:var(--band-a)] [--pill-b:var(--band-a)] [--pill-tint:28%]">
