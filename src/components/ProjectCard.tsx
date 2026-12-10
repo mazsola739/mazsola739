@@ -150,7 +150,7 @@ export function ProjectCard({ project }: { project: Project }) {
             <ul
               ref={skills}
               data-band
-              className="-mx-4 mt-auto -mb-4 flex flex-wrap content-center gap-y-1 px-4 pt-3 pb-4 card-band sm:-mx-5 sm:-mb-5 sm:px-5 sm:pb-4"
+              className="-mx-4 mt-auto -mb-4 flex flex-wrap content-center justify-center gap-y-1 px-4 py-3.5 card-band sm:-mx-5 sm:-mb-5 sm:px-5"
               aria-label={t.technologies}
             >
               {project.tags.map((tag) => (
