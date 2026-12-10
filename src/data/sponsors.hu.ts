@@ -16,12 +16,7 @@ export const tiersHu: Record<string, { name: string; perks: string }> = {
   '39-monthly': {
     name: 'Unikornis',
     perks:
-      'A másik szerencseszámom, a legritkább fajta támogatóknak. A neved a Rika AI Dev Kit README-jében, egy unikornissal.',
-  },
-  '42-monthly': {
-    name: 'A Válasz',
-    perks:
-      'Az életre, a világmindenségre és a nyílt forráskódra szánt időmre. A neved vagy a logód a Rika AI Dev Kit README-jében.',
+      'A másik szerencseszámom, a legritkább fajta támogatóknak. A neved vagy a logód a Rika AI Dev Kit README-jében, egy unikornissal.',
   },
   '100-monthly': {
     name: 'Arany Unikornis',
@@ -30,20 +25,22 @@ export const tiersHu: Record<string, { name: string; perks: string }> = {
   },
   '39-once': {
     name: 'Unikornis',
-    perks: 'A másik szerencseszámom, a legritkább fajta támogatóknak. Köszönöm!',
+    perks:
+      'A másik szerencseszámom, a legritkább fajta támogatóknak. Egy évig a neved a támogatók listáján. Köszönöm!',
   },
   '77-once': {
     name: 'Dupla szerencse',
-    perks: 'Két szerencsehetes: dupla szerencse, dupla köszönet.',
+    perks:
+      'Két szerencsehetes: dupla szerencse, dupla köszönet. Egy évig a neved a támogatók listáján.',
   },
   '142-once': {
     name: 'A Válasz, kamatostul',
-    perks: '42, plusz száz az útra. Köszönöm!',
+    perks: '42, plusz száz az útra. Egy évig a neved vagy a logód a Rika AI Dev Kit README-jében.',
   },
   '390-once': {
     name: 'Arany Unikornis',
     perks:
-      'A támogatóim arany VIP-je. A neved vagy a logód a Rika AI Dev Kit README-jében és a weboldalán, az Arany támogatók között.',
+      'A támogatóim arany VIP-je. A neved vagy a logód a Rika AI Dev Kit README-jében és a weboldalán, az Arany támogatók között, egy évig.',
   },
 }
 

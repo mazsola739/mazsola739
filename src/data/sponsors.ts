@@ -51,15 +51,7 @@ export const tiers: Tier[] = [
     name: 'Unicorn',
     emoji: '🦄',
     perks:
-      'My other lucky number, for the rarest kind of sponsor. Your name in the Rika AI Dev Kit README, with a unicorn.',
-  },
-  {
-    amount: 42,
-    oneTime: false,
-    name: 'The Answer',
-    emoji: '🌌',
-    perks:
-      'To life, the universe and my open source time. Your name or logo in the Rika AI Dev Kit README.',
+      'My other lucky number, for the rarest kind of sponsor. Your name or logo in the Rika AI Dev Kit README, with a unicorn.',
   },
   {
     amount: 100,
@@ -74,21 +66,24 @@ export const tiers: Tier[] = [
     oneTime: true,
     name: 'Unicorn',
     emoji: '🦄',
-    perks: 'My other lucky number, for the rarest kind of sponsor. Thank you!',
+    perks:
+      'My other lucky number, for the rarest kind of sponsor. Your name on the sponsors list for a year. Thank you!',
   },
   {
     amount: 77,
     oneTime: true,
     name: 'Double lucky',
     emoji: '🍀🍀',
-    perks: 'Two lucky sevens: twice the luck, twice the thanks.',
+    perks:
+      'Two lucky sevens: twice the luck, twice the thanks. Your name on the sponsors list for a year.',
   },
   {
     amount: 142,
     oneTime: true,
     name: 'The Answer, with interest',
     emoji: '🌌',
-    perks: '42, plus a hundred for the road. Thank you!',
+    perks:
+      '42, plus a hundred for the road. Your name or logo in the Rika AI Dev Kit README for a year.',
   },
   {
     amount: 390,
@@ -96,7 +91,7 @@ export const tiers: Tier[] = [
     name: 'Golden Unicorn',
     emoji: '✨🦄',
     perks:
-      'The gold VIP of my sponsors. Your name or logo in the Rika AI Dev Kit README and on its website, among the Golden sponsors.',
+      'The gold VIP of my sponsors. Your name or logo in the Rika AI Dev Kit README and on its website, among the Golden sponsors, for a year.',
   },
 ]
 
