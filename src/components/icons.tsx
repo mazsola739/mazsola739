@@ -2,7 +2,7 @@
  * Small inline icons for links. They are decorative (the link text says where it goes),
  * so they are hidden from screen readers and take the text colour and size (1em).
  * GitHub mark: Octicons (MIT). GitLab tanuki: Simple Icons (CC0). Globe, LinkedIn, mail, file,
- * close (x), arrow up and heart: Lucide (ISC).
+ * close (x) and arrow up: Lucide (ISC). Heart: Tabler Icons (MIT).
  */
 type IconProps = { className?: string }
 
@@ -264,7 +264,7 @@ export function SproutIcon({ className }: IconProps) {
   )
 }
 
-/** A heart, for the sponsor button (Lucide). */
+/** A heart, for the sponsor button (Tabler Icons): two round lobes and straight sides. */
 export function HeartIcon({ className }: IconProps) {
   return (
     <svg
@@ -275,7 +275,7 @@ export function HeartIcon({ className }: IconProps) {
       viewBox="0 0 24 24"
       {...stroke}
     >
-      <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+      <path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" />
     </svg>
   )
 }

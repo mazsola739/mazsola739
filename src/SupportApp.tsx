@@ -1,3 +1,4 @@
+import { type CSSProperties, useLayoutEffect, useRef } from 'react'
 import unicorn from './assets/tiers/39-monthly.webp'
 import { button } from './components/button.ts'
 import { Footer } from './components/Footer.tsx'
@@ -8,7 +9,7 @@ import { ProjectCard } from './components/ProjectCard.tsx'
 import { Section } from './components/Section.tsx'
 import { bodyText } from './components/text.ts'
 import { projectDescriptionsHu } from './data/projects.hu.ts'
-import { projects } from './data/projects.ts'
+import { levels, projects } from './data/projects.ts'
 import { tiersHu } from './data/sponsors.hu.ts'
 import {
   goldenSponsors,
@@ -242,6 +243,29 @@ function GoldenWall() {
   )
 }
 
+/**
+ * The cards' foot bands all as tall as the tallest, as on the portfolio, so the skills sit on one
+ * line from card to card. Measured again whenever the row changes size.
+ */
+function useEvenBands() {
+  const root = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const el = root.current
+    if (!el) return
+    const even = () => {
+      const bands = [...el.querySelectorAll<HTMLElement>('[data-band]')]
+      for (const band of bands) band.style.minHeight = ''
+      const tallest = Math.max(0, ...bands.map((band) => band.offsetHeight))
+      for (const band of bands) band.style.minHeight = `${tallest}px`
+    }
+    even()
+    const observer = new ResizeObserver(even)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+  return root
+}
+
 /** The projects a sponsorship supports: the portfolio's own cards. */
 function Supported() {
   const t = useStrings().support
@@ -254,13 +278,31 @@ function Supported() {
         ? { ...project, description: projectDescriptionsHu[project.title] }
         : project,
     )
+  const cards = useEvenBands()
   return (
     <Section id="projects" title={t.projectsTitle} subtitle={t.projectsSubtitle}>
       {/* Phones: a row of cards to swipe through, as on the portfolio. From md: a grid. */}
-      <div className="-mx-4 flex snap-x snap-mandatory scroll-px-4 [scrollbar-width:none] gap-4 overflow-x-auto px-4 py-5 md:mx-0 md:grid md:grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] md:overflow-visible md:p-0 lg:grid-cols-3 lg:gap-5">
-        {shown.map((project) => (
-          <ProjectCard key={project.title} project={project} />
-        ))}
+      <div
+        ref={cards}
+        className="-mx-4 flex snap-x snap-mandatory scroll-px-4 [scrollbar-width:none] gap-4 overflow-x-auto px-4 py-5 md:mx-0 md:grid md:grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] md:overflow-visible md:p-0 lg:grid-cols-3 lg:gap-5"
+      >
+        {shown.map((project) => {
+          // No timeline here: each card takes its own level's colour, as its band, skills,
+          // buttons and joke would have on the portfolio.
+          const rank = levels.findIndex((level) => level.id === project.level)
+          const color = `var(--color-level-${rank + 1})`
+          const vars = {
+            '--band-a': color,
+            '--band-b': color,
+            '--pill-a': color,
+            '--pill-b': color,
+          }
+          return (
+            <div key={project.title} className="contents" style={vars as CSSProperties}>
+              <ProjectCard project={project} />
+            </div>
+          )
+        })}
       </div>
       <p className={`mt-8 text-center ${bodyText}`}>
         <a
