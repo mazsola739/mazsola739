@@ -11,7 +11,7 @@ export const tiersHu: Record<string, { name: string; perks: string }> = {
   '14-monthly': {
     name: 'Programozótárs',
     perks:
-      'Két cica, egy billentyűzet: együtt kódolsz velem. A neved a támogatók listáján, és elsőként hallasz az új eszközökről.',
+      'Natasa (szürke) és Sura (fekete): két cica, egy billentyűzet, és te velünk kódolsz. A neved a támogatók listáján, és elsőként hallasz az új eszközökről.',
   },
   '39-monthly': {
     name: 'Unikornis',
@@ -25,7 +25,7 @@ export const tiersHu: Record<string, { name: string; perks: string }> = {
   },
   '7-once': {
     name: 'Kis mazsola',
-    perks: 'Egy apró, édes köszönet magától a mazsolától. Köszönöm!',
+    perks: 'Kira, a kis fehér mazsolacicám, apró, édes köszönetet mond. Köszönöm!',
   },
   '27-once': {
     name: 'Bogár a 27. sorban',
@@ -33,7 +33,8 @@ export const tiersHu: Record<string, { name: string; perks: string }> = {
   },
   '39-once': {
     name: 'Mazsola',
-    perks: 'A szerencseszámom, és egy egész mazsola. Egy évig a neved a támogatók listáján.',
+    perks:
+      'A szerencseszámom, és Luna, a hosszú szőrű fehér mazsolacicám. Egy évig a neved a támogatók listáján.',
   },
   '42-once': {
     name: 'A Válasz',
