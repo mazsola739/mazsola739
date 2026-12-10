@@ -165,9 +165,9 @@ function useLocalTier(tier: Tier): Tier {
 }
 
 /**
- * A tier as a compact card, so the tiers take little scrolling: the badge with the name and the
- * price beside it, the rarity chip in the corner, then
- * the line to smile at and what the sponsor gets. The whole card opens the Sponsors profile. The
+ * A tier as a compact card, so the tiers take little scrolling: the badge with the price beside
+ * it, the rarity chip in the corner, the name under them on a line of its own (so every card's
+ * rows line up), then the line to smile at and what the sponsor gets. The whole card opens the Sponsors profile. The
  * gold tiers shine in gold, with a VIP chip.
  */
 function TierCard({ tier: data }: { tier: Tier }) {
@@ -201,16 +201,17 @@ function TierCard({ tier: data }: { tier: Tier }) {
             </span>
           )}
         </div>
-        <div className="flex min-w-0 flex-col gap-0.5 pt-3">
-          <h4 className="leading-tight font-bold tracking-tight">{tier.name}</h4>
-          <p className="flex items-baseline gap-1.5 whitespace-nowrap">
-            <span className="text-2xl font-extrabold tracking-tight text-accent tabular-nums">
-              ${tier.amount}
-            </span>
-            <span className="text-xs text-muted">{tier.oneTime ? t.once : t.perMonth}</span>
-          </p>
-        </div>
+        <p className="flex items-baseline gap-1.5 whitespace-nowrap">
+          <span className="text-2xl font-extrabold tracking-tight text-accent tabular-nums">
+            ${tier.amount}
+          </span>
+          <span className="text-xs text-muted">{tier.oneTime ? t.once : t.perMonth}</span>
+        </p>
       </div>
+      {/* The name on a line of its own, the full width of the card: on one line on every card. */}
+      <h4 className="mt-1 truncate leading-tight font-bold tracking-tight" title={tier.name}>
+        {tier.name}
+      </h4>
       <p className="text-xs leading-snug text-muted italic">{tier.tagline}</p>
       <ul className="flex flex-col gap-1">
         {tier.rewards.map((reward) => (
