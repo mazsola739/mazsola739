@@ -25,7 +25,7 @@ export const tiersHu: Record<string, { name: string; perks: string }> = {
   },
   '7-once': {
     name: 'Kis mazsola',
-    perks: 'Apró, édes köszönet tőlem, Mazsolától, és Kirától, a kis fehér cicámtól.',
+    perks: 'Apró, édes köszönet tőlem és Kirától, a kis fehér cicámtól.',
   },
   '27-once': {
     name: 'Bogár a 27. sorban',
