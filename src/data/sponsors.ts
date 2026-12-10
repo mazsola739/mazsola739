@@ -68,7 +68,8 @@ export const tiers: Tier[] = [
     oneTime: true,
     name: 'Little Raisin',
     emoji: '🍇',
-    perks: 'Kira, my little white raisin of a cat, says a tiny, sweet thank-you. Thank you!',
+    perks:
+      'A tiny, sweet thank-you from me (Mazsola, my nickname, means raisin) and Kira, my little white cat.',
   },
   {
     amount: 27,
@@ -83,7 +84,7 @@ export const tiers: Tier[] = [
     name: 'Raisin',
     emoji: '🍇',
     perks:
-      'My lucky number, and Luna, my long-haired white raisin of a cat. Your name on the sponsors list for a year.',
+      'My lucky number, and Luna, my fluffy white cat, purrs for you. Your name on the sponsors list for a year.',
   },
   {
     amount: 42,

@@ -25,7 +25,7 @@ export const tiersHu: Record<string, { name: string; perks: string }> = {
   },
   '7-once': {
     name: 'Kis mazsola',
-    perks: 'Kira, a kis fehér mazsolacicám, apró, édes köszönetet mond. Köszönöm!',
+    perks: 'Apró, édes köszönet tőlem, Mazsolától, és Kirától, a kis fehér cicámtól.',
   },
   '27-once': {
     name: 'Bogár a 27. sorban',
@@ -34,7 +34,7 @@ export const tiersHu: Record<string, { name: string; perks: string }> = {
   '39-once': {
     name: 'Mazsola',
     perks:
-      'A szerencseszámom, és Luna, a hosszú szőrű fehér mazsolacicám. Egy évig a neved a támogatók listáján.',
+      'A szerencseszámom, és Luna, a hosszú szőrű fehér cicám dorombol neked. Egy évig a neved a támogatók listáján.',
   },
   '42-once': {
     name: 'A Válasz',
