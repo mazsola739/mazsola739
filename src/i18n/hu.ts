@@ -24,7 +24,12 @@ export const hu: Strings = {
     cvLabel: 'CV',
     sponsorTitle: 'Támogass',
     homeTitle: 'Vissza a portfólióhoz',
-    supportNav: { tiers: 'Szintek', levels: 'Projektek', golden: 'Támogatók' },
+    supportNav: {
+      tiers: 'Szintek',
+      levels: 'Projektek',
+      golden: 'Arany fal',
+      sponsors: 'Támogatók',
+    },
   },
   language: { label: 'EN', name: 'English', switchTo: 'In English' },
   theme: {
@@ -100,7 +105,13 @@ export const hu: Strings = {
     oneTimeNote: 'A jutalmak egy évig tartanak.',
     perMonth: 'havonta',
     once: 'egyszer',
-    rarity: { common: 'Gyakori', rare: 'Ritka', elite: 'Elit', vip: 'Legendás' },
+    rarity: {
+      common: 'Gyakori',
+      uncommon: 'Szokatlan',
+      rare: 'Ritka',
+      epic: 'Epikus',
+      legendary: 'Legendás',
+    },
     choose: (name) => `${name} választása a GitHub Sponsorson`,
     levelsTitle: 'Válassz projektet',
     levelsSubtitle:
@@ -108,8 +119,13 @@ export const hu: Strings = {
     goldenTitle: 'Arany támogatók',
     goldenSubtitle: 'Az Arany Unikornisok, díszhellyel ezen a falon.',
     goldenSample: 'Minta',
+    goldenSampleName: 'Lehetnél te is',
+    goldenSampleTitle: '✨ Válassz címet',
+    sponsorsTitle: 'Támogatók',
+    sponsorsSubtitle: 'Mindenki, aki valaha támogatott: aki egyszer felkerült, az rajta is marad.',
+    sponsorsEmpty: 'Ide jön a neved. 🦆 A lista az első támogatójára vár.',
     goldenEmpty:
-      'Ez a fal még az első Arany Unikornisára vár. ✨🦄 A hely csillog-villog, és lehet a tiéd is.',
+      'Ez a fal még az első Arany Unikornisára vár. ✨🦄 A te fotód, a te neved, és egy cím, amit te magad választasz.',
     portfolio: 'Minden projektem, az elsőtől a legújabbig, a portfóliómon van.',
     thanks: 'Köszönöm, hogy itt vagy. Viszlát, és kösz a sok támogatást!',
   },

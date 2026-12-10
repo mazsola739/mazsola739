@@ -9,7 +9,6 @@ import { Header } from './components/Header.tsx'
 import { HeartIcon } from './components/icons.tsx'
 import { Section } from './components/Section.tsx'
 import { bodyText } from './components/text.ts'
-import { profile } from './data/profile.ts'
 import { levelsHu } from './data/projects.hu.ts'
 import { levels, projects } from './data/projects.ts'
 import { tiersHu } from './data/sponsors.hu.ts'
@@ -17,7 +16,7 @@ import {
   goldenSponsors,
   isGolden,
   type Rarity,
-  rarity,
+  sponsors,
   sponsorsUrl,
   type Tier,
   tierKey,
@@ -59,6 +58,7 @@ export default function SupportApp() {
         <Tiers />
         <ProjectLevels />
         <GoldenWall />
+        <SponsorsList />
         <Goodbye />
       </main>
       <Footer page="support" />
@@ -122,31 +122,37 @@ function Intro() {
   )
 }
 
-/** The colour of a card by its rarity: green, blue, purple and gold, like loot in a game. */
+/**
+ * The colour of a card by its rarity, like gear in a game: grey, green, blue, purple and gold.
+ */
 const rarityCard: Record<Rarity, string> = {
   common:
+    'border-slate-400/80 bg-[linear-gradient(160deg,color-mix(in_oklab,var(--color-slate-400)_16%,var(--color-card)),var(--color-card)_70%)] hover:shadow-slate-400/30',
+  uncommon:
     'border-emerald-500/70 bg-[linear-gradient(160deg,color-mix(in_oklab,var(--color-emerald-500)_16%,var(--color-card)),var(--color-card)_70%)] hover:shadow-emerald-500/30',
   rare: 'border-sky-500/70 bg-[linear-gradient(160deg,color-mix(in_oklab,var(--color-sky-500)_18%,var(--color-card)),var(--color-card)_70%)] hover:shadow-sky-500/30',
-  elite:
-    'border-violet-500/80 bg-[linear-gradient(160deg,color-mix(in_oklab,var(--color-violet-500)_20%,var(--color-card)),var(--color-card)_70%)] hover:shadow-violet-500/30',
-  vip: 'border-gold bg-[linear-gradient(160deg,color-mix(in_oklab,var(--color-gold)_28%,var(--color-card)),var(--color-card)_70%)] shadow-gold/30 hover:shadow-gold/40',
+  epic: 'border-violet-500/80 bg-[linear-gradient(160deg,color-mix(in_oklab,var(--color-violet-500)_20%,var(--color-card)),var(--color-card)_70%)] hover:shadow-violet-500/30',
+  legendary:
+    'border-gold bg-[linear-gradient(160deg,color-mix(in_oklab,var(--color-gold)_28%,var(--color-card)),var(--color-card)_70%)] shadow-gold/30 hover:shadow-gold/40',
 }
 
 /** The rarity label: a small chip in the card's colour, mixed with the ink so it reads in both themes. */
 const rarityChip: Record<Rarity, string> = {
   common:
+    'border-slate-400/70 text-[color-mix(in_oklab,var(--color-slate-500)_65%,var(--color-ink))]',
+  uncommon:
     'border-emerald-500/60 text-[color-mix(in_oklab,var(--color-emerald-500)_65%,var(--color-ink))]',
   rare: 'border-sky-500/60 text-[color-mix(in_oklab,var(--color-sky-500)_65%,var(--color-ink))]',
-  elite:
-    'border-violet-500/60 text-[color-mix(in_oklab,var(--color-violet-500)_65%,var(--color-ink))]',
-  vip: 'border-gold text-[color-mix(in_oklab,var(--color-gold)_55%,var(--color-ink))]',
+  epic: 'border-violet-500/60 text-[color-mix(in_oklab,var(--color-violet-500)_65%,var(--color-ink))]',
+  legendary: 'border-gold text-[color-mix(in_oklab,var(--color-gold)_55%,var(--color-ink))]',
 }
 
 const rarityStar: Record<Rarity, string> = {
-  common: 'text-emerald-500',
+  common: 'text-slate-400',
+  uncommon: 'text-emerald-500',
   rare: 'text-sky-500',
-  elite: 'text-violet-500',
-  vip: 'text-gold',
+  epic: 'text-violet-500',
+  legendary: 'text-gold',
 }
 
 /** A tier in the visitor's language; without a Hungarian text, the English one. */
@@ -166,7 +172,7 @@ function TierCard({ tier: data }: { tier: Tier }) {
   const t = useStrings().support
   const tier = useLocalTier(data)
   const golden = isGolden(data)
-  const level = rarity(data)
+  const level = data.rarity
   return (
     <li
       className={`relative flex flex-col gap-1.5 rounded-2xl border-2 p-3.5 transition-[scale,box-shadow] duration-200 hover:shadow-lg active:scale-[0.98] motion-reduce:transition-none ${rarityCard[level]}`}
@@ -337,13 +343,16 @@ function GoldenWall() {
                   <span aria-hidden="true">✨🦄</span>
                 )}
                 {sponsor.name}
+                {sponsor.title && (
+                  <span className="text-sm font-normal text-muted">{sponsor.title}</span>
+                )}
               </a>
             </li>
           ))}
         </ul>
       ) : (
         <div className="grid items-center gap-6 rounded-2xl border-2 border-dashed border-gold bg-surface/25 p-6 md:grid-cols-[auto_1fr]">
-          {/* A sample of a place on the wall, with me in it, so a sponsor sees what they get. */}
+          {/* A sample of a place on the wall, so a sponsor sees what they get: a photo, a name and a title of their own. */}
           <figure className="relative mx-auto flex w-56 flex-col items-center gap-2 rounded-2xl border-2 border-gold bg-[linear-gradient(160deg,color-mix(in_oklab,var(--color-gold)_28%,var(--color-card)),var(--color-card)_70%)] p-5 text-center shadow-lg shadow-gold/30">
             <span className="absolute -top-3 rounded-full bg-gold px-3 py-0.5 text-[0.65rem] font-semibold tracking-widest text-midnight uppercase">
               {t.goldenSample}
@@ -356,8 +365,8 @@ function GoldenWall() {
               height={192}
             />
             <figcaption className="grid gap-0.5">
-              <span className="text-lg font-bold">{profile.nickname}</span>
-              <span className="text-sm text-muted">✨🦄 Golden Unicorn</span>
+              <span className="text-lg font-bold">{t.goldenSampleName}</span>
+              <span className="text-sm text-muted">{t.goldenSampleTitle}</span>
             </figcaption>
           </figure>
           <div className="grid place-items-center gap-4 text-center text-[0.95rem] text-muted md:place-items-start md:text-left">
@@ -370,8 +379,44 @@ function GoldenWall() {
   )
 }
 
+/** Everyone who has ever sponsored me, with the mark of their tier; until the first, a spot for them. */
+function SponsorsList() {
+  const t = useStrings().support
+  return (
+    <Section id="sponsors" title={t.sponsorsTitle} subtitle={t.sponsorsSubtitle}>
+      {sponsors.length > 0 ? (
+        <ul className="flex flex-wrap gap-2">
+          {sponsors.map((sponsor) => (
+            <li key={sponsor.href}>
+              <a
+                className="flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1 font-medium transition-colors hover:border-accent hover:text-accent"
+                href={sponsor.href}
+                {...newTab}
+              >
+                {sponsor.mark && <span aria-hidden="true">{sponsor.mark}</span>}
+                {sponsor.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p
+          className={`rounded-2xl border-2 border-dashed border-line bg-surface/25 p-5 text-center ${bodyText}`}
+        >
+          {t.sponsorsEmpty}
+        </p>
+      )}
+    </Section>
+  )
+}
+
 /** Each level in its colour, like loot: Noob green, Junior blue, Medior purple, Raisin gold. */
-const levelRarity: Record<number, Rarity> = { 1: 'common', 2: 'rare', 3: 'elite', 4: 'vip' }
+const levelRarity: Record<number, Rarity> = {
+  1: 'uncommon',
+  2: 'rare',
+  3: 'epic',
+  4: 'legendary',
+}
 
 /**
  * Which project belongs to which level, for the rewards: a column per level in its colour, with
@@ -386,7 +431,7 @@ function ProjectLevels() {
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {levels.map((level) => {
           const text = language === 'hu' ? { ...level, ...levelsHu[level.id] } : level
-          const color = levelRarity[level.id] ?? 'common'
+          const color = levelRarity[level.id] ?? 'uncommon'
           const mine = projects.filter((project) => project.level === level.id)
           return (
             <li

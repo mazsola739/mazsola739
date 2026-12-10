@@ -18,7 +18,7 @@ export type Strings = {
     sponsorTitle: string
     homeTitle: string
     /** The support page's own menu: its sections. */
-    supportNav: { tiers: string; levels: string; golden: string }
+    supportNav: { tiers: string; levels: string; golden: string; sponsors: string }
   }
   /** label: the other language's code, shown like an icon; name: that language's name, for screen readers. */
   language: { label: string; name: string; switchTo: string }
@@ -90,6 +90,12 @@ export type Strings = {
     goldenSubtitle: string
     goldenEmpty: string
     goldenSample: string
+    /** The sample place on the Golden wall: who could be there, and the title they would pick. */
+    goldenSampleName: string
+    goldenSampleTitle: string
+    sponsorsTitle: string
+    sponsorsSubtitle: string
+    sponsorsEmpty: string
     portfolio: string
     thanks: string
   }
@@ -105,7 +111,7 @@ export const en: Strings = {
     cvLabel: 'CV',
     sponsorTitle: 'Sponsor me',
     homeTitle: 'Back to the portfolio',
-    supportNav: { tiers: 'Tiers', levels: 'Projects', golden: 'Sponsors' },
+    supportNav: { tiers: 'Tiers', levels: 'Projects', golden: 'Golden wall', sponsors: 'Sponsors' },
   },
   language: { label: 'HU', name: 'Magyar', switchTo: 'Magyarul' },
   theme: {
@@ -180,15 +186,26 @@ export const en: Strings = {
     oneTimeNote: 'The rewards last a year.',
     perMonth: 'a month',
     once: 'one time',
-    rarity: { common: 'Common', rare: 'Rare', elite: 'Elite', vip: 'Legendary' },
+    rarity: {
+      common: 'Common',
+      uncommon: 'Uncommon',
+      rare: 'Rare',
+      epic: 'Epic',
+      legendary: 'Legendary',
+    },
     choose: (name) => `Choose ${name} on GitHub Sponsors`,
     levelsTitle: 'Pick your project',
     levelsSubtitle: 'Your tier says the level, you pick the project. Each one opens live.',
     goldenTitle: 'Golden sponsors',
     goldenSubtitle: 'The Golden Unicorns, with a place of honour on this wall.',
     goldenSample: 'Sample',
+    goldenSampleName: 'It could be you',
+    goldenSampleTitle: '✨ Pick your title',
+    sponsorsTitle: 'Sponsors',
+    sponsorsSubtitle: 'Everyone who has ever sponsored me: once on the list, always on the list.',
+    sponsorsEmpty: 'Your name here. 🦆 The list is waiting for its first sponsor.',
     goldenEmpty:
-      'This wall is still waiting for its first Golden Unicorn. ✨🦄 The spot is shiny, and it could be yours.',
+      'This wall is still waiting for its first Golden Unicorn. ✨🦄 Your photo, your name, and a title you pick yourself.',
     portfolio: 'Every project, from the first to the newest, is on my portfolio.',
     thanks: 'Thank you for being here. So long, and thanks for all the support!',
   },

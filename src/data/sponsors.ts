@@ -13,6 +13,7 @@ export type Tier = {
   emoji: string
   tagline: string
   rewards: string[]
+  rarity: Rarity
   /** The tier's id on GitHub: with it, the card opens the profile with this tier picked. */
   tierId?: number
 }
@@ -24,20 +25,12 @@ export const tierUrl = (tier: Tier) =>
 /** The key of a tier, for its Hungarian text: "7-monthly", "39-once". */
 export const tierKey = (tier: Tier) => `${tier.amount}-${tier.oneTime ? 'once' : 'monthly'}`
 
-/** How rare a tier is, like loot: its card wears the colour. */
-export type Rarity = 'common' | 'rare' | 'elite' | 'vip'
-
 /**
- * The rarity of a tier: the gold ones are VIP, a Medior or Raisin project is elite, a Noob or
- * Junior project is rare, and a place on the sponsors list is common.
+ * How rare a tier is, like gear in a game: its card wears the colour (grey, green, blue, purple,
+ * gold). The monthly tiers take one each; the one-time tiers go in pairs, from green up, with one
+ * gold.
  */
-export const rarity = (tier: Tier): Rarity => {
-  if (isGolden(tier)) return 'vip'
-  const rewards = tier.rewards.join(' ')
-  if (/Medior|Raisin/.test(rewards)) return 'elite'
-  if (/Noob|Junior/.test(rewards)) return 'rare'
-  return 'common'
-}
+export type Rarity = 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary'
 
 /** The gold tiers, the VIPs: the Golden Unicorn (monthly) and the Legendary Pi (one time). */
 export const isGolden = (tier: Tier) =>
@@ -47,6 +40,7 @@ export const tiers: Tier[] = [
   {
     amount: 3,
     oneTime: false,
+    rarity: 'common',
     name: 'Rubber Duck',
     tierId: 693928,
     emoji: '🦆',
@@ -56,6 +50,7 @@ export const tiers: Tier[] = [
   {
     amount: 7,
     oneTime: false,
+    rarity: 'uncommon',
     name: 'Lucky Seven',
     tierId: 693929,
     emoji: '🍀',
@@ -65,6 +60,7 @@ export const tiers: Tier[] = [
   {
     amount: 14,
     oneTime: false,
+    rarity: 'rare',
     name: 'Pair Programmer',
     tierId: 694572,
     emoji: '💻',
@@ -74,6 +70,7 @@ export const tiers: Tier[] = [
   {
     amount: 39,
     oneTime: false,
+    rarity: 'epic',
     name: 'Unicorn',
     tierId: 693931,
     emoji: '🦄',
@@ -83,6 +80,7 @@ export const tiers: Tier[] = [
   {
     amount: 77,
     oneTime: false,
+    rarity: 'legendary',
     name: 'Golden Unicorn',
     tierId: 694573,
     emoji: '✨🦄',
@@ -96,6 +94,7 @@ export const tiers: Tier[] = [
   {
     amount: 7,
     oneTime: true,
+    rarity: 'uncommon',
     name: 'Little Raisin',
     tierId: 694574,
     emoji: '🍇',
@@ -105,6 +104,7 @@ export const tiers: Tier[] = [
   {
     amount: 27,
     oneTime: true,
+    rarity: 'uncommon',
     name: 'Bug in Line 27',
     tierId: 694575,
     emoji: '🐛',
@@ -114,6 +114,7 @@ export const tiers: Tier[] = [
   {
     amount: 39,
     oneTime: true,
+    rarity: 'rare',
     name: 'Raisin',
     tierId: 694576,
     emoji: '🍇',
@@ -123,6 +124,7 @@ export const tiers: Tier[] = [
   {
     amount: 42,
     oneTime: true,
+    rarity: 'rare',
     name: 'The Answer',
     tierId: 694577,
     emoji: '🌌',
@@ -132,6 +134,7 @@ export const tiers: Tier[] = [
   {
     amount: 82,
     oneTime: true,
+    rarity: 'epic',
     name: "Since '82",
     tierId: 694578,
     emoji: '🕹️',
@@ -141,6 +144,7 @@ export const tiers: Tier[] = [
   {
     amount: 128,
     oneTime: true,
+    rarity: 'epic',
     name: '128-bit',
     tierId: 694579,
     emoji: '🤖',
@@ -150,6 +154,7 @@ export const tiers: Tier[] = [
   {
     amount: 314,
     oneTime: true,
+    rarity: 'legendary',
     name: 'Legendary Pi',
     tierId: 694580,
     emoji: '🥧',
@@ -162,13 +167,23 @@ export const tiers: Tier[] = [
 ]
 
 /** A sponsor on the wall: a name, where it links to, and a logo if they sent one. */
-export type Sponsor = { name: string; href: string; logo?: string }
+/**
+ * A sponsor: a name, where it links to, a logo if they sent one, and on the lists the mark of
+ * their tier (a duck, a ladybug). A Golden sponsor picks their own title for the wall.
+ */
+export type Sponsor = { name: string; href: string; logo?: string; mark?: string; title?: string }
 
 /**
  * The Golden Unicorns, on the wall of the support page. Empty for now: the wall says the spot is
  * waiting for the first one.
  */
 export const goldenSponsors: Sponsor[] = []
+
+/**
+ * Everyone who has ever sponsored me, on the sponsors list of the support page: a name stays on it
+ * for good. Empty for now: the list says it is waiting for the first name.
+ */
+export const sponsors: Sponsor[] = []
 
 // SPDX-FileCopyrightText: 2026 R. Rika
 // SPDX-License-Identifier: MIT

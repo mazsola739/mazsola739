@@ -3,7 +3,7 @@ import { isExternal, profile } from '../data/profile.ts'
 import { useStrings } from '../i18n/language.tsx'
 import { headerButton, headerLabel } from './button.ts'
 import { ContactButton } from './Contact.tsx'
-import { CrownIcon, CvIcon, GemIcon, GridIcon, HeartIcon, LinkIcon } from './icons.tsx'
+import { CrownIcon, CvIcon, GemIcon, GridIcon, HeartIcon, LinkIcon, UsersIcon } from './icons.tsx'
 import { LanguageToggle } from './LanguageToggle.tsx'
 import { ThemeToggle } from './ThemeToggle.tsx'
 
@@ -12,6 +12,7 @@ const supportSections = [
   { id: 'tiers', Icon: GemIcon },
   { id: 'levels', Icon: GridIcon },
   { id: 'golden', Icon: CrownIcon },
+  { id: 'sponsors', Icon: UsersIcon },
 ] as const
 
 /**
