@@ -117,8 +117,8 @@
   --pill-from: color-mix(in oklab, var(--pill-a, var(--color-sky)), white var(--pill-ink-lift, 0%));
   --pill-to: color-mix(in oklab, var(--pill-b, var(--color-sky)), white var(--pill-ink-lift, 0%));
   background: linear-gradient(90deg, var(--pill-from), var(--pill-to));
-  /* On the light cards a colour may be no lighter than --pill-ink-max-l: the yellow turns
-     mustard and the orange deepens, while the darker pinks and purples stay as they are. */
+  /* On the light cards a colour may be no lighter than --pill-ink-max-l: on its pale band the
+     yellow turns a deep mustard and the orange deepens; the darker pinks and purples stay. */
   --pill-icon: oklch(from var(--pill-from) min(l, var(--pill-ink-max-l, 1)) c h);
   background: linear-gradient(
     90deg,
@@ -128,6 +128,16 @@
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
+}
+
+/* A card's foot: a pale band in the timeline's colours, edge to edge, running left to right
+   from --band-a to --band-b (set by Projects) like the pills on it. */
+@utility card-band {
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--band-a, var(--color-sky)) var(--band-tint, 22%), var(--color-card)),
+    color-mix(in oklab, var(--band-b, var(--color-sky)) var(--band-tint, 22%), var(--color-card))
+  );
 }
 
 /* The sunset stripe, from raspberry to sunflower yellow. */
@@ -176,7 +186,7 @@
      light theme, moonlight in the dark one (overridden below). */
   :root {
     /* How light a card skill may be on the light cards (pill-ink). */
-    --pill-ink-max-l: 0.62;
+    --pill-ink-max-l: 0.5;
     --page-glow: radial-gradient(70rem 34rem at 30% 0, #c1e8f2, transparent 70%);
   }
 
@@ -207,6 +217,7 @@
     --pill-lift: 30%;
     --pill-ink-lift: 40%;
     --pill-ink-max-l: 1;
+    --band-tint: 12%;
     --color-mane-1: #ff5a95;
     --color-mane-2: #ff7ab0;
     --color-mane-3: #ff8f86;

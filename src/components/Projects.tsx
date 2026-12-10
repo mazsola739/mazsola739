@@ -185,6 +185,13 @@ function useTimeline(order: Order) {
         pill.style.setProperty('--pill-a', at(rect.left))
         pill.style.setProperty('--pill-b', at(rect.right))
       }
+      // A card's foot band carries the same change, faintly, from its left edge to its right.
+      for (const band of root.querySelectorAll<HTMLElement>('[data-band]')) {
+        const rect = band.getBoundingClientRect()
+        const y = rect.top + rect.height / 2 - top
+        band.style.setProperty('--band-a', colorAt(y))
+        band.style.setProperty('--band-b', colorAt(y + PILL_REACH))
+      }
     }
     paint()
     // Cards grow when their screenshots load, and the page reflows on resize.

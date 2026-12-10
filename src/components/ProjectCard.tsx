@@ -162,7 +162,8 @@ export function ProjectCard({ project }: { project: Project }) {
           {(project.tags.length > 0 || project.fun) && (
             <ul
               ref={skills}
-              className="mt-auto flex flex-wrap gap-y-1 border-t border-line pt-3"
+              data-band
+              className="-mx-4 mt-auto -mb-4 flex flex-wrap gap-y-1 px-4 pt-3 pb-4 card-band sm:-mx-5 sm:-mb-5 sm:px-5 sm:pb-4"
               aria-label={t.technologies}
             >
               {pillsOf(project).map((pill) => (
