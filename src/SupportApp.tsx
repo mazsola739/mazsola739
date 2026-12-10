@@ -1,6 +1,6 @@
 import { type KeyboardEvent, useId, useRef, useState } from 'react'
 import goldenSample from './assets/golden-sample.webp'
-import heroUnicorn from './assets/hero-unicorn.webp'
+
 import roleUnicorn from './assets/unicorn.webp'
 import { button } from './components/button.ts'
 import { Footer } from './components/Footer.tsx'
@@ -83,10 +83,10 @@ function Intro() {
   return (
     <section
       id="top"
-      className="wrapper grid place-items-center gap-x-10 pt-6 text-center md:grid-cols-[1fr_auto] md:justify-items-stretch md:pt-10 md:text-left"
+      className="wrapper grid place-items-center gap-x-10 pt-6 text-center md:grid-cols-[1fr_auto] md:justify-items-stretch md:pt-[clamp(1.5rem,4vw,2.5rem)] md:text-left"
       aria-labelledby="support-title"
     >
-      <div className="pb-6 md:pb-10">
+      <div className="pb-6 md:pb-[clamp(1.5rem,4vw,2.5rem)]">
         <p className="mx-auto flex w-fit items-center gap-2 rounded-full border border-accent/40 bg-label py-1 pr-3 pl-1.5 text-[0.7rem] font-bold tracking-wider whitespace-nowrap text-accent uppercase min-[400px]:pr-4 min-[400px]:text-xs sm:text-sm sm:tracking-widest md:mx-0">
           <img className="size-7 object-contain" src={roleUnicorn} alt="" width={28} height={28} />
           <span>
@@ -110,14 +110,17 @@ function Intro() {
         </div>
       </div>
 
-      {/* A unicorn with a pink and purple mane, where the portfolio has my photo. */}
-      <img
-        className="order-first mb-6 aspect-square w-34 rounded-full shadow-xl shadow-ink/15 sm:w-40 md:order-none md:mb-10 md:w-[clamp(10rem,19vw,14rem)]"
-        src={heroUnicorn}
-        alt=""
-        width={256}
-        height={256}
-      />
+      {/* My red-haired "I'm a unicorn" photo, in the same frame and the same place as the
+          portfolio's photo, so switching between the pages does not jump. */}
+      <div className="order-first mb-6 rounded-full bg-mane p-1 shadow-xl shadow-ink/15 md:order-none md:mt-22 md:mb-0 md:self-start">
+        <img
+          className="block aspect-square w-34 rounded-full object-cover sm:w-40 md:w-[clamp(10rem,19vw,14rem)]"
+          src={goldenSample}
+          alt=""
+          width={640}
+          height={640}
+        />
+      </div>
     </section>
   )
 }

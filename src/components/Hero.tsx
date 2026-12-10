@@ -57,9 +57,9 @@ export function Hero() {
         </p>
       </div>
 
-      {/* My photo in a round frame of the rainbow mane. The bottom margin from md matches the
-          text column's bottom padding, so the photo is centred on the text. */}
-      <div className="order-first mb-6 rounded-full bg-mane p-1 shadow-xl shadow-ink/15 md:order-none md:mb-[clamp(1.5rem,4vw,2.5rem)]">
+      {/* My photo in a round frame of the rainbow mane. From md it sits at a fixed height, the same
+          as the sponsor page's photo, so switching between the pages does not jump. */}
+      <div className="order-first mb-6 rounded-full bg-mane p-1 shadow-xl shadow-ink/15 md:order-none md:mt-22 md:mb-0 md:self-start">
         <img
           className="block aspect-square w-34 rounded-full object-cover sm:w-40 md:w-[clamp(10rem,19vw,14rem)]"
           src={portrait}
