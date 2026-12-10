@@ -7,7 +7,6 @@ import {
   useState,
 } from 'react'
 import goldenSample from './assets/golden-sample.webp'
-import unicorn from './assets/tiers/39-monthly.webp'
 import roleUnicorn from './assets/unicorn.webp'
 import { button } from './components/button.ts'
 import { Footer } from './components/Footer.tsx'
@@ -35,12 +34,12 @@ import {
 } from './data/sponsors.ts'
 import { useLanguage, useStrings } from './i18n/language.tsx'
 
-/** Each tier's badge, by tierKey: src/assets/tiers/7-monthly.webp and so on. */
-const badges = Object.fromEntries(
-  Object.entries(
-    import.meta.glob<string>('./assets/tiers/*.webp', { eager: true, import: 'default' }),
-  ).map(([path, url]) => [path.slice(path.lastIndexOf('/') + 1, -'.webp'.length), url]),
-)
+/**
+ * A tier's badge, by tierKey: public/tiers/7-monthly.webp and so on. They live in public, not in
+ * src/assets, so their addresses stay the same from build to build: the tiers on the GitHub
+ * Sponsors profile show them too. The path is relative to this page, which is support/.
+ */
+const badge = (tier: Tier) => `../tiers/${tierKey(tier)}.webp`
 
 /** Every link that leaves the site opens in a new tab. */
 const newTab = { target: '_blank', rel: 'noreferrer' } as const
@@ -122,7 +121,7 @@ function Intro() {
       {/* The Unicorn tier's badge, where the portfolio has my photo. */}
       <img
         className="order-first mb-6 aspect-square w-34 rounded-full shadow-xl shadow-ink/15 sm:w-40 md:order-none md:mb-10 md:w-[clamp(10rem,19vw,14rem)]"
-        src={unicorn}
+        src="../tiers/39-monthly.webp"
         alt=""
         width={256}
         height={256}
@@ -166,8 +165,8 @@ function useLocalTier(tier: Tier): Tier {
 }
 
 /**
- * A tier as a compact card, four in a row, so the tiers take little scrolling: the badge (or the
- * emoji, without one) with the name and the price beside it, the rarity chip in the corner, then
+ * A tier as a compact card, so the tiers take little scrolling: the badge with the name and the
+ * price beside it, the rarity chip in the corner, then
  * the line to smile at and what the sponsor gets. The whole card opens the Sponsors profile. The
  * gold tiers shine in gold, with a VIP chip.
  */
@@ -187,20 +186,14 @@ function TierCard({ tier: data }: { tier: Tier }) {
       </p>
       <div className="flex items-center gap-2.5">
         <div className="relative shrink-0">
-          {badges[tierKey(data)] ? (
-            <img
-              className="size-14 rounded-full"
-              src={badges[tierKey(data)]}
-              alt=""
-              width={256}
-              height={256}
-              loading="lazy"
-            />
-          ) : (
-            <span aria-hidden="true" className="text-3xl leading-none">
-              {tier.emoji}
-            </span>
-          )}
+          <img
+            className="size-14 rounded-full"
+            src={badge(data)}
+            alt=""
+            width={256}
+            height={256}
+            loading="lazy"
+          />
           {/* The gold tiers wear a VIP chip on the badge. */}
           {golden && (
             <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full bg-gold px-2 py-px text-[0.65rem] font-semibold whitespace-nowrap text-midnight shadow-sm">
