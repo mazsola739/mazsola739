@@ -209,7 +209,7 @@ function TierCard({ tier: data }: { tier: Tier }) {
           </p>
         </div>
       </div>
-      <p className="text-sm text-muted italic">{tier.tagline}</p>
+      <p className="min-h-[2lh] text-sm text-muted italic">{tier.tagline}</p>
       <ul className="flex flex-col gap-1.5">
         {tier.rewards.map((reward) => (
           <li key={reward} className={`flex gap-2 ${bodyText}`}>
@@ -232,6 +232,9 @@ function TierCard({ tier: data }: { tier: Tier }) {
   )
 }
 
+/** Both groups of tiers in the same grid, so every card is as wide and as tall as the others. */
+const tierGrid = 'grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-4'
+
 function Tiers() {
   const t = useStrings().support
   const monthly = tiers.filter((tier) => !tier.oneTime)
@@ -240,14 +243,14 @@ function Tiers() {
     <Section id="tiers" title={t.tiersTitle}>
       <h3 className="text-2xl font-extrabold tracking-tight">{t.monthly}</h3>
       <p className="mt-1 mb-4 text-muted">{t.monthlyNote}</p>
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className={tierGrid}>
         {monthly.map((tier) => (
           <TierCard key={tierKey(tier)} tier={tier} />
         ))}
       </ul>
       <h3 className="mt-10 text-2xl font-extrabold tracking-tight">{t.oneTime}</h3>
       <p className="mt-1 mb-4 text-muted">{t.oneTimeNote}</p>
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className={tierGrid}>
         {oneTime.map((tier) => (
           <TierCard key={tierKey(tier)} tier={tier} />
         ))}
