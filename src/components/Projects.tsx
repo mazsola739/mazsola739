@@ -95,7 +95,7 @@ function OrderSwitch({
         data-stop={stop}
         aria-label={label}
         title={label}
-        className="relative order-2 flex h-9 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-(--stop) bg-card px-4 text-lg text-ink ring-4 ring-page transition-colors hover:border-accent hover:text-accent md:order-none md:h-8 md:w-12 md:px-0"
+        className="relative order-2 flex h-9 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-(--stop) bg-card px-4 text-lg text-ink ring-4 ring-page transition-colors hover:border-accent hover:text-accent md:order-none md:h-8 md:w-12 md:px-0"
         style={{ '--stop': stop } as CSSProperties}
         onClick={(event) => {
           if (!atBottom) return onChange(next)

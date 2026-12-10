@@ -25,13 +25,19 @@ export const headerLabel = 'sr-only'
 const cardPill = 'grid size-9 place-items-center rounded-full border text-lg transition-colors'
 
 /**
- * The links on a project card's screenshot: both alike, a pastel of the timeline's colour at the
- * card (--band-a, set by Projects) with a thin outline in the colour itself and a night-blue icon,
- * the same in both themes, as they sit on the picture. On hover the deep raspberry of the light
- * theme in both, as the dark theme's pale pink would fade into the pastel.
+ * The links on a project card's screenshot, in the timeline's colour at the card (--band-a, set
+ * by Projects), both with a thin outline in the colour itself: the site filled with a pastel of
+ * it, the code white; a night-blue icon on both, the same in both themes, as they sit on
+ * the picture. On hover the deep raspberry of the light theme in both, as the dark theme's pale
+ * pink would fade into the pastel.
  */
-export const cardLink =
-  'grid size-9 place-items-center rounded-full border border-(--band-a,var(--color-sky)) bg-[color-mix(in_oklab,var(--band-a,var(--color-sky))_40%,white)] text-lg text-[#2a2463] shadow-md transition-colors hover:border-[#c8215e] hover:text-[#c8215e]'
+const cardLinkBase =
+  'grid size-9 place-items-center rounded-full border text-lg text-[#2a2463] shadow-md transition-colors hover:border-[#c8215e] hover:text-[#c8215e]'
+
+export const cardLink = {
+  primary: `${cardLinkBase} border-(--band-a,var(--color-sky)) bg-[color-mix(in_oklab,var(--band-a,var(--color-sky))_40%,white)]`,
+  secondary: `${cardLinkBase} border-(--band-a,var(--color-sky)) bg-white`,
+}
 
 export const cardButton = {
   primary: `${cardPill} border-ink bg-ink text-surface hover:border-accent hover:bg-accent`,

@@ -86,11 +86,23 @@ export function ProjectCard({ project }: { project: Project }) {
   const links = (project.live || project.repo || project.gitlab) && (
     <>
       {project.live &&
-        link(project.live, cardLink, t.liveTitle, t.liveOf(project.title), <GlobeIcon />)}
+        link(project.live, cardLink.primary, t.liveTitle, t.liveOf(project.title), <GlobeIcon />)}
       {project.repo &&
-        link(project.repo, cardLink, t.codeTitle, t.codeOf(project.title), <GitHubIcon />)}
+        link(
+          project.repo,
+          project.live ? cardLink.secondary : cardLink.primary,
+          t.codeTitle,
+          t.codeOf(project.title),
+          <GitHubIcon />,
+        )}
       {project.gitlab &&
-        link(project.gitlab, cardLink, t.gitlabTitle, t.gitlabOf(project.title), <GitLabIcon />)}
+        link(
+          project.gitlab,
+          cardLink.secondary,
+          t.gitlabTitle,
+          t.gitlabOf(project.title),
+          <GitLabIcon />,
+        )}
     </>
   )
   return (
