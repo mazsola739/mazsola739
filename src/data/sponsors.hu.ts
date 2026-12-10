@@ -8,15 +8,13 @@ export const tiersHu: Record<string, { name: string; tagline: string; rewards: s
   '7-monthly': {
     name: 'Szerencsehetes',
     tagline: 'A havi talizmánom.',
-    rewards: [
-      'A neved egy lóherével egy általad választott Noob projektben: Matchmaker, Rika Ipsum…',
-    ],
+    rewards: ['A neved egy lóherével egy általad választott Noob projektben'],
   },
   '14-monthly': {
     name: 'Programozótárs',
     tagline: 'Natasa és Sura jóváhagyja, főleg úgy, hogy ráül a billentyűzetre.',
     rewards: [
-      'A neved egy általad választott Junior projektben: RikaBuild, Next.js Blog…',
+      'A neved egy általad választott Junior projektben',
       'Elsőként hallasz az új eszközökről',
     ],
   },
@@ -24,7 +22,7 @@ export const tiersHu: Record<string, { name: string; tagline: string; rewards: s
     name: 'Unikornis',
     tagline: 'Ritka, varázslatos, és mellettem áll.',
     rewards: [
-      'A neved vagy a logód egy általad választott Medior projektben: Rikaflix, Unicorn Theme…',
+      'A neved vagy a logód egy általad választott Medior projektben',
       'Elsőként hallasz az új eszközökről',
     ],
   },
@@ -32,7 +30,7 @@ export const tiersHu: Record<string, { name: string; tagline: string; rewards: s
     name: 'Arany Unikornis',
     tagline: 'Színarany. Tiéd a VIP-hely.',
     rewards: [
-      'A logód egy általad választott Mazsola projekt tetején: Rika AI Dev Kit, Wicked Plan…',
+      'A logód egy általad választott Mazsola projekt tetején',
       'Egy köszönet a portfóliómon',
       'A kéréseid előre kerülnek',
     ],
@@ -50,32 +48,28 @@ export const tiersHu: Record<string, { name: string; tagline: string; rewards: s
   '39-once': {
     name: 'Mazsola',
     tagline: 'Luna lassan rád pislog. Ez macskául azt jelenti: szeretlek.',
-    rewards: ['A neved egy általad választott Noob projektben: Matchmaker, Rika Ipsum…'],
+    rewards: ['A neved egy általad választott Noob projektben'],
   },
   '42-once': {
     name: 'A Válasz',
     tagline: 'Az élet, a világmindenség meg a nyílt forráskód. A törölközőt ne felejtsd!',
-    rewards: ['A neved egy általad választott Junior projektben: RikaBuild, Next.js Blog…'],
+    rewards: ['A neved egy általad választott Junior projektben'],
   },
   '82-once': {
     name: "'82 óta",
     tagline: 'Régi motoros, 8 bites szívvel.',
-    rewards: [
-      'A neved vagy a logód egy általad választott Medior projektben: Rikaflix, Unicorn Theme…',
-    ],
+    rewards: ['A neved vagy a logód egy általad választott Medior projektben'],
   },
   '128-once': {
     name: '128 bites',
     tagline: '128 = 2⁷, a szülinapom pedig 02. 07. Torta mindenkinek! 🎂',
-    rewards: [
-      'A neved vagy a logód egy általad választott Mazsola projektben: Rika AI Dev Kit, Wicked Plan…',
-    ],
+    rewards: ['A neved vagy a logód egy általad választott Mazsola projektben'],
   },
   '314-once': {
     name: 'Legendás Pí',
     tagline: 'Irracionálisan sok köszönet.',
     rewards: [
-      'A logód egy általad választott Mazsola projekt tetején: Rika AI Dev Kit, Wicked Plan…',
+      'A logód egy általad választott Mazsola projekt tetején',
       'Helyed az Arany támogatók falán',
     ],
   },

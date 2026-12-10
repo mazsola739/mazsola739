@@ -99,6 +99,8 @@ export const hu: Strings = {
     perMonth: 'havonta',
     once: 'egyszer',
     choose: (name) => `${name} választása a GitHub Sponsorson`,
+    levelsTitle: 'Melyik projekt melyik szint',
+    levelsSubtitle: 'Itt választhatsz projektet. Mindegyik élőben nyílik meg.',
     goldenTitle: 'Arany támogatók',
     goldenSubtitle: 'Az Arany Unikornisok, díszhellyel ezen a falon.',
     goldenEmpty:

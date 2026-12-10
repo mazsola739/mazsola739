@@ -8,7 +8,7 @@ import { HeartIcon } from './components/icons.tsx'
 import { ProjectCard } from './components/ProjectCard.tsx'
 import { Section } from './components/Section.tsx'
 import { bodyText } from './components/text.ts'
-import { projectDescriptionsHu } from './data/projects.hu.ts'
+import { levelsHu, projectDescriptionsHu } from './data/projects.hu.ts'
 import { levels, projects } from './data/projects.ts'
 import { tiersHu } from './data/sponsors.hu.ts'
 import {
@@ -56,6 +56,7 @@ export default function SupportApp() {
       <main id="main">
         <Intro />
         <Tiers />
+        <ProjectLevels />
         <GoldenWall />
         <Supported />
       </main>
@@ -291,6 +292,58 @@ function useEvenBands() {
     return () => observer.disconnect()
   }, [])
   return root
+}
+
+/** A level's colour on the support page, like loot: green, blue, purple, gold. */
+const levelColor: Record<number, string> = {
+  1: 'border-emerald-500/70 text-emerald-600',
+  2: 'border-sky-500/70 text-sky-600',
+  3: 'border-violet-500/80 text-violet-600',
+  4: 'border-gold text-amber-600',
+}
+
+/** Which project belongs to which level, for the rewards; every name opens the project live. */
+function ProjectLevels() {
+  const t = useStrings().support
+  const { language } = useLanguage()
+  return (
+    <Section id="levels" title={t.levelsTitle} subtitle={t.levelsSubtitle}>
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {levels.map((level) => {
+          const title = language === 'hu' ? (levelsHu[level.id]?.title ?? level.title) : level.title
+          const mine = projects.filter((project) => project.level === level.id)
+          return (
+            <li
+              key={level.id}
+              className={`rounded-2xl border-2 bg-card p-4 ${levelColor[level.id]}`}
+            >
+              <h4 className="mb-2 text-lg font-bold">{title}</h4>
+              <ul className="flex flex-col gap-1 text-ink">
+                {mine.map((project) => {
+                  const href = project.live ?? project.repo ?? project.gitlab
+                  return (
+                    <li key={project.title}>
+                      {href ? (
+                        <a
+                          className="underline decoration-current/40 underline-offset-4 hover:text-accent"
+                          href={href}
+                          {...newTab}
+                        >
+                          {project.title}
+                        </a>
+                      ) : (
+                        project.title
+                      )}
+                    </li>
+                  )
+                })}
+              </ul>
+            </li>
+          )
+        })}
+      </ul>
+    </Section>
+  )
 }
 
 /** The projects a sponsorship supports: the portfolio's own cards. */

@@ -73,6 +73,8 @@ export type Strings = {
     perMonth: string
     once: string
     choose: (name: string) => string
+    levelsTitle: string
+    levelsSubtitle: string
     goldenTitle: string
     goldenSubtitle: string
     goldenEmpty: string
@@ -167,6 +169,8 @@ export const en: Strings = {
     perMonth: 'a month',
     once: 'one time',
     choose: (name) => `Choose ${name} on GitHub Sponsors`,
+    levelsTitle: 'Which project is which level',
+    levelsSubtitle: 'Pick your project here. Each one opens live.',
     goldenTitle: 'Golden sponsors',
     goldenSubtitle: 'The Golden Unicorns, with a place of honour on this wall.',
     goldenEmpty:
