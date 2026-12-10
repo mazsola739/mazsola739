@@ -159,8 +159,10 @@ function useLocalTier(tier: Tier): Tier {
 }
 
 /**
- * A tier as a card: the badge (or the emoji, without one) with the name and the price beside it, and what the sponsor gets. The whole card opens
- * the Sponsors profile. The gold tiers shine in gold, with a VIP chip.
+ * A tier as a compact card, four in a row, so the tiers take little scrolling: the badge (or the
+ * emoji, without one) with the name and the price beside it, the rarity chip in the corner, then
+ * the line to smile at and what the sponsor gets. The whole card opens the Sponsors profile. The
+ * gold tiers shine in gold, with a VIP chip.
  */
 function TierCard({ tier: data }: { tier: Tier }) {
   const t = useStrings().support
@@ -169,13 +171,18 @@ function TierCard({ tier: data }: { tier: Tier }) {
   const level = rarity(data)
   return (
     <li
-      className={`relative flex flex-col gap-2 rounded-2xl border-2 p-5 transition-[scale,box-shadow] duration-200 hover:shadow-lg active:scale-[0.98] motion-reduce:transition-none ${rarityCard[level]}`}
+      className={`relative flex flex-col gap-1.5 rounded-2xl border-2 p-3.5 transition-[scale,box-shadow] duration-200 hover:shadow-lg active:scale-[0.98] motion-reduce:transition-none ${rarityCard[level]}`}
     >
-      <div className="flex items-center gap-3">
+      <p
+        className={`absolute top-2.5 right-2.5 rounded-full border px-1.5 py-px text-[0.55rem] font-semibold tracking-widest uppercase ${rarityChip[level]}`}
+      >
+        {t.rarity[level]}
+      </p>
+      <div className="flex items-center gap-2.5">
         <div className="relative shrink-0">
           {badges[tierKey(data)] ? (
             <img
-              className="size-18 rounded-full"
+              className="size-14 rounded-full"
               src={badges[tierKey(data)]}
               alt=""
               width={256}
@@ -183,7 +190,7 @@ function TierCard({ tier: data }: { tier: Tier }) {
               loading="lazy"
             />
           ) : (
-            <span aria-hidden="true" className="text-4xl leading-none">
+            <span aria-hidden="true" className="text-3xl leading-none">
               {tier.emoji}
             </span>
           )}
@@ -194,25 +201,20 @@ function TierCard({ tier: data }: { tier: Tier }) {
             </span>
           )}
         </div>
-        <div className="flex min-w-0 flex-col gap-1">
-          <p
-            className={`w-fit rounded-full border px-2 py-px text-[0.6rem] font-semibold tracking-widest uppercase ${rarityChip[level]}`}
-          >
-            {t.rarity[level]}
-          </p>
-          <h4 className="text-lg leading-tight font-bold tracking-tight">{tier.name}</h4>
+        <div className="flex min-w-0 flex-col gap-0.5 pt-3">
+          <h4 className="leading-tight font-bold tracking-tight">{tier.name}</h4>
           <p className="flex items-baseline gap-1.5 whitespace-nowrap">
-            <span className="text-3xl font-extrabold tracking-tight text-accent tabular-nums">
+            <span className="text-2xl font-extrabold tracking-tight text-accent tabular-nums">
               ${tier.amount}
             </span>
-            <span className="text-sm text-muted">{tier.oneTime ? t.once : t.perMonth}</span>
+            <span className="text-xs text-muted">{tier.oneTime ? t.once : t.perMonth}</span>
           </p>
         </div>
       </div>
-      <p className="min-h-[2lh] text-sm text-muted italic">{tier.tagline}</p>
-      <ul className="flex flex-col gap-1.5">
+      <p className="text-xs leading-snug text-muted italic">{tier.tagline}</p>
+      <ul className="flex flex-col gap-1">
         {tier.rewards.map((reward) => (
-          <li key={reward} className={`flex gap-2 ${bodyText}`}>
+          <li key={reward} className="flex gap-1.5 text-[0.8rem] leading-snug text-muted">
             <span aria-hidden="true" className={rarityStar[level]}>
               ✦
             </span>
@@ -232,8 +234,11 @@ function TierCard({ tier: data }: { tier: Tier }) {
   )
 }
 
-/** Both groups of tiers in the same grid, so every card is as wide and as tall as the others. */
-const tierGrid = 'grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3'
+/**
+ * Both groups of tiers in the same grid, four in a row on wide screens, so every card is as wide
+ * and as tall as the others and the tiers take little scrolling.
+ */
+const tierGrid = 'grid auto-rows-fr gap-3 sm:grid-cols-2 lg:grid-cols-4'
 
 function Tiers() {
   const t = useStrings().support
@@ -248,7 +253,7 @@ function Tiers() {
           <TierCard key={tierKey(tier)} tier={tier} />
         ))}
       </ul>
-      <h3 className="mt-10 text-2xl font-extrabold tracking-tight">{t.oneTime}</h3>
+      <h3 className="mt-8 text-2xl font-extrabold tracking-tight">{t.oneTime}</h3>
       <p className="mt-1 mb-4 text-muted">{t.oneTimeNote}</p>
       <ul className={tierGrid}>
         {oneTime.map((tier) => (
