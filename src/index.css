@@ -138,6 +138,8 @@
     color-mix(in oklab, var(--band-a, var(--color-sky)) var(--band-tint, 22%), var(--color-card)),
     color-mix(in oklab, var(--band-b, var(--color-sky)) var(--band-tint, 22%), var(--color-card))
   );
+  /* A thin line in a softer shade of the level's colour sets it off from the card. */
+  border-top: 1px solid color-mix(in oklab, var(--band-a, var(--color-sky)) 55%, transparent);
 }
 
 /* The sunset stripe, from raspberry to sunflower yellow. */
