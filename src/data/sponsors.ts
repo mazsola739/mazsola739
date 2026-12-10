@@ -79,7 +79,8 @@ export const tiers: Tier[] = [
     oneTime: true,
     name: 'Raisin',
     emoji: '🍇',
-    perks: 'Luna, my fluffy white cat, purrs for you. Your name on the sponsors list for a year.',
+    perks:
+      'Luna approves your sponsorship with a slow blink. Your name on the sponsors list for a year.',
   },
   {
     amount: 42,

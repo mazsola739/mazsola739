@@ -34,7 +34,7 @@ export const tiersHu: Record<string, { name: string; perks: string }> = {
   '39-once': {
     name: 'Mazsola',
     perks:
-      'Luna, a hosszú szőrű fehér cicám dorombol neked. Egy évig a neved a támogatók listáján.',
+      'Luna egy lassú pislogással jóváhagyja a támogatásodat. Egy évig a neved a támogatók listáján.',
   },
   '42-once': {
     name: 'A Válasz',
