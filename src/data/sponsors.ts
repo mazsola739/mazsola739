@@ -24,6 +24,21 @@ export const tierUrl = (tier: Tier) =>
 /** The key of a tier, for its Hungarian text: "7-monthly", "39-once". */
 export const tierKey = (tier: Tier) => `${tier.amount}-${tier.oneTime ? 'once' : 'monthly'}`
 
+/** How rare a tier is, like loot: its card wears the colour. */
+export type Rarity = 'common' | 'rare' | 'elite' | 'vip'
+
+/**
+ * The rarity of a tier: the gold ones are VIP, a Medior or Raisin project is elite, a Noob or
+ * Junior project is rare, and a place on the sponsors list is common.
+ */
+export const rarity = (tier: Tier): Rarity => {
+  if (isGolden(tier)) return 'vip'
+  const rewards = tier.rewards.join(' ')
+  if (/Medior|Raisin/.test(rewards)) return 'elite'
+  if (/Noob|Junior/.test(rewards)) return 'rare'
+  return 'common'
+}
+
 /** The gold tiers, the VIPs: the Golden Unicorn (monthly) and the Legendary Pi (one time). */
 export const isGolden = (tier: Tier) =>
   tier.name === 'Golden Unicorn' || tier.name === 'Legendary Pi'

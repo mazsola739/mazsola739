@@ -14,6 +14,8 @@ import { tiersHu } from './data/sponsors.hu.ts'
 import {
   goldenSponsors,
   isGolden,
+  type Rarity,
+  rarity,
   sponsorsUrl,
   supportedProjects,
   type Tier,
@@ -116,6 +118,23 @@ function Intro() {
   )
 }
 
+/** The colour of a card by its rarity: green, blue, purple and gold, like loot in a game. */
+const rarityCard: Record<Rarity, string> = {
+  common:
+    'border-emerald-500/70 bg-[linear-gradient(160deg,color-mix(in_oklab,var(--color-emerald-500)_16%,var(--color-card)),var(--color-card)_70%)] hover:shadow-emerald-500/30',
+  rare: 'border-sky-500/70 bg-[linear-gradient(160deg,color-mix(in_oklab,var(--color-sky-500)_18%,var(--color-card)),var(--color-card)_70%)] hover:shadow-sky-500/30',
+  elite:
+    'border-violet-500/80 bg-[linear-gradient(160deg,color-mix(in_oklab,var(--color-violet-500)_20%,var(--color-card)),var(--color-card)_70%)] hover:shadow-violet-500/30',
+  vip: 'border-gold bg-[linear-gradient(160deg,color-mix(in_oklab,var(--color-gold)_28%,var(--color-card)),var(--color-card)_70%)] shadow-gold/30 hover:shadow-gold/40',
+}
+
+const rarityStar: Record<Rarity, string> = {
+  common: 'text-emerald-500',
+  rare: 'text-sky-500',
+  elite: 'text-violet-500',
+  vip: 'text-gold',
+}
+
 /** A tier in the visitor's language; without a Hungarian text, the English one. */
 function useLocalTier(tier: Tier): Tier {
   const { language } = useLanguage()
@@ -131,13 +150,10 @@ function TierCard({ tier: data }: { tier: Tier }) {
   const t = useStrings().support
   const tier = useLocalTier(data)
   const golden = isGolden(data)
+  const level = rarity(data)
   return (
     <li
-      className={`relative flex flex-col gap-2 rounded-2xl border p-5 transition-[scale,border-color,box-shadow] duration-200 hover:shadow-lg active:scale-[0.98] motion-reduce:transition-none ${
-        golden
-          ? 'border-2 border-gold bg-[linear-gradient(160deg,color-mix(in_oklab,var(--color-gold)_28%,var(--color-card)),var(--color-card)_70%)] shadow-gold/30 hover:shadow-gold/40'
-          : 'border-line bg-card hover:border-accent/60 hover:shadow-ink/10'
-      }`}
+      className={`relative flex flex-col gap-2 rounded-2xl border-2 p-5 transition-[scale,box-shadow] duration-200 hover:shadow-lg active:scale-[0.98] motion-reduce:transition-none ${rarityCard[level]}`}
     >
       <div className="flex items-center gap-3">
         <div className="relative shrink-0">
@@ -176,7 +192,7 @@ function TierCard({ tier: data }: { tier: Tier }) {
       <ul className="flex flex-col gap-1.5">
         {tier.rewards.map((reward) => (
           <li key={reward} className={`flex gap-2 ${bodyText}`}>
-            <span aria-hidden="true" className={golden ? 'text-gold' : 'text-accent'}>
+            <span aria-hidden="true" className={rarityStar[level]}>
               ✦
             </span>
             <span>{reward}</span>
