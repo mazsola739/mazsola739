@@ -20,30 +20,32 @@ export const tierKey = (tier: Tier) => `${tier.amount}-${tier.oneTime ? 'once' :
 /** 7 and 39 are my lucky numbers: their tiers get a clover. */
 export const LUCKY = [7, 39]
 
-/** The Golden Unicorn tiers are gold: the VIPs. */
-export const isGolden = (tier: Tier) => tier.name === 'Golden Unicorn'
+/** The gold tiers, the VIPs: the Golden Unicorn (monthly) and the Legendary Pi (one time). */
+export const isGolden = (tier: Tier) =>
+  tier.name === 'Golden Unicorn' || tier.name === 'Legendary Pi'
 
 export const tiers: Tier[] = [
   {
     amount: 3,
     oneTime: false,
-    name: 'Rubber duck',
+    name: 'Rubber Duck',
     emoji: '🦆',
     perks: 'You listen while my code explains itself. Thank you!',
   },
   {
     amount: 7,
     oneTime: false,
-    name: 'Lucky seven',
+    name: 'Lucky Seven',
     emoji: '🍀',
     perks: "Seven is my lucky number, so you're my lucky charm. Your name on the sponsors list.",
   },
   {
-    amount: 10,
+    amount: 14,
     oneTime: false,
-    name: 'Pair programmer',
-    emoji: '👩‍💻',
-    perks: 'You keep the agents fed. Your name on the sponsors list and early word of new tools.',
+    name: 'Pair Programmer',
+    emoji: '💻',
+    perks:
+      'Two cats, one keyboard: you code along with me. Your name on the sponsors list and early word of new tools.',
   },
   {
     amount: 39,
@@ -54,44 +56,65 @@ export const tiers: Tier[] = [
       'My other lucky number, for the rarest kind of sponsor. Your name or logo in the Rika AI Dev Kit README, with a unicorn.',
   },
   {
-    amount: 100,
+    amount: 77,
     oneTime: false,
     name: 'Golden Unicorn',
     emoji: '✨🦄',
     perks:
-      'The gold VIP of my sponsors. Your name or logo highlighted in the Rika AI Dev Kit README and on its website, a thank-you on my portfolio, and your feature requests go first.',
+      'Two lucky sevens, the gold VIP of my sponsors. Your name or logo highlighted in the Rika AI Dev Kit README and on its website, a thank-you on my portfolio, and your feature requests go first.',
+  },
+  {
+    amount: 7,
+    oneTime: true,
+    name: 'Little Raisin',
+    emoji: '🍇',
+    perks: 'A tiny, sweet thank-you from the raisin herself. Thank you!',
+  },
+  {
+    amount: 27,
+    oneTime: true,
+    name: 'Bug in Line 27',
+    emoji: '🐛',
+    perks: 'You found the bug on line 27, and squashed it with me. Thank you!',
   },
   {
     amount: 39,
     oneTime: true,
-    name: 'Unicorn',
-    emoji: '🦄',
-    perks:
-      'My other lucky number, for the rarest kind of sponsor. Your name on the sponsors list for a year. Thank you!',
+    name: 'Raisin',
+    emoji: '🍇',
+    perks: 'My lucky number, and a whole raisin. Your name on the sponsors list for a year.',
   },
   {
-    amount: 77,
+    amount: 42,
     oneTime: true,
-    name: 'Double lucky',
-    emoji: '🍀🍀',
-    perks:
-      'Two lucky sevens: twice the luck, twice the thanks. Your name on the sponsors list for a year.',
-  },
-  {
-    amount: 142,
-    oneTime: true,
-    name: 'The Answer, with interest',
+    name: 'The Answer',
     emoji: '🌌',
     perks:
-      '42, plus a hundred for the road. Your name or logo in the Rika AI Dev Kit README for a year.',
+      'To life, the universe and my open source time. Your name on the sponsors list for a year.',
   },
   {
-    amount: 390,
+    amount: 82,
     oneTime: true,
-    name: 'Golden Unicorn',
-    emoji: '✨🦄',
+    name: "Since '82",
+    emoji: '🕹️',
     perks:
-      'The gold VIP of my sponsors. Your name or logo in the Rika AI Dev Kit README and on its website, among the Golden sponsors, for a year.',
+      'Old school, from the 8-bit days. Your name or logo in the Rika AI Dev Kit README for a year.',
+  },
+  {
+    amount: 128,
+    oneTime: true,
+    name: '128-bit',
+    emoji: '🤖',
+    perks:
+      'Enough bits for a whole AI. Your name or logo in the Rika AI Dev Kit README for a year.',
+  },
+  {
+    amount: 314,
+    oneTime: true,
+    name: 'Legendary Pi',
+    emoji: '🥧',
+    perks:
+      'A legendary slice of π, the gold VIP of my one-time sponsors. Your name or logo in the Rika AI Dev Kit README and on its website, among the Golden sponsors, for a year.',
   },
 ]
 

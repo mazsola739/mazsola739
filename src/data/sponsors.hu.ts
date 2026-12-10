@@ -8,39 +8,52 @@ export const tiersHu: Record<string, { name: string; perks: string }> = {
     name: 'Szerencsehetes',
     perks: 'A hét a szerencseszámom, így te vagy a talizmánom. A neved a támogatók listáján.',
   },
-  '10-monthly': {
+  '14-monthly': {
     name: 'Programozótárs',
     perks:
-      'Te eteted az agenteket. A neved a támogatók listáján, és elsőként hallasz az új eszközökről.',
+      'Két cica, egy billentyűzet: együtt kódolsz velem. A neved a támogatók listáján, és elsőként hallasz az új eszközökről.',
   },
   '39-monthly': {
     name: 'Unikornis',
     perks:
       'A másik szerencseszámom, a legritkább fajta támogatóknak. A neved vagy a logód a Rika AI Dev Kit README-jében, egy unikornissal.',
   },
-  '100-monthly': {
+  '77-monthly': {
     name: 'Arany Unikornis',
     perks:
-      'A támogatóim arany VIP-je. A neved vagy a logód kiemelve a Rika AI Dev Kit README-jében és a weboldalán, egy köszönet a portfóliómon, és a kéréseid kerülnek sorra először.',
+      'Két szerencsehetes, a támogatóim arany VIP-je. A neved vagy a logód kiemelve a Rika AI Dev Kit README-jében és a weboldalán, egy köszönet a portfóliómon, és a kéréseid kerülnek sorra először.',
+  },
+  '7-once': {
+    name: 'Kis mazsola',
+    perks: 'Egy apró, édes köszönet magától a mazsolától. Köszönöm!',
+  },
+  '27-once': {
+    name: 'Bogár a 27. sorban',
+    perks: 'Megtaláltad a bogarat a 27. sorban, és együtt lecsaptuk. Köszönöm!',
   },
   '39-once': {
-    name: 'Unikornis',
-    perks:
-      'A másik szerencseszámom, a legritkább fajta támogatóknak. Egy évig a neved a támogatók listáján. Köszönöm!',
+    name: 'Mazsola',
+    perks: 'A szerencseszámom, és egy egész mazsola. Egy évig a neved a támogatók listáján.',
   },
-  '77-once': {
-    name: 'Dupla szerencse',
+  '42-once': {
+    name: 'A Válasz',
     perks:
-      'Két szerencsehetes: dupla szerencse, dupla köszönet. Egy évig a neved a támogatók listáján.',
+      'Az életre, a világmindenségre és a nyílt forráskódra szánt időmre. Egy évig a neved a támogatók listáján.',
   },
-  '142-once': {
-    name: 'A Válasz, kamatostul',
-    perks: '42, plusz száz az útra. Egy évig a neved vagy a logód a Rika AI Dev Kit README-jében.',
-  },
-  '390-once': {
-    name: 'Arany Unikornis',
+  '82-once': {
+    name: "'82 óta",
     perks:
-      'A támogatóim arany VIP-je. A neved vagy a logód a Rika AI Dev Kit README-jében és a weboldalán, az Arany támogatók között, egy évig.',
+      'Régi motoros, a 8 bites időkből. Egy évig a neved vagy a logód a Rika AI Dev Kit README-jében.',
+  },
+  '128-once': {
+    name: '128 bites',
+    perks:
+      'Annyi bit, hogy egy egész AI elférjen benne. Egy évig a neved vagy a logód a Rika AI Dev Kit README-jében.',
+  },
+  '314-once': {
+    name: 'Legendás Pí',
+    perks:
+      'Egy legendás szelet π, az egyszeri támogatóim arany VIP-je. Egy évig a neved vagy a logód a Rika AI Dev Kit README-jében és a weboldalán, az Arany támogatók között.',
   },
 }
 
