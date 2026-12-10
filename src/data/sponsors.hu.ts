@@ -44,7 +44,7 @@ export const tiersHu: Record<string, { name: string; perks: string }> = {
   '82-once': {
     name: "'82 óta",
     perks:
-      'Régi motoros, a 8 bites időkből. Egy évig a neved vagy a logód a Rika AI Dev Kit README-jében.',
+      '1982. február 7-én születtem (igen, egy szerencsehetes), a 8 bites időkben. Egy évig a neved vagy a logód a Rika AI Dev Kit README-jében.',
   },
   '128-once': {
     name: '128 bites',

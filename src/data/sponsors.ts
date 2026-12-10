@@ -100,7 +100,7 @@ export const tiers: Tier[] = [
     name: "Since '82",
     emoji: '🕹️',
     perks:
-      'Old school, from the 8-bit days. Your name or logo in the Rika AI Dev Kit README for a year.',
+      'Born on 7 February 1982 (yes, a lucky seven), in the 8-bit days. Your name or logo in the Rika AI Dev Kit README for a year.',
   },
   {
     amount: 128,
