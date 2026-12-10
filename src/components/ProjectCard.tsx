@@ -2,7 +2,7 @@ import { type ReactNode, useLayoutEffect, useRef } from 'react'
 import type { Project } from '../data/projects.ts'
 import { type TagIcon, tagIcons } from '../data/tagIcons.ts'
 import { useStrings } from '../i18n/language.tsx'
-import { cardButton } from './button.ts'
+import { cardLink } from './button.ts'
 import { CardBlooms } from './garden/CardBlooms.tsx'
 import { GitHubIcon, GitLabIcon, GlobeIcon } from './icons.tsx'
 import { bodyText } from './text.ts'
@@ -66,7 +66,6 @@ const aboveCover = 'relative z-1'
  * A card under construction says so beside its title, and opens like any other.
  */
 export function ProjectCard({ project }: { project: Project }) {
-  const main = project.live ? 'live' : 'repo'
   const t = useStrings().card
   const skills = useLineEnds()
   const building = project.underConstruction === true
@@ -87,23 +86,11 @@ export function ProjectCard({ project }: { project: Project }) {
   const links = (project.live || project.repo || project.gitlab) && (
     <>
       {project.live &&
-        link(project.live, cardButton.primary, t.liveTitle, t.liveOf(project.title), <GlobeIcon />)}
+        link(project.live, cardLink, t.liveTitle, t.liveOf(project.title), <GlobeIcon />)}
       {project.repo &&
-        link(
-          project.repo,
-          main === 'repo' ? cardButton.primary : cardButton.secondary,
-          t.codeTitle,
-          t.codeOf(project.title),
-          <GitHubIcon />,
-        )}
+        link(project.repo, cardLink, t.codeTitle, t.codeOf(project.title), <GitHubIcon />)}
       {project.gitlab &&
-        link(
-          project.gitlab,
-          cardButton.secondary,
-          t.gitlabTitle,
-          t.gitlabOf(project.title),
-          <GitLabIcon />,
-        )}
+        link(project.gitlab, cardLink, t.gitlabTitle, t.gitlabOf(project.title), <GitLabIcon />)}
     </>
   )
   return (
@@ -120,9 +107,7 @@ export function ProjectCard({ project }: { project: Project }) {
               alt={t.screenshot(project.title)}
               loading="lazy"
             />
-            {links && (
-              <p className="absolute right-3 bottom-3 flex gap-2 drop-shadow-md">{links}</p>
-            )}
+            {links && <p className="absolute right-3 bottom-3 flex gap-2">{links}</p>}
           </div>
         )}
         <div className="flex flex-1 flex-col gap-2.5 p-4 sm:p-5">

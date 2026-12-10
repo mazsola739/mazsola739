@@ -200,6 +200,8 @@ function useTimeline(order: Order) {
         const y = rect.top + rect.height / 2 - top
         band.style.setProperty('--band-a', colorAt(y))
         band.style.setProperty('--band-b', colorAt(y + PILL_REACH))
+        // The card's link buttons take the band's first colour too.
+        band.closest('article')?.style.setProperty('--band-a', colorAt(y))
       }
     }
     paint()
