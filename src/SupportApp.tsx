@@ -189,13 +189,15 @@ function Tiers() {
   const oneTime = tiers.filter((tier) => tier.oneTime)
   return (
     <Section id="tiers" title={t.tiersTitle}>
-      <h3 className="mb-4 text-2xl font-extrabold tracking-tight">{t.monthly}</h3>
+      <h3 className="text-2xl font-extrabold tracking-tight">{t.monthly}</h3>
+      <p className="mt-1 mb-4 text-muted">{t.monthlyNote}</p>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {monthly.map((tier) => (
           <TierCard key={tierKey(tier)} tier={tier} />
         ))}
       </ul>
-      <h3 className="mt-10 mb-4 text-2xl font-extrabold tracking-tight">{t.oneTime}</h3>
+      <h3 className="mt-10 text-2xl font-extrabold tracking-tight">{t.oneTime}</h3>
+      <p className="mt-1 mb-4 text-muted">{t.oneTimeNote}</p>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {oneTime.map((tier) => (
           <TierCard key={tierKey(tier)} tier={tier} />

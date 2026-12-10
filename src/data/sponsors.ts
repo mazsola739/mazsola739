@@ -27,14 +27,16 @@ export const tiers: Tier[] = [
     oneTime: false,
     name: 'Rubber Duck',
     emoji: '🦆',
-    perks: 'You listen while my code explains itself. Thank you!',
+    perks:
+      'You listen while my code explains itself. Your name on the sponsors list, with a little duck.',
   },
   {
     amount: 7,
     oneTime: false,
     name: 'Lucky Seven',
     emoji: '🍀',
-    perks: "Seven is my lucky number, so you're my lucky charm. Your name on the sponsors list.",
+    perks:
+      "Seven is my lucky number, so you're my lucky charm. Your name with a clover in the README of a small project you pick, like Matchmaker or Rika Ipsum.",
   },
   {
     amount: 14,
@@ -42,7 +44,7 @@ export const tiers: Tier[] = [
     name: 'Pair Programmer',
     emoji: '💻',
     perks:
-      'Natasa and Sura review every line I write, mostly by sitting on the keyboard. Your name on the sponsors list and early word of new tools.',
+      'Natasa and Sura review every line I write, mostly by sitting on the keyboard. Your name in the README of a big project you pick, like Rikaflix or the Unicorn Theme, and early word of new tools.',
   },
   {
     amount: 39,
@@ -58,21 +60,23 @@ export const tiers: Tier[] = [
     name: 'Golden Unicorn',
     emoji: '✨🦄',
     perks:
-      'The gold VIP of my sponsors. Your name or logo highlighted in the Rika AI Dev Kit README and on its website, a thank-you on my portfolio, and your feature requests go first.',
+      'The gold VIP of my sponsors. Your logo shines at the top of the Rika AI Dev Kit README and on its website, a thank-you on my portfolio, and your wishes jump the queue.',
   },
   {
     amount: 7,
     oneTime: true,
     name: 'Little Raisin',
     emoji: '🍇',
-    perks: 'A tiny, sweet thank-you from me and Kira, my little white cat.',
+    perks:
+      'A tiny, sweet thank-you from me and Kira, my little white cat. Your name on the sponsors list.',
   },
   {
     amount: 27,
     oneTime: true,
     name: 'Bug in Line 27',
     emoji: '🐛',
-    perks: 'You found the bug on line 27, and squashed it with me. Thank you!',
+    perks:
+      'You found the bug on line 27, and squashed it with me. Your name on the sponsors list, with a ladybug.',
   },
   {
     amount: 39,
@@ -80,7 +84,7 @@ export const tiers: Tier[] = [
     name: 'Raisin',
     emoji: '🍇',
     perks:
-      'Luna approves your sponsorship with a slow blink. Your name on the sponsors list for a year.',
+      'Luna approves your sponsorship with a slow blink. Your name in the README of a small project you pick, like Matchmaker or Rika Ipsum.',
   },
   {
     amount: 42,
@@ -88,7 +92,7 @@ export const tiers: Tier[] = [
     name: 'The Answer',
     emoji: '🌌',
     perks:
-      'To life, the universe and my open source time. Your name on the sponsors list for a year.',
+      "To life, the universe and my open source time. Your name in the README of a big project you pick, like Rikaflix or Wicked Plan. Don't forget your towel.",
   },
   {
     amount: 82,
@@ -96,15 +100,14 @@ export const tiers: Tier[] = [
     name: "Since '82",
     emoji: '🕹️',
     perks:
-      'Old school, from the 8-bit days. Your name or logo in the Rika AI Dev Kit README for a year.',
+      'Old school, from the 8-bit days. Your name or logo in the READMEs of two big projects you pick.',
   },
   {
     amount: 128,
     oneTime: true,
     name: '128-bit',
     emoji: '🤖',
-    perks:
-      '128 = 2⁷, and my birthday is 2/7. Your name or logo in the Rika AI Dev Kit README for a year.',
+    perks: '128 = 2⁷, and my birthday is 2/7. Your name or logo in the Rika AI Dev Kit README.',
   },
   {
     amount: 314,
@@ -112,7 +115,7 @@ export const tiers: Tier[] = [
     name: 'Legendary Pi',
     emoji: '🥧',
     perks:
-      'A legendary slice of π, the gold VIP of my one-time sponsors. Your name or logo in the Rika AI Dev Kit README and on its website, among the Golden sponsors, for a year.',
+      'A legendary slice of π, the gold VIP of my one-time sponsors. Your logo at the top of the Rika AI Dev Kit README and on its website, among the Golden sponsors.',
   },
 ]
 

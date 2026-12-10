@@ -67,7 +67,9 @@ export type Strings = {
     customAmount: string
     tiersTitle: string
     monthly: string
+    monthlyNote: string
     oneTime: string
+    oneTimeNote: string
     perMonth: string
     once: string
     choose: (name: string) => string
@@ -159,7 +161,9 @@ export const en: Strings = {
     customAmount: 'Any amount works: GitHub also lets you pick your own.',
     tiersTitle: 'Pick your tier',
     monthly: 'Monthly',
+    monthlyNote: 'The rewards last as long as you sponsor.',
     oneTime: 'One time',
+    oneTimeNote: 'The rewards last a year.',
     perMonth: 'a month',
     once: 'one time',
     choose: (name) => `Choose ${name} on GitHub Sponsors`,
