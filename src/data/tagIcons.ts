@@ -67,7 +67,11 @@ export const tagIcons: Record<string, TagIcon> = {
   CSS: logo(siCss),
   // The CSS Modules logo is a word mark, unreadable this small: the CSS shield instead.
   'CSS Modules': logo(siCss),
-  'Data visualisation': emoji('📊'),
+  // Three rising bars, drawn here: the 📊 emoji turned into a grey square under the colour.
+  'Data visualisation': {
+    kind: 'logo',
+    path: 'M3 14h4.5v7H3zM9.75 9h4.5v12h-4.5zM16.5 3H21v18h-4.5z',
+  },
   Docker: logo(siDocker),
   Emotion: emoji('👩‍🎤'),
   ESLint: logo(siEslint),
