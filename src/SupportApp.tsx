@@ -19,6 +19,7 @@ import {
   type Tier,
   tierKey,
   tiers,
+  tierUrl,
 } from './data/sponsors.ts'
 import { useLanguage, useStrings } from './i18n/language.tsx'
 
@@ -171,11 +172,21 @@ function TierCard({ tier: data }: { tier: Tier }) {
           </p>
         </div>
       </div>
-      <p className={bodyText}>{tier.perks}</p>
+      <p className="text-sm text-muted italic">{tier.tagline}</p>
+      <ul className="flex flex-col gap-1.5">
+        {tier.rewards.map((reward) => (
+          <li key={reward} className={`flex gap-2 ${bodyText}`}>
+            <span aria-hidden="true" className={golden ? 'text-gold' : 'text-accent'}>
+              ✦
+            </span>
+            <span>{reward}</span>
+          </li>
+        ))}
+      </ul>
       {/* The whole card is the link; its name says which tier it is. */}
       <a
         className="absolute inset-0 rounded-2xl"
-        href={sponsorsUrl}
+        href={tierUrl(data)}
         aria-label={t.choose(tier.name)}
         title={t.choose(tier.name)}
         {...newTab}

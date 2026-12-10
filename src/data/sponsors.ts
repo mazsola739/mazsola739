@@ -2,17 +2,24 @@
 export const sponsorsUrl = 'https://github.com/sponsors/mazsola739'
 
 /**
- * A tier of my GitHub Sponsors profile, as the profile shows it: the price in dollars, monthly or
- * one time, the name with its emoji, and what the sponsor gets. The texts come from the profile;
- * when a tier changes there, change it here too (sponsors.hu.ts has the Hungarian texts).
+ * A tier of my GitHub Sponsors profile: the price in dollars, monthly or one time, the name with
+ * its emoji, a short line to smile at, and the list of what the sponsor gets. When a tier changes
+ * on the profile, change it here too (sponsors.hu.ts has the Hungarian texts).
  */
 export type Tier = {
   amount: number
   oneTime: boolean
   name: string
   emoji: string
-  perks: string
+  tagline: string
+  rewards: string[]
+  /** The tier's id on GitHub: with it, the card opens the profile with this tier picked. */
+  tierId?: number
 }
+
+/** Where a tier's card leads: straight to that tier when its GitHub id is known. */
+export const tierUrl = (tier: Tier) =>
+  tier.tierId ? `${sponsorsUrl}/sponsorships?tier_id=${tier.tierId}` : sponsorsUrl
 
 /** The key of a tier, for its Hungarian text: "7-monthly", "39-once". */
 export const tierKey = (tier: Tier) => `${tier.amount}-${tier.oneTime ? 'once' : 'monthly'}`
@@ -26,96 +33,113 @@ export const tiers: Tier[] = [
     amount: 3,
     oneTime: false,
     name: 'Rubber Duck',
+    tierId: 693928,
     emoji: '🦆',
-    perks:
-      'You listen while my code explains itself. Your name on the sponsors list, with a little duck.',
+    tagline: 'Quack. I explain, you listen, the bug runs away.',
+    rewards: ['Your name on the sponsors list, with a little duck'],
   },
   {
     amount: 7,
     oneTime: false,
     name: 'Lucky Seven',
+    tierId: 693929,
     emoji: '🍀',
-    perks:
-      "Seven is my lucky number, so you're my lucky charm. Your name with a clover in the README of a small project you pick, like Matchmaker or Rika Ipsum.",
+    tagline: 'My monthly lucky charm.',
+    rewards: ['Your name with a clover in a small project you pick: Matchmaker, Rika Ipsum…'],
   },
   {
     amount: 14,
     oneTime: false,
     name: 'Pair Programmer',
     emoji: '💻',
-    perks:
-      'Natasa and Sura review every line I write, mostly by sitting on the keyboard. Your name in the README of a big project you pick, like Rikaflix or the Unicorn Theme, and early word of new tools.',
+    tagline: 'Natasa and Sura approve, mostly by sitting on the keyboard.',
+    rewards: [
+      'Your name in a big project you pick: Rikaflix, Unicorn Theme…',
+      'First to hear about new tools',
+    ],
   },
   {
     amount: 39,
     oneTime: false,
     name: 'Unicorn',
+    tierId: 693931,
     emoji: '🦄',
-    perks:
-      'For the rarest kind of sponsor. Your name or logo in the Rika AI Dev Kit README, with a unicorn.',
+    tagline: 'Rare, magical, and on my side.',
+    rewards: [
+      'Your name or logo in the Rika AI Dev Kit README, with a unicorn',
+      'First to hear about new tools',
+    ],
   },
   {
     amount: 77,
     oneTime: false,
     name: 'Golden Unicorn',
     emoji: '✨🦄',
-    perks:
-      'The gold VIP of my sponsors. Your logo shines at the top of the Rika AI Dev Kit README and on its website, a thank-you on my portfolio, and your wishes jump the queue.',
+    tagline: 'Pure gold. The VIP seat is yours.',
+    rewards: [
+      'Your logo at the top of the Rika AI Dev Kit README and website',
+      'A thank-you on my portfolio',
+      'Your wishes jump the queue',
+    ],
   },
   {
     amount: 7,
     oneTime: true,
     name: 'Little Raisin',
     emoji: '🍇',
-    perks:
-      'A tiny, sweet thank-you from me and Kira, my little white cat. Your name on the sponsors list.',
+    tagline: 'Small and sweet. Kira says thanks.',
+    rewards: ['Your name on the sponsors list'],
   },
   {
     amount: 27,
     oneTime: true,
     name: 'Bug in Line 27',
     emoji: '🐛',
-    perks:
-      'You found the bug on line 27, and squashed it with me. Your name on the sponsors list, with a ladybug.',
+    tagline: 'Found it, squashed it, together.',
+    rewards: ['Your name on the sponsors list, with a ladybug'],
   },
   {
     amount: 39,
     oneTime: true,
     name: 'Raisin',
     emoji: '🍇',
-    perks:
-      'Luna approves your sponsorship with a slow blink. Your name in the README of a small project you pick, like Matchmaker or Rika Ipsum.',
+    tagline: "Luna gives you a slow blink. That's cat for love.",
+    rewards: ['Your name in a small project you pick: Matchmaker, Rika Ipsum…'],
   },
   {
     amount: 42,
     oneTime: true,
     name: 'The Answer',
     emoji: '🌌',
-    perks:
-      "To life, the universe and my open source time. Your name in the README of a big project you pick, like Rikaflix or Wicked Plan. Don't forget your towel.",
+    tagline: "Life, the universe and open source. Don't forget your towel.",
+    rewards: ['Your name in a big project you pick: Rikaflix, Wicked Plan…'],
   },
   {
     amount: 82,
     oneTime: true,
     name: "Since '82",
     emoji: '🕹️',
-    perks:
-      'Old school, from the 8-bit days. Your name or logo in the READMEs of two big projects you pick.',
+    tagline: 'Old school, with an 8-bit heart.',
+    rewards: ['Your name or logo in two big projects you pick'],
   },
   {
     amount: 128,
     oneTime: true,
     name: '128-bit',
     emoji: '🤖',
-    perks: '128 = 2⁷, and my birthday is 2/7. Your name or logo in the Rika AI Dev Kit README.',
+    tagline: '128 = 2⁷, and 2/7 is my birthday. Cake for everyone. 🎂',
+    rewards: ['Your name or logo in the Rika AI Dev Kit README'],
   },
   {
     amount: 314,
     oneTime: true,
     name: 'Legendary Pi',
     emoji: '🥧',
-    perks:
-      'A legendary slice of π, the gold VIP of my one-time sponsors. Your logo at the top of the Rika AI Dev Kit README and on its website, among the Golden sponsors.',
+    tagline: 'An irrational amount of thanks.',
+    rewards: [
+      'Your logo at the top of the Rika AI Dev Kit README and website',
+      'A place on the Golden sponsors wall',
+    ],
   },
 ]
 
