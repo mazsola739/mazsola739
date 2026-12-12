@@ -192,6 +192,7 @@ export const sampleSponsors = [
   { name: 'Natasa', mark: '🦆', tier: 'Rubber Duck' },
   { name: 'Sura', mark: '🐞', tier: 'Bug in Line 27' },
   { name: 'Kira', mark: '🍇', tier: 'Little Raisin' },
+  { name: 'Luna', mark: '🍇', tier: 'Raisin' },
 ]
 
 // SPDX-FileCopyrightText: 2026 R. Rika

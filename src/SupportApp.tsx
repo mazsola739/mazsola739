@@ -80,14 +80,15 @@ function SponsorButton() {
 
 /**
  * The page's hero: the label pill, the title in the sunset's colours, then the intro as the doc
- * comment of a function, the way the portfolio's intro is a dictionary entry: the signature and
- * what kind of word it is, the parameter (me), what it returns (time) and an example (the button).
+ * comment of a TypeScript function (TSDoc), the way the portfolio's intro is a dictionary entry:
+ * the typed signature and what kind of word it is, the parameter (me), what it returns (time) and
+ * an example (the button).
  */
 function Intro() {
   const t = useStrings().support
   const tags = [
-    { tag: '@param', name: '{Developer} rika', text: t.intro[0] },
-    { tag: '@returns', name: '{Time}', text: t.intro[1] },
+    { tag: '@param', name: 'rika', text: t.intro[0] },
+    { tag: '@returns', name: '', text: t.intro[1] },
   ]
   return (
     <section
@@ -111,7 +112,11 @@ function Intro() {
         </h1>
         {/* The signature, like the portfolio's "Rika /ˈri.kɒ/ noun". */}
         <p className="mb-3 text-[clamp(1.1rem,2.4vw,1.4rem)] text-muted">
-          <code className="font-mono font-bold text-ink">sponsor(rika)</code>{' '}
+          {/* The signature in TypeScript: the name in ink, the types in the accent. */}
+          <code className="font-mono font-bold text-ink">
+            sponsor(rika<span className="text-accent">: Developer</span>)
+            <span className="text-accent">: Time</span>
+          </code>{' '}
           <em className="font-serif">{t.docKind}</em>
         </p>
         <dl className="mx-auto max-w-150 space-y-2 text-left text-[clamp(1rem,2vw,1.15rem)] leading-snug text-pretty text-muted md:mx-0">
@@ -279,7 +284,20 @@ function TierDetail({ tier: data, id }: { tier: Tier; id?: string }) {
   )
 }
 
-/** A tier in the list: its badge, name and price. Picking it opens its details beside the list. */
+/** The glow around the picked row of the list, in its rarity's colour. */
+const rarityPicked: Record<Rarity, string> = {
+  common: 'ring-slate-400 shadow-slate-400/40',
+  uncommon: 'ring-emerald-500 shadow-emerald-500/40',
+  rare: 'ring-sky-500 shadow-sky-500/40',
+  epic: 'ring-violet-500 shadow-violet-500/40',
+  legendary: 'ring-gold shadow-gold/50',
+}
+
+/**
+ * A tier in the list, like an item in a game's inventory: a slot in its rarity's colour with the
+ * badge, the name, the rarity under it and the price. The picked one glows, and its details open
+ * beside the list (the arrow points there).
+ */
 function TierRow({
   tier: data,
   picked,
@@ -298,16 +316,34 @@ function TierRow({
       type="button"
       aria-expanded={picked}
       aria-controls={controls}
-      className={`flex w-full cursor-pointer items-center gap-3 rounded-xl border px-2.5 py-2 text-left transition-colors ${
-        picked ? rarityCard[data.rarity] : 'border-transparent hover:bg-surface/50'
+      className={`flex w-full cursor-pointer items-center gap-3 rounded-xl border px-2.5 py-2 text-left transition-[translate,box-shadow] duration-200 motion-reduce:transition-none ${rarityCard[data.rarity]} ${
+        picked
+          ? `shadow-lg ring-2 ${rarityPicked[data.rarity]}`
+          : 'hover:translate-x-1 hover:shadow-md'
       }`}
       onClick={onPick}
     >
-      <Badge tier={data} className="size-11" />
-      <span className="min-w-0 flex-1 truncate font-semibold">{tier.name}</span>
+      <Badge tier={data} className="size-12" />
+      <span className="grid min-w-0 flex-1">
+        <span className="truncate font-semibold">{tier.name}</span>
+        <span
+          className={`text-[0.65rem] font-semibold tracking-widest uppercase ${rarityChip[data.rarity]}`}
+        >
+          {t.rarity[data.rarity]}
+        </span>
+      </span>
       <span className="whitespace-nowrap">
         <span className="font-extrabold text-accent tabular-nums">${tier.amount}</span>{' '}
         <span className="text-xs text-muted">{tier.oneTime ? t.once : t.perMonth}</span>
+      </span>
+      {/* Where the details open: beside the list on wide screens, under the row on phones. */}
+      <span
+        aria-hidden="true"
+        className={`text-lg transition-transform motion-reduce:transition-none ${rarityStar[data.rarity]} ${
+          picked ? 'rotate-90 lg:translate-x-0.5 lg:rotate-0' : 'opacity-50'
+        }`}
+      >
+        ›
       </span>
     </button>
   )
@@ -395,7 +431,7 @@ function Tiers() {
         aria-labelledby={`${id}-${group}`}
         className="grid gap-4 lg:grid-cols-[minmax(0,22rem)_1fr] lg:items-start"
       >
-        <ul className="flex flex-col gap-1">
+        <ul className="flex flex-col gap-2">
           {shown.map((tier) => {
             const key = tierKey(tier)
             const isPicked = key === tierKey(current)
