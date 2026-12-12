@@ -166,7 +166,6 @@ export const tiers: Tier[] = [
   },
 ]
 
-/** A sponsor on the wall: a name, where it links to, and a logo if they sent one. */
 /**
  * A sponsor: a name, where it links to, a logo if they sent one, and on the lists the mark of
  * their tier (a duck, a ladybug). A Golden sponsor picks their own title for the wall.
@@ -184,6 +183,16 @@ export const goldenSponsors: Sponsor[] = []
  * for good. Empty for now: the list says it is waiting for the first name.
  */
 export const sponsors: Sponsor[] = []
+
+/**
+ * How the list looks with names on it, until the first sponsor: my cats, each with the mark of a
+ * tier. Not links, and gone from the page once the list has a real name.
+ */
+export const sampleSponsors = [
+  { name: 'Natasa', mark: '🦆', tier: 'Rubber Duck' },
+  { name: 'Sura', mark: '🐞', tier: 'Bug in Line 27' },
+  { name: 'Kira', mark: '🍇', tier: 'Little Raisin' },
+]
 
 // SPDX-FileCopyrightText: 2026 R. Rika
 // SPDX-License-Identifier: MIT

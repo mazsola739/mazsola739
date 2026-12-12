@@ -35,6 +35,8 @@ export type Level = {
 
 export type Project = {
   title: string
+  /** A little logo, an emoji: the round badge of the project on the support page. */
+  logo?: string
   /** A shorter title for tight spots, like the level lists of the support page. */
   shortTitle?: string
   /** Which level (Level.id) the project belongs to. */
@@ -98,6 +100,7 @@ export const levels: Level[] = [
 export const projects: Project[] = [
   {
     title: 'Matchmaker',
+    logo: '💘',
     level: 1,
     year: '2020',
     description:
@@ -110,6 +113,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Rika Ipsum',
+    logo: '📜',
     level: 1,
     year: '2021',
     description:
@@ -122,6 +126,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Front-end Lab',
+    logo: '🧪',
     level: 1,
     year: '2021',
     description:
@@ -134,6 +139,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Rikatas',
+    logo: '⚔️',
     level: 1,
     year: '2021',
     description:
@@ -146,6 +152,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Rika Cheat Sheets',
+    logo: '📝',
     level: 1,
     year: '2021',
     description:
@@ -158,6 +165,7 @@ export const projects: Project[] = [
   },
   {
     title: "Rika's Skill Visualizer",
+    logo: '📊',
     level: 1,
     year: '2021',
     description:
@@ -170,6 +178,7 @@ export const projects: Project[] = [
   },
   {
     title: 'React Fundamentals',
+    logo: '⚛️',
     level: 2,
     year: '2021',
     description:
@@ -182,6 +191,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Angular Fundamentals',
+    logo: '🅰️',
     level: 2,
     year: '2021',
     description:
@@ -194,6 +204,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Project Ramp-up',
+    logo: '🚀',
     level: 2,
     year: '2022',
     description:
@@ -206,6 +217,7 @@ export const projects: Project[] = [
   },
   {
     title: 'RikaBuild',
+    logo: '🏗️',
     level: 2,
     year: '2021–2022',
     description:
@@ -218,6 +230,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Node.js Mentoring',
+    logo: '🟢',
     level: 2,
     year: '2023',
     description:
@@ -230,6 +243,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Next.js Blog',
+    logo: '✍️',
     level: 2,
     year: '2023',
     description:
@@ -242,6 +256,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Maze Escape Solver',
+    logo: '🧭',
     level: 2,
     year: '2024',
     description:
@@ -254,6 +269,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Rikaflix',
+    logo: '🍿',
     level: 3,
     year: '2024',
     description:
@@ -265,6 +281,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Rika Mentoring',
+    logo: '🧑‍🏫',
     level: 3,
     year: '2023–2026',
     description:
@@ -277,6 +294,7 @@ export const projects: Project[] = [
   },
   {
     title: 'json-tabifier',
+    logo: '🗂️',
     level: 3,
     year: '2025',
     description:
@@ -289,6 +307,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Rika Unicorn Theme',
+    logo: '🎨',
     level: 3,
     year: '2026',
     description:
@@ -301,6 +320,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Rikatrix',
+    logo: '💊',
     level: 3,
     year: '2026',
     description:
@@ -313,6 +333,7 @@ export const projects: Project[] = [
   },
   {
     title: 'CoderGames Solutions',
+    logo: '🎮',
     level: 3,
     year: '2026',
     description:
@@ -332,6 +353,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Rika Data Refinement',
+    logo: '🔢',
     level: 3,
     year: '2025',
     description:
@@ -344,6 +366,7 @@ export const projects: Project[] = [
   },
   {
     title: "Rika's One Night Ultimate Game",
+    logo: '🐺',
     shortTitle: 'One Night Ultimate Game',
     level: 4,
     year: '2022–2026',
@@ -356,6 +379,7 @@ export const projects: Project[] = [
   {
     // DRAFT – Rika's to review: the text, the tags and the level.
     title: 'Rika Stupido',
+    logo: '🃏',
     level: 4,
     year: '2026',
     description:
@@ -369,6 +393,7 @@ export const projects: Project[] = [
   },
   {
     title: 'No Pressure',
+    logo: '🔴',
     level: 4,
     year: '2026',
     description:
@@ -381,6 +406,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Wicked Plan',
+    logo: '😈',
     level: 4,
     year: '2026',
     description:
@@ -393,6 +419,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Rika AI Dev Kit',
+    logo: '🤖',
     level: 4,
     year: '2026',
     description:

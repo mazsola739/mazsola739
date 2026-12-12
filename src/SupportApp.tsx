@@ -1,6 +1,6 @@
 import { type KeyboardEvent, useId, useRef, useState } from 'react'
 import goldenSample from './assets/golden-sample.webp'
-
+import heroUnicorn from './assets/hero-unicorn.webp'
 import roleUnicorn from './assets/unicorn.webp'
 import { button } from './components/button.ts'
 import { Footer } from './components/Footer.tsx'
@@ -16,6 +16,7 @@ import {
   goldenSponsors,
   isGolden,
   type Rarity,
+  sampleSponsors,
   sponsors,
   sponsorsUrl,
   type Tier,
@@ -77,9 +78,17 @@ function SponsorButton() {
   )
 }
 
-/** The page's hero: the label pill, the title in the sunset's colours, why it matters, the button. */
+/**
+ * The page's hero: the label pill, the title in the sunset's colours, then the intro as the doc
+ * comment of a function, the way the portfolio's intro is a dictionary entry: the signature and
+ * what kind of word it is, the parameter (me), what it returns (time) and an example (the button).
+ */
 function Intro() {
   const t = useStrings().support
+  const tags = [
+    { tag: '@param', name: '{Developer} rika', text: t.intro[0] },
+    { tag: '@returns', name: '{Time}', text: t.intro[1] },
+  ]
   return (
     <section
       id="top"
@@ -96,29 +105,43 @@ function Intro() {
         </p>
         <h1
           id="support-title"
-          className="mx-auto mt-4 mb-3 w-fit text-mane text-[clamp(2.5rem,7vw,4.75rem)] leading-[1.1] font-bold tracking-tight md:mx-0"
+          className="mx-auto mt-4 mb-1 w-fit text-mane text-[clamp(2.5rem,7vw,4.75rem)] leading-[1.1] font-bold tracking-tight md:mx-0"
         >
           {t.title}
         </h1>
-        <div className="mx-auto max-w-150 space-y-3 text-left text-[clamp(1rem,2vw,1.15rem)] leading-snug text-pretty text-muted md:mx-0">
-          {t.intro.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+        {/* The signature, like the portfolio's "Rika /ˈri.kɒ/ noun". */}
+        <p className="mb-3 text-[clamp(1.1rem,2.4vw,1.4rem)] text-muted">
+          <code className="font-mono font-bold text-ink">sponsor(rika)</code>{' '}
+          <em className="font-serif">{t.docKind}</em>
+        </p>
+        <dl className="mx-auto max-w-150 space-y-2 text-left text-[clamp(1rem,2vw,1.15rem)] leading-snug text-pretty text-muted md:mx-0">
+          {tags.map(({ tag, name, text }) => (
+            <div key={tag}>
+              <dt className="font-mono text-[0.9em]">
+                <span className="font-bold text-accent">{tag}</span>{' '}
+                <span className="text-ink">{name}</span>
+              </dt>
+              <dd className="pl-6">{text}</dd>
+            </div>
           ))}
-        </div>
-        <div className="mt-6 flex flex-col items-center gap-2 md:items-start">
-          <SponsorButton />
-        </div>
+          <div>
+            <dt className="font-mono text-[0.9em] font-bold text-accent">@example</dt>
+            <dd className="mt-2 flex justify-center pl-6 md:justify-start">
+              <SponsorButton />
+            </dd>
+          </div>
+        </dl>
       </div>
 
-      {/* My red-haired "I'm a unicorn" photo, in the same frame and the same place as the
-          portfolio's photo, so switching between the pages does not jump. */}
-      <div className="order-first mb-6 rounded-full bg-mane p-1 shadow-xl shadow-ink/15 md:order-none md:mt-22 md:mb-0 md:self-start">
+      {/* The unicorn with the pink and purple mane, the same size and in the same place as the
+          portfolio's photo (its frame is in the picture), so switching pages does not jump. */}
+      <div className="order-first mb-6 rounded-full p-1 md:order-none md:mt-22 md:mb-0 md:self-start">
         <img
-          className="block aspect-square w-34 rounded-full object-cover sm:w-40 md:w-[clamp(10rem,19vw,14rem)]"
-          src={goldenSample}
+          className="block aspect-square w-34 rounded-full shadow-xl shadow-ink/15 sm:w-40 md:w-[clamp(10rem,19vw,14rem)]"
+          src={heroUnicorn}
           alt=""
-          width={640}
-          height={640}
+          width={256}
+          height={256}
         />
       </div>
     </section>
@@ -158,6 +181,15 @@ const rarityStar: Record<Rarity, string> = {
   legendary: 'text-gold',
 }
 
+/** The ring around a badge or a project's logo, in its rarity's colour. */
+const rarityRing: Record<Rarity, string> = {
+  common: 'border-slate-400',
+  uncommon: 'border-emerald-500',
+  rare: 'border-sky-500',
+  epic: 'border-violet-500',
+  legendary: 'border-gold',
+}
+
 /** A tier in the visitor's language; without a Hungarian text, the English one. */
 function useLocalTier(tier: Tier): Tier {
   const { language } = useLanguage()
@@ -166,57 +198,67 @@ function useLocalTier(tier: Tier): Tier {
 }
 
 /**
- * A tier as a compact card, so the tiers take little scrolling: the badge with the price beside
- * it, the rarity chip in the corner, the name under them on a line of its own (so every card's
- * rows line up), then the line to smile at and what the sponsor gets. The whole card opens the Sponsors profile. The
- * gold tiers shine in gold, with a VIP chip.
+ * A tier's badge in a ring of its rarity's colour. The picture is a touch larger than its circle,
+ * so the rainbow ring drawn in the picture (for the GitHub profile) stays hidden.
  */
-function TierCard({ tier: data }: { tier: Tier }) {
+function Badge({ tier, className }: { tier: Tier; className: string }) {
+  return (
+    <span
+      className={`block shrink-0 overflow-hidden rounded-full border-2 bg-card ${rarityRing[tier.rarity]} ${className}`}
+    >
+      <img
+        className="size-full scale-[1.14] object-cover"
+        src={badge(tier)}
+        alt=""
+        width={256}
+        height={256}
+        loading="lazy"
+      />
+    </span>
+  )
+}
+
+/**
+ * The picked tier in full, in a box of its rarity's colour: the rarity chip, the badge, the price
+ * and the name, the line to smile at, what the sponsor gets, and the button to that tier on GitHub.
+ */
+function TierDetail({ tier: data, id }: { tier: Tier; id?: string }) {
   const t = useStrings().support
   const tier = useLocalTier(data)
-  const golden = isGolden(data)
   const level = data.rarity
   return (
-    <li
-      className={`relative flex flex-col gap-1.5 rounded-2xl border-2 p-3.5 transition-[scale,box-shadow] duration-200 hover:shadow-lg active:scale-[0.98] motion-reduce:transition-none ${rarityCard[level]}`}
+    <div
+      id={id}
+      className={`relative flex flex-col gap-3 rounded-2xl border p-5 shadow-lg ${rarityCard[level]}`}
     >
       <p
-        className={`absolute top-2.5 right-2.5 rounded-full border px-1.5 py-px text-[0.55rem] font-semibold tracking-widest uppercase ${rarityChip[level]}`}
+        className={`absolute top-3 right-3 rounded-full border px-2 py-px text-[0.6rem] font-semibold tracking-widest uppercase ${rarityChip[level]}`}
       >
         {t.rarity[level]}
       </p>
-      <div className="flex items-center gap-2.5">
-        <div className="relative shrink-0">
-          <img
-            className="size-14 rounded-full"
-            src={badge(data)}
-            alt=""
-            width={256}
-            height={256}
-            loading="lazy"
-          />
-          {/* The gold tiers wear a VIP chip on the badge. */}
-          {golden && (
+      <div className="flex items-center gap-4">
+        <div className="relative">
+          <Badge tier={data} className="size-24" />
+          {isGolden(data) && (
             <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full bg-gold px-2 py-px text-[0.65rem] font-semibold whitespace-nowrap text-midnight shadow-sm">
               VIP
             </span>
           )}
         </div>
-        <p className="flex items-baseline gap-1.5 whitespace-nowrap">
-          <span className="text-2xl font-extrabold tracking-tight text-accent tabular-nums">
-            ${tier.amount}
-          </span>
-          <span className="text-xs text-muted">{tier.oneTime ? t.once : t.perMonth}</span>
-        </p>
+        <div>
+          <p className="flex items-baseline gap-1.5 whitespace-nowrap">
+            <span className="text-3xl font-extrabold tracking-tight text-accent tabular-nums">
+              ${tier.amount}
+            </span>
+            <span className="text-sm text-muted">{tier.oneTime ? t.once : t.perMonth}</span>
+          </p>
+          <h4 className="text-xl leading-tight font-bold tracking-tight">{tier.name}</h4>
+        </div>
       </div>
-      {/* The name on a line of its own, the full width of the card: on one line on every card. */}
-      <h4 className="mt-1 truncate leading-tight font-bold tracking-tight" title={tier.name}>
-        {tier.name}
-      </h4>
-      <p className="text-xs leading-snug text-muted italic">{tier.tagline}</p>
-      <ul className="flex flex-col gap-1">
+      <p className="text-muted italic">{tier.tagline}</p>
+      <ul className="flex flex-col gap-1.5">
         {tier.rewards.map((reward) => (
-          <li key={reward} className="flex gap-1.5 text-[0.8rem] leading-snug text-muted">
+          <li key={reward} className="flex gap-2 leading-snug">
             <span aria-hidden="true" className={rarityStar[level]}>
               ✦
             </span>
@@ -224,44 +266,77 @@ function TierCard({ tier: data }: { tier: Tier }) {
           </li>
         ))}
       </ul>
-      {/* The whole card is the link; its name says which tier it is. */}
       <a
-        className="absolute inset-0 rounded-2xl"
+        className={`${button.primary} mt-1 self-start px-5 py-2.5 text-base`}
         href={tierUrl(data)}
         aria-label={t.choose(tier.name)}
-        title={t.choose(tier.name)}
         {...newTab}
-      />
-    </li>
+      >
+        <HeartIcon className="text-label" />
+        {t.button}
+      </a>
+    </div>
   )
 }
 
-/**
- * The tiers in a grid, every card the same size, in both groups: five in a row on wide screens,
- * as tall as the tallest monthly card. The seven one-time tiers sit five and two, the two
- * centred: on a ten-column grid every card spans two, and the sixth starts at the fourth column.
- */
-const tierGrid = 'grid auto-rows-fr gap-3 sm:grid-cols-2 lg:auto-rows-[minmax(16.25rem,1fr)]'
-const tierColumns: Record<Group, string> = {
-  monthly: 'lg:grid-cols-5',
-  oneTime: 'lg:grid-cols-10 lg:*:col-span-2 lg:[&>:nth-child(6)]:col-start-4',
+/** A tier in the list: its badge, name and price. Picking it opens its details beside the list. */
+function TierRow({
+  tier: data,
+  picked,
+  controls,
+  onPick,
+}: {
+  tier: Tier
+  picked: boolean
+  controls: string
+  onPick: () => void
+}) {
+  const t = useStrings().support
+  const tier = useLocalTier(data)
+  return (
+    <button
+      type="button"
+      aria-expanded={picked}
+      aria-controls={controls}
+      className={`flex w-full cursor-pointer items-center gap-3 rounded-xl border px-2.5 py-2 text-left transition-colors ${
+        picked ? rarityCard[data.rarity] : 'border-transparent hover:bg-surface/50'
+      }`}
+      onClick={onPick}
+    >
+      <Badge tier={data} className="size-11" />
+      <span className="min-w-0 flex-1 truncate font-semibold">{tier.name}</span>
+      <span className="whitespace-nowrap">
+        <span className="font-extrabold text-accent tabular-nums">${tier.amount}</span>{' '}
+        <span className="text-xs text-muted">{tier.oneTime ? t.once : t.perMonth}</span>
+      </span>
+    </button>
+  )
 }
 
 /** The two groups of tiers, in the order of the switch. */
 const groups = ['monthly', 'oneTime'] as const
 type Group = (typeof groups)[number]
 
+/** The tiers of a group, cheapest first, as on the Sponsors profile. */
+const groupTiers = (group: Group) => tiers.filter((tier) => tier.oneTime === (group === 'oneTime'))
+
 /**
  * The tiers, one group at a time behind a Monthly | One time switch, like on the Sponsors profile
- * itself, so they take little scrolling. Monthly comes first: it is what keeps the work going. The
- * switch is a tab list: the arrow keys move between the two.
+ * itself. Monthly comes first: it is what keeps the work going. The switch is a tab list: the arrow
+ * keys move between the two. Each group is a short list of names; the picked one opens beside it
+ * in a box with everything about it (on phones and tablets, right under its name).
  */
 function Tiers() {
   const t = useStrings().support
   const [group, setGroup] = useState<Group>('monthly')
+  const [picked, setPicked] = useState<Record<Group, string>>({
+    monthly: tierKey(groupTiers('monthly')[0]),
+    oneTime: tierKey(groupTiers('oneTime')[0]),
+  })
   const id = useId()
   const tabs = useRef<Record<Group, HTMLButtonElement | null>>({ monthly: null, oneTime: null })
-  const shown = tiers.filter((tier) => tier.oneTime === (group === 'oneTime'))
+  const shown = groupTiers(group)
+  const current = shown.find((tier) => tierKey(tier) === picked[group]) ?? shown[0]
   const note = group === 'monthly' ? t.monthlyNote : t.oneTimeNote
 
   /** Left and right (and Home, End) move to the other tab and pick it. */
@@ -314,12 +389,37 @@ function Tiers() {
         </div>
         <p className="text-muted">{note}</p>
       </div>
-      <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-${group}`}>
-        <ul className={`${tierGrid} ${tierColumns[group]}`}>
-          {shown.map((tier) => (
-            <TierCard key={tierKey(tier)} tier={tier} />
-          ))}
+      <div
+        id={`${id}-panel`}
+        role="tabpanel"
+        aria-labelledby={`${id}-${group}`}
+        className="grid gap-4 lg:grid-cols-[minmax(0,22rem)_1fr] lg:items-start"
+      >
+        <ul className="flex flex-col gap-1">
+          {shown.map((tier) => {
+            const key = tierKey(tier)
+            const isPicked = key === tierKey(current)
+            return (
+              <li key={key}>
+                <TierRow
+                  tier={tier}
+                  picked={isPicked}
+                  controls={`${id}-detail`}
+                  onPick={() => setPicked({ ...picked, [group]: key })}
+                />
+                {/* On phones and tablets the details open right under the name. */}
+                {isPicked && (
+                  <div className="mt-2 mb-3 lg:hidden">
+                    <TierDetail tier={tier} />
+                  </div>
+                )}
+              </li>
+            )
+          })}
         </ul>
+        <div className="hidden lg:sticky lg:top-24 lg:block">
+          <TierDetail tier={current} id={`${id}-detail`} />
+        </div>
       </div>
       <p className="mt-6 text-center text-sm text-muted">{t.customAmount}</p>
     </Section>
@@ -336,7 +436,7 @@ function GoldenWall() {
           {goldenSponsors.map((sponsor) => (
             <li key={sponsor.href}>
               <a
-                className="flex items-center gap-2 rounded-full border-2 border-gold bg-card py-1.5 pr-4 pl-2 font-semibold transition-colors hover:border-accent hover:text-accent"
+                className="flex items-center gap-2 rounded-full border border-gold bg-card py-1.5 pr-4 pl-2 font-semibold transition-colors hover:border-accent hover:text-accent"
                 href={sponsor.href}
                 {...newTab}
               >
@@ -354,9 +454,9 @@ function GoldenWall() {
           ))}
         </ul>
       ) : (
-        <div className="grid items-center gap-6 rounded-2xl border-2 border-dashed border-gold bg-surface/25 p-6 md:grid-cols-[auto_1fr]">
+        <div className="grid items-center gap-6 rounded-2xl border border-dashed border-gold bg-surface/25 p-6 md:grid-cols-[auto_1fr]">
           {/* A sample of a place on the wall, so a sponsor sees what they get: a photo, a name and a title of their own. */}
-          <figure className="relative mx-auto flex w-56 flex-col items-center gap-2 rounded-2xl border-2 border-gold bg-[linear-gradient(160deg,color-mix(in_oklab,var(--color-gold)_28%,var(--color-card)),var(--color-card)_70%)] p-5 text-center shadow-lg shadow-gold/30">
+          <figure className="relative mx-auto flex w-56 flex-col items-center gap-2 rounded-2xl border border-gold bg-[linear-gradient(160deg,color-mix(in_oklab,var(--color-gold)_28%,var(--color-card)),var(--color-card)_70%)] p-5 text-center shadow-lg shadow-gold/30">
             <span className="absolute -top-3 rounded-full bg-gold px-3 py-0.5 text-[0.65rem] font-semibold tracking-widest text-midnight uppercase">
               {t.goldenSample}
             </span>
@@ -382,7 +482,7 @@ function GoldenWall() {
   )
 }
 
-/** Everyone who has ever sponsored me, with the mark of their tier; until the first, a spot for them. */
+/** Everyone who has ever sponsored me, with the mark of their tier; until the first, a sample. */
 function SponsorsList() {
   const t = useStrings().support
   return (
@@ -403,11 +503,25 @@ function SponsorsList() {
           ))}
         </ul>
       ) : (
-        <p
-          className={`rounded-2xl border-2 border-dashed border-line bg-surface/25 p-5 text-center ${bodyText}`}
-        >
-          {t.sponsorsEmpty}
-        </p>
+        <div className="relative grid gap-4 rounded-2xl border border-dashed border-line bg-surface/25 p-5 pt-6 text-center">
+          <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-ink px-3 py-0.5 text-[0.65rem] font-semibold tracking-widest text-surface uppercase">
+            {t.goldenSample}
+          </span>
+          {/* How the list looks with names on it: my cats, each with the mark of a tier. */}
+          <ul className="flex flex-wrap justify-center gap-2">
+            {sampleSponsors.map((sponsor) => (
+              <li
+                key={sponsor.name}
+                className="flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1 font-medium"
+              >
+                <span aria-hidden="true">{sponsor.mark}</span>
+                {sponsor.name}
+                <span className="text-xs font-normal text-muted">· {sponsor.tier}</span>
+              </li>
+            ))}
+          </ul>
+          <p className={bodyText}>{t.sponsorsEmpty}</p>
+        </div>
       )}
     </Section>
   )
@@ -422,16 +536,16 @@ const levelRarity: Record<number, Rarity> = {
 }
 
 /**
- * Which project belongs to which level, for the rewards: a column per level in its colour, with
- * the level's joke on top and its projects as small cards with their screenshot. Every project
- * opens live (or its code, without a live page).
+ * Which project belongs to which level, for the rewards: a row per level in its colour, the level's
+ * name and joke on the left, its projects on the right as round logos, like the tier badges. Every
+ * project opens live (or its code, without a live page).
  */
 function ProjectLevels() {
   const t = useStrings().support
   const { language } = useLanguage()
   return (
     <Section id="levels" title={t.levelsTitle} subtitle={t.levelsSubtitle}>
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="flex flex-col gap-3">
         {levels.map((level) => {
           const text = language === 'hu' ? { ...level, ...levelsHu[level.id] } : level
           const color = levelRarity[level.id] ?? 'uncommon'
@@ -439,54 +553,51 @@ function ProjectLevels() {
           return (
             <li
               key={level.id}
-              className={`flex flex-col gap-3 rounded-2xl border-2 p-4 ${rarityCard[color]}`}
+              className={`grid gap-4 rounded-2xl border p-4 md:grid-cols-[10rem_1fr] md:items-center ${rarityCard[color]}`}
             >
-              <div className="flex items-baseline justify-between gap-2">
-                <h4 className="text-xl font-bold tracking-tight">{text.title}</h4>
-                <span
-                  className={`rounded-full border px-2 py-px text-[0.6rem] font-semibold tracking-widest uppercase tabular-nums ${rarityChip[color]}`}
-                >
-                  {mine.length}
-                </span>
+              <div>
+                <div className="flex items-baseline gap-2">
+                  <h4 className="text-xl font-bold tracking-tight">{text.title}</h4>
+                  <span
+                    className={`rounded-full border px-2 py-px text-[0.6rem] font-semibold tracking-widest uppercase tabular-nums ${rarityChip[color]}`}
+                  >
+                    {mine.length}
+                  </span>
+                </div>
+                <p className="text-sm text-muted italic">{text.tagline}</p>
               </div>
-              <p className="-mt-2 text-sm text-muted italic">{text.tagline}</p>
-              <ul className="flex flex-col gap-1.5">
+              <ul className="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-x-2 gap-y-3">
                 {mine.map((project) => {
                   const href = project.live ?? project.repo ?? project.gitlab
                   const inner = (
                     <>
-                      {project.image ? (
-                        <img
-                          className="h-8 w-12 shrink-0 rounded-md object-cover object-top"
-                          src={project.image}
-                          alt=""
-                          loading="lazy"
-                        />
-                      ) : (
-                        <span className="h-8 w-12 shrink-0 rounded-md bg-line/40" />
-                      )}
                       <span
-                        className="line-clamp-2 min-w-0 leading-tight font-medium"
+                        aria-hidden="true"
+                        className={`grid size-14 place-items-center rounded-full border-2 bg-card text-2xl shadow-sm transition-transform group-hover:scale-110 motion-reduce:transition-none ${rarityRing[color]}`}
+                      >
+                        {project.logo ?? '✦'}
+                      </span>
+                      <span
+                        className="line-clamp-2 text-xs leading-tight font-medium"
                         title={project.title}
                       >
                         {project.shortTitle ?? project.title}
                       </span>
                     </>
                   )
+                  const tile = 'group flex flex-col items-center gap-1.5 rounded-lg p-1 text-center'
                   return (
                     <li key={project.title}>
                       {href ? (
                         <a
-                          className="flex items-center gap-2.5 rounded-lg p-1 text-sm text-ink transition-colors hover:bg-surface/50 hover:text-accent"
+                          className={`${tile} text-ink transition-colors hover:text-accent`}
                           href={href}
                           {...newTab}
                         >
                           {inner}
                         </a>
                       ) : (
-                        <span className="flex items-center gap-2.5 p-1 text-sm text-muted">
-                          {inner}
-                        </span>
+                        <span className={`${tile} text-muted`}>{inner}</span>
                       )}
                     </li>
                   )
