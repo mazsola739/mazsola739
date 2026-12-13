@@ -14,7 +14,8 @@ import { CloseIcon, MailIcon } from './icons.tsx'
  * screen the message box gives up some of its height instead. Its sizes, colours and buttons are
  * the project cards' own, so it looks like one more card of the page. No access key, no button.
  */
-export function ContactButton() {
+/** `link` is the footer's: a small text link with an envelope, beside Sponsor me. */
+export function ContactButton({ look = 'button' }: { look?: 'button' | 'link' }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const t = useStrings().contact
   if (!profile.contactFormKey) return null
@@ -23,7 +24,11 @@ export function ContactButton() {
     <>
       <button
         type="button"
-        className={headerButton}
+        className={
+          look === 'link'
+            ? 'cursor-pointer font-semibold text-accent hover:underline'
+            : headerButton
+        }
         onClick={() => {
           dialog.current?.showModal()
           // Start in the Name field rather than on the x.
@@ -32,8 +37,10 @@ export function ContactButton() {
         aria-haspopup="dialog"
         title={t.button}
       >
-        <MailIcon />
-        <span className={headerLabel}>{t.button}</span>
+        {/* In the footer's line of text the envelope sits on the text's baseline, like the ♥. */}
+        <MailIcon className={look === 'link' ? 'inline align-[-0.12em]' : undefined} />
+        {look === 'link' ? ' ' : null}
+        <span className={look === 'link' ? undefined : headerLabel}>{t.button}</span>
       </button>
       {createPortal(
         // biome-ignore lint/a11y/useKeyWithClickEvents: the click is only for the dimmed page around the window; Esc already closes it from the keyboard.

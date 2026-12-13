@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import unicorn from '../assets/unicorn.webp'
 import { profile } from '../data/profile.ts'
 import { useStrings } from '../i18n/language.tsx'
+import { ContactButton } from './Contact.tsx'
 import { ArrowUpIcon } from './icons.tsx'
 
 /**
@@ -50,6 +51,9 @@ export function Footer({ page = 'portfolio' }: { page?: 'portfolio' | 'support' 
                   </a>
                 </>
               )}
+              {/* A way to write to me, on both pages, with the same window as the header's. */}
+              {' · '}
+              <ContactButton look="link" />
             </p>
           </div>
         </div>
