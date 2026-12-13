@@ -1,0 +1,19 @@
+Please draw a set of 7 badge icons for my portfolio projects, one image per icon, in the same style as the previous sets:
+
+Shared style:
+- Square image, 1024x1024, fully transparent background. No frame, no ring, no circle, no background shape: just the subject itself, centred, with a little empty space around it.
+- One cute, kawaii-style subject in soft pastel colours, with gentle shading and a glossy, sticker-like finish.
+- A few small flowers (pink tulips, white daisies, blue forget-me-nots) with green leaves tucked around the base of the subject, and two or three tiny golden sparkles.
+- No text or letters unless I ask for them.
+- Keep the style, flowers, sparkles and finish identical across all icons, and matching the previous sets.
+
+The icons:
+1. Rikaflix: a bold, glossy red capital letter R in a cinematic streaming-app style, slightly curved as if on a movie screen, with a soft red glow and a few tiny popcorn pieces among the flowers. Only the letter R as text.
+2. Rika Mentoring: a single beautiful peacock feather used as a quill pen, writing a sparkling line in a small open notebook. Peacock blues, teals and a touch of gold.
+3. json-tabifier: curly braces lined up in a perfectly neat column, with a cute little broom tidying up between them.
+4. Rika Unicorn Theme: a small pastel paint palette with soft colour blobs, and a tiny unicorn horn as the brush.
+5. Rikatrix: a cute little computer monitor with gentle digital rain falling around it: streams of tiny glowing symbols in soft pastel pink and mint.
+6. CoderGames Solutions: a cute puzzle piece with a happy face, proudly holding a little golden trophy cup.
+7. Rika Data Refinement: a cute retro computer terminal on a tiny desk, with soft floating numbers drifting from its screen into four small boxes. Calm and office-like, no characters.
+
+Please make them one at a time, in this order.

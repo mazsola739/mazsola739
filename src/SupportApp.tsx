@@ -423,7 +423,9 @@ function Tiers() {
             )
           })}
         </div>
-        <p className="text-muted">{note}</p>
+        <p className="text-muted">
+          {note} {t.everyTier}
+        </p>
       </div>
       <div
         id={`${id}-panel`}

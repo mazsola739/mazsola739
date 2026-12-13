@@ -1,0 +1,18 @@
+Please draw a set of 6 badge icons for my portfolio projects, one image per icon. Every icon must share the same style:
+
+Shared style:
+- Square image, 1024x1024, fully transparent background. No frame, no ring, no circle, no background shape: just the subject itself, centred, with a little empty space around it.
+- One cute, kawaii-style subject in soft pastel colours, with gentle shading and a glossy, sticker-like finish.
+- A few small flowers (pink tulips, white daisies, blue forget-me-nots) with green leaves tucked around the base of the subject, and two or three tiny golden sparkles.
+- No text or letters unless I ask for them.
+- Friendly, warm and a little playful, like a collectible sticker set: keep the style, flowers, sparkles and finish identical across all six.
+
+The icons:
+1. Matchmaker: two smiling hearts holding hands. One is a deep violet-red pink (#c8215e, close to "medium violet red"), the other a lovely light turquoise sky blue (about #6cc3e0). Next to them, a little folded paper note with a doodled love-meter on it (no numbers).
+2. Rika Ipsum: a cute vintage cipher machine, like a small Enigma machine, with little round keys and rotors, printing out a long paper ribbon covered in wavy squiggle lines instead of letters.
+3. Front-end Lab: a small round chemistry flask bubbling cheerfully, the colourful bubbles rising out of it shaped like little angle brackets (< and >).
+4. Rikatas: a cute chibi black cat samurai with a tiny wooden practice sword, bowing politely. She is a sweet, gentle black cat with soft fur and kind eyes. (I'm attaching a photo of her, Shura, please match her look.)
+5. Rika Cheat Sheets: a small, colourful stack of sticky notes and index cards, slightly fanned out, with a little pencil and a star sticker on top.
+6. Rika's Skill Visualizer: a small round tree whose branches end in little glowing circles, like a skill tree in a game.
+
+Please make them one at a time, in this order.

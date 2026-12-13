@@ -76,6 +76,8 @@ export type Strings = {
     intro: string[]
     button: string
     customAmount: string
+    /** Above the tiers: the sponsors list comes with every tier, the cards list the extras. */
+    everyTier: string
     tiersTitle: string
     monthly: string
     monthlyNote: string
@@ -182,6 +184,7 @@ export const en: Strings = {
     ],
     button: 'Sponsor on GitHub',
     customAmount: 'Any amount works: GitHub also lets you pick your own.',
+    everyTier: 'Every tier puts your name on the sponsors list.',
     tiersTitle: 'Pick your tier',
     monthly: 'Monthly',
     monthlyNote: 'The rewards last as long as you sponsor.',

@@ -99,6 +99,7 @@ export const hu: Strings = {
     ],
     button: 'Támogatás a GitHubon',
     customAmount: 'Bármekkora összeg jól jön: a GitHubon saját összeget is választhatsz.',
+    everyTier: 'Minden szinttel felkerül a neved a támogatói listára.',
     tiersTitle: 'Válassz szintet',
     monthly: 'Havonta',
     monthlyNote: 'A jutalmak addig tartanak, amíg támogatsz.',

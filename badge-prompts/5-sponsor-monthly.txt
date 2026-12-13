@@ -1,0 +1,17 @@
+Please draw a set of 5 badge icons for the monthly sponsor tiers of my portfolio, one image per icon, in the same style as my project badges:
+
+Shared style:
+- Square image, 1024x1024, fully transparent background. No frame, no ring, no circle, no background shape: just the subject itself, centred, with a little empty space around it.
+- One cute, kawaii-style subject in soft pastel colours, with gentle shading and a glossy, sticker-like finish.
+- A few small flowers (pink tulips, white daisies, blue forget-me-nots) with green leaves tucked around the base of the subject, and two or three tiny golden sparkles.
+- No text or letters unless I ask for them.
+- Keep the style, flowers, sparkles and finish identical across all icons, and matching my project badges.
+
+The icons:
+1. Rubber Duck ($3 a month): a cheerful yellow rubber duck with a little speech bubble beside it holding angle brackets (< >), as if it were listening to my code.
+2. Lucky Seven ($7 a month): a cute little slot machine showing three sevens (777), with a four-leaf clover on top. Only the digits 777 as text.
+3. Pair Programmer ($14 a month): my two cats napping together on a laptop keyboard: Natasha, a grey cat, and Shura, a black cat. (I'm attaching a photo of each, please match their fur colours and markings.) No names written on the icon.
+4. Unicorn ($39 a month): a cute pastel unicorn head with a flowing rainbow mane in pink, coral and violet, and a little golden horn. (I'm attaching my unicorn, please match its look.)
+5. Golden Unicorn ($77 a month): the same unicorn head, but with a shining golden mane, a golden horn and extra golden sparkles, so it feels like the rarest of the set.
+
+Please make them one at a time, in this order.

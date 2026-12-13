@@ -1,0 +1,21 @@
+Please draw a set of 5 badge icons for my portfolio projects, one image per icon, in the same style as the previous sets:
+
+Shared style:
+- Square image, 1024x1024, fully transparent background. No frame, no ring, no circle, no background shape: just the subject itself, centred, with a little empty space around it.
+- One cute, kawaii-style subject in soft pastel colours, with gentle shading and a glossy, sticker-like finish.
+- A few small flowers (pink tulips, white daisies, blue forget-me-nots) with green leaves tucked around the base of the subject, and two or three tiny golden sparkles.
+- No text or letters unless I ask for them.
+- Keep the style, flowers, sparkles and finish identical across all icons, and matching the previous sets.
+
+The icons:
+1. Rika's One Night Ultimate Game: a cute wolf silhouette howling softly up at a crescent moon. Just the wolf and the moon, no village, no landscape.
+2. Rika Stupido: a classic skull made cute: a rounded black skull with big round eye sockets, a little heart-shaped nose hole and a neat row of teeth in a friendly grin, with a glossy sticker finish. (I'm attaching the skull from my game, please keep its shape.)
+3. No Pressure: a big, glossy red push button on a round metal base, with DO NOT PRESS written on the button. A few small water bubbles floating around it. Only the words DO NOT PRESS as text.
+4. Wicked Plan: a hooded figure seen from the front, the face hidden in the shadow of a soft white hood whose edges glow turquoise on the left and violet on the right. Inside the hood, a face made of tiny glowing LED dots:
+   - the left eye is a turquoise diamond with a smaller diamond inside it;
+   - the right eye is a slanted violet crescent made of short vertical LED bars;
+   - below them, a wide zigzag grin of LED dots, fading from turquoise to violet.
+   Mysterious but cute, not scary. (I'm attaching my original artwork, please keep the eyes and grin like that.)
+5. Rika AI Dev Kit: three overlapping pastel circles like a soft Venn diagram, one pink, one mint, one lavender, and in the middle, where all three meet, the number 42 in bold, friendly rounded digits. Only the number 42 as text.
+
+Please make them one at a time, in this order.

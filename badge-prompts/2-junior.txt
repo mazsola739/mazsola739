@@ -1,0 +1,19 @@
+Please draw a set of 7 badge icons for my portfolio projects, one image per icon, in the same style as the previous set:
+
+Shared style:
+- Square image, 1024x1024, fully transparent background. No frame, no ring, no circle, no background shape: just the subject itself, centred, with a little empty space around it.
+- One cute, kawaii-style subject in soft pastel colours, with gentle shading and a glossy, sticker-like finish.
+- A few small flowers (pink tulips, white daisies, blue forget-me-nots) with green leaves tucked around the base of the subject, and two or three tiny golden sparkles.
+- No text or letters unless I ask for them.
+- Keep the style, flowers, sparkles and finish identical across all icons, and matching the previous set.
+
+The icons:
+1. React Fundamentals: the React logo (the atom with three orbits) made cute: soft, rounded and glossy in its own light blue, gently glowing, with a happy little face in the centre dot.
+2. Angular Fundamentals: the Angular logo (the red shield with the A) made cute in the same way: soft, rounded and glossy, with a small happy face.
+3. Project Ramp-up: my four cats sitting together in a cosy row, kawaii style: Shura, Luna, Natasha and Kira. (I'm attaching a photo of each, please match their fur colours and markings.) No names written on the icon.
+4. RikaBuild: an infinity sign drawn as one smooth, continuous ribbon-like stroke, glossy and soft, with sparkling fairy dust (little four-pointed stars) scattered around its loops: a big and a small star at the right loop, one at the left loop.
+5. Node.js Mentoring: a cute little teapot with a happy face, steam curling up in a heart shape, with the number 418 on its side (the "I'm a teapot" HTTP status code). Only the number 418 as text.
+6. Next.js Blog: the Next.js logo (the black circle with the N) made cute: soft, rounded and glossy, with a small happy face.
+7. Maze Escape Solver: a small round maze seen from above, and a cute little lab rat following a dotted path through it towards a golden star at the exit.
+
+Please make them one at a time, in this order.
