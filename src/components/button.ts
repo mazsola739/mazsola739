@@ -39,10 +39,10 @@ export const cardLink = {
 }
 
 /** The years, half on the screenshot: filled with the colour of the card's place on the timeline
- *  (--band-a, set by Projects) and ringed like the buttons. A little raspberry keeps the white
+ *  (--band-a, set by Projects) and ringed like the buttons. Some raspberry keeps the white
  *  text readable on the sunshine yellow of the oldest cards. */
 export const cardYear =
-  'rounded-full bg-[color-mix(in_oklab,var(--band-a,var(--color-level-3))_80%,var(--color-raspberry))] px-3 py-0.5 text-xs font-bold text-white ring-3 ring-card [text-shadow:0_1px_2px_rgb(0_0_0/0.45)]'
+  'rounded-full bg-[color-mix(in_oklab,var(--band-a,var(--color-level-3))_70%,var(--color-raspberry))] px-3 py-0.5 text-xs font-medium text-white ring-3 ring-card'
 
 export const cardButton = {
   primary: `${cardPill} border-ink bg-ink text-surface hover:border-accent hover:bg-accent`,

@@ -26,7 +26,10 @@ export function Footer({ page = 'portfolio' }: { page?: 'portfolio' | 'support' 
       className={`sticky bottom-0 z-10 bg-page/85 text-muted backdrop-blur-md transition-[translate,opacity,visibility] duration-300 motion-reduce:transition-none ${scrolled ? '' : 'invisible translate-y-full opacity-0'}`}
     >
       <div aria-hidden="true" className="h-0.5 bg-mane sm:h-1" />
-      <div className="wrapper flex min-h-10 items-center justify-between gap-3 sm:min-h-16">
+      <div
+        data-wide={page === 'portfolio' ? true : undefined}
+        className="wrapper flex min-h-10 items-center justify-between gap-3 sm:min-h-16"
+      >
         <div className="flex min-w-0 items-center gap-2.5">
           <img
             className="h-8 w-auto shrink-0 sm:h-12"

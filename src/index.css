@@ -103,7 +103,7 @@
   width: min(100% - 2rem, 1040px);
   margin-inline: auto;
   @media (min-width: 69rem) {
-    &:where(#projects, #tiers, #levels) {
+    &:where(#projects, #tiers, #levels, [data-wide]) {
       width: min(100% - 4rem, 1400px);
     }
   }

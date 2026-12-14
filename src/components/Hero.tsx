@@ -3,6 +3,7 @@ import unicorn from '../assets/unicorn.webp'
 import { profile } from '../data/profile.ts'
 import { useStrings } from '../i18n/language.tsx'
 import { businessCard } from './businessCard.ts'
+import { bodyText } from './text.ts'
 
 /** My business card (businessCard.ts). The CV, my links and the contact button are in the header. */
 export function Hero() {
@@ -28,12 +29,14 @@ export function Hero() {
         </h1>
         {/* The intro as a dictionary entry: the nickname, how it sounds and what kind of word it
             is, then the numbered meanings and a cross-reference. */}
-        <p className="mb-3 text-[clamp(1.1rem,2.4vw,1.4rem)] text-muted">
+        <p className="mb-3 text-lg text-muted">
           <span className="sr-only">{t.hero.alsoCalled}</span>
           <strong className="font-bold text-ink">{profile.nickname}</strong> {profile.pronunciation}{' '}
           <em className="font-serif">{t.hero.noun}</em>
         </p>
-        <ol className="mx-auto max-w-150 list-decimal space-y-1 pl-6 text-left text-[clamp(1rem,2vw,1.15rem)] leading-snug text-pretty text-muted marker:font-bold marker:text-accent md:mx-0">
+        <ol
+          className={`mx-auto max-w-150 list-decimal space-y-1 pl-6 text-left text-pretty ${bodyText} marker:font-bold marker:text-accent md:mx-0`}
+        >
           {t.profile.definitions.map((definition) => (
             <li key={definition}>{definition}</li>
           ))}

@@ -1,9 +1,9 @@
 /**
- * The page's running text: the card descriptions, the level descriptions and the order switch's
- * sentence share one size, so no paragraph looks bigger than its neighbour. From lg, where the
- * cards sit two by two, it is a size smaller with more room between the lines.
+ * The page's running text, one size on every screen: the meanings on the business card, the level
+ * descriptions, the card descriptions and the order switch's sentence, so no paragraph looks
+ * bigger than its neighbour. Titles are bigger, labels and notes around them smaller.
  */
-export const bodyText = 'text-[0.95rem] text-muted lg:text-sm lg:leading-relaxed'
+export const bodyText = 'text-[0.95rem] leading-relaxed text-muted'
 
 /** The fine print, such as the contact form's privacy note: the size of the tech pills. */
 export const fineText = 'text-[0.6rem] leading-snug text-muted'
