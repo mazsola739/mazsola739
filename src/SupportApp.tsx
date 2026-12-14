@@ -117,7 +117,7 @@ function Intro() {
             <span className="text-accent">function</span>{' '}
             <span className="text-ink">sponsor(rika</span>:{' '}
             <span className="text-accent">Developer</span>
-            <span className="text-ink">)</span>: <span className="text-accent">Time</span>
+            <span className="text-ink">)</span>: <span className="text-accent">Time</span> {'{ … }'}
           </code>
         </p>
         <dl className="mx-auto max-w-150 space-y-2 text-left text-[clamp(1rem,2vw,1.15rem)] leading-snug text-pretty text-muted md:mx-0">
@@ -143,10 +143,10 @@ function Intro() {
                   {'// '}
                   {t.exampleNote}
                 </span>
-                <span className="text-ink underline decoration-accent decoration-2 underline-offset-4 group-hover:text-accent">
-                  sponsor(rika)
-                </span>{' '}
-                <span className="text-muted">↗</span>
+                {/* Coloured like the signature; only the arrow and the hover say it is a link. */}
+                <span className="block text-ink group-hover:underline">
+                  sponsor(rika); <span className="text-accent">↗</span>
+                </span>
                 <span className="sr-only"> – {t.button}</span>
               </a>
             </dd>
