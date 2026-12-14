@@ -95,6 +95,21 @@ export type Strings = {
     once: string
     /** A tier's rarity as a label on its card, like loot in a game. */
     rarity: Record<Rarity, string>
+    pick: string
+    included: string
+    notIncluded: string
+    /** The rows of the tier cards: what comes with a tier and what does not. */
+    perks: {
+      list: string
+      project: (level: string) => string
+      projectTop: (level: string) => string
+      anyProject: string
+      logo: string
+      early: string
+      thanks: string
+      requests: string
+      wall: string
+    }
     choose: (name: string) => string
     levelsTitle: string
     levelsSubtitle: string
@@ -209,6 +224,20 @@ export const en: Strings = {
       rare: 'Rare',
       epic: 'Epic',
       legendary: 'Legendary',
+    },
+    pick: 'Choose',
+    included: 'Included',
+    notIncluded: 'Not included',
+    perks: {
+      list: 'Name on the sponsors list',
+      project: (level) => `Your name in a ${level} project`,
+      projectTop: (level) => `At the top of a ${level} project`,
+      anyProject: 'Your name in a project',
+      logo: 'Your logo there too',
+      early: 'News before everyone',
+      thanks: 'A thank-you on my portfolio',
+      requests: 'Your requests go first',
+      wall: 'The Golden sponsors wall',
     },
     choose: (name) => `Choose ${name} on GitHub Sponsors`,
     levelsTitle: 'Pick your project',

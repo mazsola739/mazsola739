@@ -3,7 +3,7 @@ export const sponsorsUrl = 'https://github.com/sponsors/mazsola739'
 
 /**
  * A tier of my GitHub Sponsors profile: the price in dollars, monthly or one time, the name with
- * its emoji, a short line to smile at, and the list of what the sponsor gets. When a tier changes
+ * its emoji, a short line to smile at, and what the sponsor gets. When a tier changes
  * on the profile, change it here too (sponsors.hu.ts has the Hungarian texts).
  */
 export type Tier = {
@@ -12,10 +12,27 @@ export type Tier = {
   name: string
   emoji: string
   tagline: string
-  rewards: string[]
+  perks: Perks
   rarity: Rarity
   /** The tier's id on GitHub: with it, the card opens the profile with this tier picked. */
   tierId?: number
+}
+
+/**
+ * What a tier comes with besides the name on the sponsors list, which every tier has. The cards
+ * tick these off, like subscription plans.
+ */
+export type Perks = {
+  /** A place in a project of this level, picked by the sponsor; `top` puts it at the top. */
+  project?: 1 | 2 | 3 | 4
+  top?: boolean
+  /** A logo in that place, not only a name. */
+  logo?: boolean
+  /** Early access, first to hear the news. */
+  early?: boolean
+  thanks?: boolean
+  requests?: boolean
+  wall?: boolean
 }
 
 /** Where a tier's card leads: straight to that tier when its GitHub id is known. */
@@ -45,7 +62,7 @@ export const tiers: Tier[] = [
     tierId: 693928,
     emoji: '🦆',
     tagline: 'Quack. I explain my code, you nod along.',
-    rewards: ['Your name on the sponsors list'],
+    perks: {},
   },
   {
     amount: 7,
@@ -55,7 +72,7 @@ export const tiers: Tier[] = [
     tierId: 693929,
     emoji: '🍀',
     tagline: 'My monthly lucky charm.',
-    rewards: ['Your name with a clover in a Noob project you pick'],
+    perks: { project: 1 },
   },
   {
     amount: 14,
@@ -65,7 +82,7 @@ export const tiers: Tier[] = [
     tierId: 694572,
     emoji: '💻',
     tagline: 'Natasa and Sura review every line, whenever they are not napping on it.',
-    rewards: ['Your name in a Junior project you pick', 'Early access to what I am building'],
+    perks: { project: 2, early: true },
   },
   {
     amount: 39,
@@ -75,7 +92,7 @@ export const tiers: Tier[] = [
     tierId: 693931,
     emoji: '🦄',
     tagline: 'As rare as a bug-free release.',
-    rewards: ['Your name or logo in a Medior project you pick', 'First to hear about new tools'],
+    perks: { project: 3, logo: true, early: true },
   },
   {
     amount: 77,
@@ -85,12 +102,7 @@ export const tiers: Tier[] = [
     tierId: 694573,
     emoji: '✨🦄',
     tagline: 'Worth its weight in gold.',
-    rewards: [
-      'Your logo at the top of a Raisin project you pick',
-      'A thank-you on my portfolio',
-      'Your feature requests go first',
-      'A place on the Golden sponsors wall',
-    ],
+    perks: { project: 4, top: true, logo: true, thanks: true, requests: true, wall: true },
   },
   {
     amount: 5,
@@ -99,7 +111,7 @@ export const tiers: Tier[] = [
     name: 'High Five',
     emoji: '🐾',
     tagline: 'Luna raises a paw. Don’t leave her hanging.',
-    rewards: ['Your name on the sponsors list'],
+    perks: {},
   },
   {
     amount: 27,
@@ -109,7 +121,7 @@ export const tiers: Tier[] = [
     tierId: 694575,
     emoji: '🐛',
     tagline: "It's not a bug, it's a feature.",
-    rewards: ['Your name on the sponsors list'],
+    perks: {},
   },
   {
     amount: 39,
@@ -119,7 +131,7 @@ export const tiers: Tier[] = [
     tierId: 694576,
     emoji: '🧶',
     tagline: 'Small and sweet. Kira purrs a thank-you.',
-    rewards: ['Your name in a Noob project you pick'],
+    perks: { project: 1 },
   },
   {
     amount: 42,
@@ -129,7 +141,7 @@ export const tiers: Tier[] = [
     tierId: 694577,
     emoji: '🌌',
     tagline: "The answer to life, the universe and everything. Don't forget your towel.",
-    rewards: ['Your name in a Junior project you pick'],
+    perks: { project: 2 },
   },
   {
     amount: 82,
@@ -139,7 +151,7 @@ export const tiers: Tier[] = [
     tierId: 694578,
     emoji: '🕹️',
     tagline: 'Old school, with an 8-bit heart.',
-    rewards: ['Your name or logo in a Medior project you pick'],
+    perks: { project: 3, logo: true },
   },
   {
     amount: 128,
@@ -149,7 +161,7 @@ export const tiers: Tier[] = [
     tierId: 694579,
     emoji: '🤖',
     tagline: '2⁷ = 128, and I was born on 2/7. Coincidence? I think not.',
-    rewards: ['Your name or logo in a Raisin project you pick'],
+    perks: { project: 4, logo: true },
   },
   {
     amount: 314,
@@ -159,10 +171,7 @@ export const tiers: Tier[] = [
     tierId: 694580,
     emoji: '🥧',
     tagline: 'An irrational amount of thanks.',
-    rewards: [
-      'Your logo at the top of a Raisin project you pick',
-      'A place on the Golden sponsors wall',
-    ],
+    perks: { project: 4, top: true, logo: true, wall: true },
   },
 ]
 
