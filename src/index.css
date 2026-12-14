@@ -337,3 +337,18 @@ img {
   -webkit-user-drag: none;
   user-select: none;
 }
+
+/* The column of asterisks down a doc comment, one to a line however the text wraps. They are
+   generated content, so they are not text to copy, read aloud or keep the garden off. */
+@utility comment-stars {
+  &::before {
+    content:
+      "*\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *\A *"
+      / "";
+    position: absolute;
+    inset-block: 0;
+    left: 1ch;
+    overflow: hidden;
+    white-space: pre;
+  }
+}
