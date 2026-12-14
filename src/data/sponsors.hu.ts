@@ -33,6 +33,7 @@ export const tiersHu: Record<string, { name: string; tagline: string; rewards: s
       'A logód egy általad választott Mazsola projekt tetején',
       'Egy köszönet a portfóliómon',
       'A feature-kéréseid előre kerülnek',
+      'Helyed az Arany támogatók falán',
     ],
   },
   '7-once': {

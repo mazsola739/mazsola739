@@ -9,6 +9,7 @@ import {
   TALL_RATIO,
 } from './art.tsx'
 import { Flutter, type Spot } from './Flutter.tsx'
+import { useKeepOffText } from './keepOffText.ts'
 import { newSeed, pickAvoiding, seededRandom } from './random.ts'
 import { ShyFlower } from './ShyFlower.tsx'
 
@@ -139,7 +140,7 @@ function scatterFlowers(width: number, height: number, seed: number): Bloom[] {
 /** The page parts a flower or a resting butterfly must never cover: text, cards, images, buttons,
     forms and the footer's up button (a butterfly on them would catch the click meant for them). */
 const OBSTACLES =
-  '#main :is(h1, h2, h3, h4, p, ul, ol, img, article, a, button, span, form), #main .rounded-2xl, [data-keep-clear], footer :is(p, a)'
+  '#main :is(h1, h2, h3, h4, p, ul, ol, dl, dt, dd, figure, img, article, a, button, span, form), #main .rounded-2xl, [data-keep-clear], footer :is(p, a)'
 
 type Box = { left: number; top: number; right: number; bottom: number }
 
@@ -313,6 +314,7 @@ export function FlowerField() {
   const ref = useRef<HTMLDivElement>(null)
   const [seed] = useState(newSeed)
   const [size, setSize] = useState({ width: 0, height: 0 })
+  useKeepOffText()
 
   useEffect(() => {
     const layer = ref.current
@@ -354,7 +356,7 @@ export function FlowerField() {
   const butterflies = narrow ? gapButterflies : marginButterflies
 
   /** A new landing spot somewhere in the part of the page that is on screen now. */
-  const nextSpot = (): Spot => {
+  const nextSpot = (from: Spot): Spot => {
     const layer = ref.current
     const width = layer?.clientWidth ?? size.width
     const height = layer?.clientHeight ?? size.height
@@ -363,12 +365,11 @@ export function FlowerField() {
     const y1 = Math.min(top + window.innerHeight - 100, height - 80)
     if (layer && isNarrow(width)) {
       const free = gapSpot(Math.random, width, y0, y1, measureObstacles(layer))
-      if (free) return toSpot(Math.random, free.x, free.y, width, height)
+      // With no free spot on screen it flies a loop and comes back, rather than land on text.
+      return free ? toSpot(Math.random, free.x, free.y, width, height) : from
     }
     const y = y0 + Math.random() * Math.max(y1 - y0, 1)
-    return isNarrow(width)
-      ? toSpot(Math.random, width / 2, y, width, height)
-      : restingSpot(Math.random, width, height, y)
+    return restingSpot(Math.random, width, height, y)
   }
 
   return (
@@ -383,6 +384,7 @@ export function FlowerField() {
         {blooms.map((bloom) => (
           <div
             key={bloom.id}
+            data-garden
             className="absolute"
             style={{
               left: bloom.x,

@@ -91,6 +91,7 @@ export function Flutter({ src, size, start, nextSpot }: FlutterProps) {
     <div
       ref={ref}
       aria-hidden="true"
+      data-garden
       className="group pointer-events-auto absolute cursor-pointer"
       data-resting={!flying}
       onClick={fly}

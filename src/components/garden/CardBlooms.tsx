@@ -87,6 +87,7 @@ export function CardBlooms() {
         ) : (
           <div
             key={decoration.id}
+            data-garden
             className="absolute"
             style={{
               left: `${decoration.spot.left}%`,

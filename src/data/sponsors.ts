@@ -89,6 +89,7 @@ export const tiers: Tier[] = [
       'Your logo at the top of a Raisin project you pick',
       'A thank-you on my portfolio',
       'Your feature requests go first',
+      'A place on the Golden sponsors wall',
     ],
   },
   {
@@ -97,7 +98,7 @@ export const tiers: Tier[] = [
     rarity: 'uncommon',
     name: 'Little Raisin',
     tierId: 694574,
-    emoji: '🍇',
+    emoji: '🧶',
     tagline: 'Small and sweet. Kira says thanks.',
     rewards: ['Your name on the sponsors list'],
   },
@@ -117,7 +118,7 @@ export const tiers: Tier[] = [
     rarity: 'rare',
     name: 'Raisin',
     tierId: 694576,
-    emoji: '🍇',
+    emoji: '🐾',
     tagline: 'Luna, my fluffiest cat, purrs a thank-you.',
     rewards: ['Your name in a Noob project you pick'],
   },
@@ -191,8 +192,8 @@ export const sponsors: Sponsor[] = []
 export const sampleSponsors = [
   { name: 'Natasa', mark: '🦆', tier: 'Rubber Duck' },
   { name: 'Sura', mark: '🐞', tier: 'Bug in Line 27' },
-  { name: 'Kira', mark: '🍇', tier: 'Little Raisin' },
-  { name: 'Luna', mark: '🍇', tier: 'Raisin' },
+  { name: 'Kira', mark: '🧶', tier: 'Little Raisin' },
+  { name: 'Luna', mark: '🐾', tier: 'Raisin' },
 ]
 
 // SPDX-FileCopyrightText: 2026 R. Rika
