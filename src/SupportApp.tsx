@@ -265,7 +265,7 @@ function TierCard({ tier: data, id }: { tier: Tier; id: string }) {
       id={id}
       className={`mx-auto mt-16 flex max-w-md flex-col items-center gap-2 rounded-[2rem] px-6 pb-6 text-center shadow-xl shadow-ink/15 ${rarityCard[level]}`}
     >
-      <Badge tier={data} className="-mt-14 size-32 border-4 shadow-lg shadow-ink/20" />
+      <Badge tier={data} className="-mt-14 size-32 border shadow-lg shadow-ink/20" />
       <p className={`mt-1 text-xs font-bold tracking-widest uppercase ${rarityText[level]}`}>
         {t.rarity[level]}
         {isGolden(data) && ' · VIP'}
@@ -326,7 +326,7 @@ function TierPick({
       }`}
       onClick={onPick}
     >
-      <Badge tier={data} className="aspect-square w-full max-w-14 border-[3px]" />
+      <Badge tier={data} className="aspect-square w-full max-w-14 border" />
       <span
         aria-hidden="true"
         className={`text-xs font-bold tabular-nums ${picked ? 'text-accent' : 'text-muted'}`}
@@ -472,7 +472,7 @@ function GoldenWall() {
           <figure className="flex shrink-0 flex-col items-center gap-2 text-center">
             {/* A touch larger than its circle, so the rainbow ring drawn in the picture stays
                 under the gold one. */}
-            <span className="block size-32 overflow-hidden rounded-full border-4 border-gold shadow-lg shadow-gold/40">
+            <span className="block size-32 overflow-hidden rounded-full border border-gold shadow-lg shadow-gold/40">
               <img
                 className="size-full scale-[1.08] object-cover"
                 src={purpleUnicorn}
@@ -558,16 +558,16 @@ function SponsorsList() {
 }
 
 /**
- * Which project belongs to which level, for the rewards, the way the portfolio shows them: Raisin
- * on top, the newest first, each level with its numbered badge in its colour and its projects as
- * small screenshots (on phones a row to swipe through). Each opens live, or its code.
+ * Which project belongs to which level, for the rewards, in the portfolio's order and colours:
+ * Raisin on top, the newest first. Each level is centred under its numbered badge, its projects
+ * as round logos like the tier badges. Every project opens live (or its code).
  */
 function ProjectLevels() {
   const t = useStrings()
   const { language } = useLanguage()
   return (
     <Section id="levels" title={t.support.levelsTitle} subtitle={t.support.levelsSubtitle}>
-      <ol className="grid gap-8">
+      <ol className="grid gap-10">
         {[...levels].reverse().map((level) => {
           const text = language === 'hu' ? { ...level, ...levelsHu[level.id] } : level
           const inLevel = projects.filter((project) => project.level === level.id).reverse()
@@ -578,42 +578,36 @@ function ProjectLevels() {
           return (
             <li
               key={level.id}
+              className="text-center"
               style={{ '--level': `var(--color-level-${level.id})` } as CSSProperties}
             >
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <span className="w-12 rounded-full bg-(--level) py-1 text-center font-semibold text-white tabular-nums">
-                  {String(level.id).padStart(2, '0')}
-                </span>
-                <h4 className="text-2xl font-bold tracking-tight">{text.title}</h4>
-                <span className="text-sm font-semibold text-muted">
-                  {t.projects.count(mine.length)}
-                </span>
-                <p className="w-full text-sm text-muted italic">{text.tagline}</p>
-              </div>
-              <ul className="-mx-4 flex snap-x snap-mandatory scroll-px-4 [scrollbar-width:none] gap-3 overflow-x-auto px-4 py-3 md:mx-0 md:grid md:grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] md:overflow-visible md:px-0">
+              <span className="inline-block w-12 rounded-full bg-(--level) py-1 font-semibold text-white tabular-nums">
+                {String(level.id).padStart(2, '0')}
+              </span>
+              <h4 className="mt-1 text-2xl font-bold tracking-tight">{text.title}</h4>
+              <p className="text-sm text-muted italic">{text.tagline}</p>
+              <ul className="mt-4 flex flex-wrap justify-center gap-x-1 gap-y-4">
                 {mine.map((project) => {
                   const href = project.live ?? project.repo ?? project.gitlab
-                  const title = project.shortTitle ?? project.title
                   const inner = (
                     <>
-                      <span className="block aspect-video overflow-hidden rounded-2xl border-b-4 border-(--level) bg-card shadow-md shadow-ink/15">
-                        {project.image && (
-                          <img
-                            className="size-full object-cover object-top"
-                            src={project.image}
-                            alt=""
-                            loading="lazy"
-                          />
-                        )}
+                      <span
+                        aria-hidden="true"
+                        className="grid size-16 place-items-center rounded-full border border-(--level) bg-card text-3xl shadow-md shadow-ink/10"
+                      >
+                        {project.logo ?? '✦'}
                       </span>
-                      <span className="line-clamp-2 text-sm leading-tight font-semibold">
-                        {title}
+                      <span
+                        className="line-clamp-2 text-xs leading-tight font-medium"
+                        title={project.title}
+                      >
+                        {project.shortTitle ?? project.title}
                       </span>
                     </>
                   )
-                  const tile = 'flex flex-col gap-1.5 text-center'
+                  const tile = 'flex flex-col items-center gap-1.5'
                   return (
-                    <li key={project.title} className="w-40 shrink-0 snap-start md:w-auto">
+                    <li key={project.title} className="w-[5.25rem]">
                       {href ? (
                         <a
                           className={`${tile} text-ink transition-[translate,color] hover:-translate-y-1 hover:text-accent motion-reduce:transition-none`}
