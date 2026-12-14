@@ -68,9 +68,11 @@ const kindNearby = (blooms: Bloom[], kind: FlowerKind, x: number, y: number) =>
     return Math.hypot(c.x - x, c.y - y) < SAME_KIND_GAP
   })
 
-/** The margin beside the page column, whose width the page decides (the wrapper utility). */
-const gutterOf = (width: number) =>
-  (width - (document.querySelector<HTMLElement>('.wrapper')?.offsetWidth ?? width)) / 2
+/** The margin beside the widest part of the page (the wrapper utility sets the widths). */
+const gutterOf = (width: number) => {
+  const columns = [...document.querySelectorAll<HTMLElement>('.wrapper')]
+  return (width - (Math.max(0, ...columns.map((column) => column.offsetWidth)) || width)) / 2
+}
 /** Phones, tablets and laptops filled by the page: the side margins are too narrow for flowers. */
 const isNarrow = (width: number) => gutterOf(width) < 60
 

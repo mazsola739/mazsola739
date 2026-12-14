@@ -94,14 +94,14 @@
   --color-midnight: #2a2463;
 }
 
-/* Page width: at most 1040px, with a 1rem gutter on small screens. On the portfolio itself
-   (data-wide) a wider screen is filled: up to 1720px, on very wide monitors 90% of them. */
+/* Page width: at most 1040px, with a 1rem gutter on small screens. The projects alone are wider
+   on a wide screen, for a third card in each row. */
 @utility wrapper {
   width: min(100% - 2rem, 1040px);
   margin-inline: auto;
   @media (min-width: 69rem) {
-    [data-wide] & {
-      width: min(100% - 4rem, max(1720px, 90%));
+    &:where(#projects) {
+      width: min(100% - 4rem, 1400px);
     }
   }
 }
