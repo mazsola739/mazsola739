@@ -133,20 +133,20 @@ function Intro() {
           <div>
             <dt className="font-mono text-[0.9em] font-bold text-accent">@example</dt>
             <dd className="pl-6">
-              {/* The button as a plain line of code: the call to the function above, then a
-                  comment. */}
+              {/* The button as plain code: a TODO comment, then the call to the function above. */}
               <a
                 className="group inline-block py-1 font-mono text-[0.9em]"
                 href={sponsorsUrl}
                 {...newTab}
               >
+                <span className="block text-muted">
+                  {'// '}
+                  {t.exampleNote}
+                </span>
                 <span className="text-ink underline decoration-accent decoration-2 underline-offset-4 group-hover:text-accent">
                   sponsor(rika)
                 </span>{' '}
-                <span className="block text-muted sm:inline">
-                  {'// '}
-                  {t.exampleNote} ↗
-                </span>
+                <span className="text-muted">↗</span>
                 <span className="sr-only"> – {t.button}</span>
               </a>
             </dd>
