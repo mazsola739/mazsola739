@@ -1,6 +1,6 @@
 import { type KeyboardEvent, useId, useRef, useState } from 'react'
-import goldenSample from './assets/golden-sample.webp'
-import heroUnicorn from './assets/hero-unicorn.webp'
+import purpleUnicorn from './assets/purple-unicorn.webp'
+import redUnicorn from './assets/red-unicorn.webp'
 import roleUnicorn from './assets/unicorn.webp'
 import { button } from './components/button.ts'
 import { Footer } from './components/Footer.tsx'
@@ -138,12 +138,12 @@ function Intro() {
         </dl>
       </div>
 
-      {/* The unicorn with the pink and purple mane, the same size and in the same place as the
-          portfolio's photo (its frame is in the picture), so switching pages does not jump. */}
-      <div className="order-first mb-6 rounded-full p-1 md:order-none md:mt-22 md:mb-0 md:self-start">
+      {/* The unicorn with the red mane, framed like the portfolio's photo, the same size and in
+          the same place, so switching pages does not jump. */}
+      <div className="order-first mb-6 rounded-full bg-mane p-1 shadow-xl shadow-ink/15 md:order-none md:mt-22 md:mb-0 md:self-start">
         <img
-          className="block aspect-square w-34 rounded-full shadow-xl shadow-ink/15 sm:w-40 md:w-[clamp(10rem,19vw,14rem)]"
-          src={heroUnicorn}
+          className="block aspect-square w-34 rounded-full object-cover sm:w-40 md:w-[clamp(10rem,19vw,14rem)]"
+          src={redUnicorn}
           alt=""
           width={256}
           height={256}
@@ -498,13 +498,17 @@ function GoldenWall() {
             <span className="absolute -top-3 rounded-full bg-gold px-3 py-0.5 text-[0.65rem] font-semibold tracking-widest text-midnight uppercase">
               {t.goldenSample}
             </span>
-            <img
-              className="size-24 rounded-full border-4 border-gold object-cover"
-              src={goldenSample}
-              alt=""
-              width={192}
-              height={192}
-            />
+            {/* A touch larger than its circle, so the rainbow ring drawn in the picture stays
+                under the gold one. */}
+            <span className="block size-24 overflow-hidden rounded-full border-4 border-gold">
+              <img
+                className="size-full scale-[1.08] object-cover"
+                src={purpleUnicorn}
+                alt=""
+                width={192}
+                height={192}
+              />
+            </span>
             <figcaption className="grid gap-0.5">
               <span className="text-lg font-bold">{t.goldenSampleName}</span>
               <span className="text-sm text-muted">{t.goldenSampleTitle}</span>
