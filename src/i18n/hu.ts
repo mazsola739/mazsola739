@@ -93,7 +93,7 @@ export const hu: Strings = {
     labelNote: 'Általad hajtva',
     title: 'Támogasd Rikát',
     docKind: 'function',
-    exampleNote: 'ezt a Promise-t betartom',
+    exampleNote: 'TODO: futtass le, egy kattintás az egész',
     intro: [
       '2020-ban kiírattam, hogy „Hello, world!”, és azóta nem bírok leállni: appok, játékok, mentorálás, egy 35 000+ letöltéses npm-csomag, egy unikornisos VS Code-téma, meg a Rika AI Dev Kit, hogy az AI kódoló agentek is jól viselkedjenek.',
       'Időt: hogy a régi projektek ne porosodjanak, az újak pedig elkészüljenek, ingyen, mindenkinek. A cicák felügyelete az árban benne van. Ne ess pánikba! 💙',
