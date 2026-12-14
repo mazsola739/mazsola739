@@ -96,7 +96,7 @@ export const hu: Strings = {
       todo: 'cicát le a billentyűzetről',
       coffee: 'kave',
       support: 'teTamogatasod',
-      you: '👈 itt jössz te',
+      you: ['Kell egy kis segítség, hogy a', 'kódjaim ingyenesek maradjanak.'],
       result: 'boldog Rika 💙',
       run: 'Futtasd le',
     },

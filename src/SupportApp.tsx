@@ -129,12 +129,13 @@ function Intro() {
           {t.title}
         </h1>
         {/* Each child is one line; a long line wraps under its own indent. */}
-        <pre className="mx-auto mt-3 w-fit max-w-full text-left font-['Cascadia_Code',ui-monospace,monospace] text-[clamp(0.75rem,3.5vw,1.05rem)] leading-[1.75] whitespace-pre-wrap text-ink md:mx-0">
+        <pre className="mx-auto mt-3 w-fit max-w-full text-left font-['Cascadia_Code',ui-monospace,monospace] text-[clamp(0.75rem,3.5vw,1.05rem)] leading-[1.75] font-light whitespace-pre-wrap text-ink md:mx-0">
           <code className="font-[inherit]">
             <span className="mb-2 block">
               <span className={code.comment}>
                 {'// '}
-                <strong className={`not-italic ${code.text}`}>TODO:</strong> {t.code.todo}
+                <strong className={`font-normal not-italic ${code.text}`}>TODO:</strong>{' '}
+                {t.code.todo}
               </span>
             </span>
             <span className="block">
@@ -146,7 +147,11 @@ function Intro() {
                 <Await name={t.code.coffee} />
               </span>
               <span className="mt-2 block">
-                <Comment>{t.code.you}</Comment>
+                {t.code.you.map((line) => (
+                  <span key={line} className="block">
+                    <Comment>{line}</Comment>
+                  </span>
+                ))}
               </span>
               <span className="block">
                 <Await name={t.code.support} />
