@@ -203,7 +203,7 @@ export const en: Strings = {
       todo: 'cat off the keyboard',
       coffee: 'coffee',
       support: 'yourSupport',
-      you: 'Your support keeps it free 💙',
+      you: 'Your support keeps it free',
       result: 'happy Rika 💙',
       run: 'Run it',
     },
