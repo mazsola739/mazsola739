@@ -27,12 +27,15 @@ import {
 } from './data/sponsors.ts'
 import { useLanguage, useStrings } from './i18n/language.tsx'
 
+/** Raise it when a badge's picture is replaced, or browsers keep showing the old one. */
+const badgeVersion = 2
+
 /**
  * A tier's badge, by tierKey: public/tiers/7-monthly.webp and so on. They live in public, not in
  * src/assets, so their addresses stay the same from build to build: the tiers on the GitHub
  * Sponsors profile show them too. The path is relative to this page, which is support/.
  */
-const badge = (tier: Tier) => `../tiers/${tierKey(tier)}.webp`
+const badge = (tier: Tier) => `../tiers/${tierKey(tier)}.webp?v=${badgeVersion}`
 
 /** Every link that leaves the site opens in a new tab. */
 const newTab = { target: '_blank', rel: 'noreferrer' } as const
