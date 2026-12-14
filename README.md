@@ -1,4 +1,4 @@
-# Hi, I'm Erika Rostás – call me Rika 🦄
+# Hi, I'm Erika Rostás – call me Rika
 
 Full-stack developer. I've been coding since 2020: from a first “Hello, world!” in a sandbox to full-stack apps built with AI assistance.
 Since 2025 I've been sharpening my skills with AI, with GitHub Copilot and Claude as my everyday pair programmers.
