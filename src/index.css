@@ -164,6 +164,8 @@
   );
   background-clip: text;
   color: transparent;
+  /* The colours only show inside the box: room under the line for the tails of g, p and y. */
+  padding-bottom: 0.12em;
 }
 
 @layer base {
