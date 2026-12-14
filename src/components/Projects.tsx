@@ -288,7 +288,7 @@ export function Projects() {
                 key={level.id}
                 data-stop={color}
                 style={{ '--level': color } as CSSProperties}
-                className="relative grid gap-1 md:grid-cols-[19rem_1fr] md:gap-8"
+                className="relative grid gap-1 md:grid-cols-[19rem_1fr] md:gap-8 min-[85rem]:grid-cols-4 min-[85rem]:gap-5"
               >
                 {/* The column is as tall as the level and kept clear of the garden's flowers
                   (data-keep-clear), because the text slides down in it while scrolling. */}
@@ -318,8 +318,8 @@ export function Projects() {
                 </div>
                 {/* Phones: a row of cards to swipe through, edge to edge, the next card peeking in
                   (the padding leaves room for the flowers on the card borders). From md: a grid,
-                  where a lone card fills the row (auto-fit). From lg: two cards side by side, from 85rem three. */}
-                <div className="-mx-4 flex snap-x snap-mandatory scroll-px-4 [scrollbar-width:none] gap-4 overflow-x-auto px-4 py-5 md:mx-0 md:grid md:grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] md:overflow-visible md:p-0 lg:grid-cols-2 lg:gap-5 min-[85rem]:grid-cols-3">
+                  where a lone card fills the row (auto-fit). From lg: two cards side by side, from 85rem three, each as wide as the level's column beside them. */}
+                <div className="-mx-4 flex snap-x snap-mandatory scroll-px-4 [scrollbar-width:none] gap-4 overflow-x-auto px-4 py-5 md:mx-0 md:grid md:grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] md:overflow-visible md:p-0 lg:grid-cols-2 lg:gap-5 min-[85rem]:col-span-3 min-[85rem]:grid-cols-3">
                   {items.length > 0 ? (
                     items.map((project) => (
                       <ProjectCard key={project.title} project={localProject(project, language)} />
