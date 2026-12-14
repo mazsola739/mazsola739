@@ -10,7 +10,7 @@ export function Hero() {
   const t = useStrings()
   return (
     <section id="top" data-keep-clear className={businessCard.card} aria-labelledby="hero-title">
-      <div>
+      <div className={businessCard.body}>
         {/* The role in an outlined pill, the size of the header buttons, with the unicorn. */}
         <p className={businessCard.pill}>
           <img className="size-7 object-contain" src={unicorn} alt="" width={28} height={28} />
@@ -42,7 +42,7 @@ export function Hero() {
           ))}
         </ol>
         {/* Left-aligned under the list's text, like a dictionary entry. */}
-        <p className="mx-auto mt-2.5 mb-0 max-w-150 pl-6 text-left text-[0.95rem] text-muted md:mx-0">
+        <p className="mx-auto mt-auto mb-0 max-w-150 pt-3 text-left text-[0.95rem] text-muted md:mx-0">
           <em className="font-serif">{t.hero.seeAlso}</em>{' '}
           {/* The unicorn is the sponsor page's mascot: the dictionary's cross-reference leads there. */}
           <a

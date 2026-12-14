@@ -27,7 +27,7 @@ export function Footer({ page = 'portfolio' }: { page?: 'portfolio' | 'support' 
     >
       <div aria-hidden="true" className="h-0.5 bg-mane sm:h-1" />
       <div
-        data-wide={page === 'portfolio' ? true : undefined}
+        data-wide
         className="wrapper flex min-h-10 items-center justify-between gap-3 sm:min-h-16"
       >
         <div className="flex min-w-0 items-center gap-2.5">

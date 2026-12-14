@@ -31,7 +31,7 @@ export function Header({ page = 'portfolio' }: { page?: 'portfolio' | 'support' 
   return (
     <header className="sticky top-0 z-10 bg-page/85 backdrop-blur-md">
       <div
-        data-wide={onSupport ? undefined : true}
+        data-wide
         className="wrapper flex min-h-12 items-center justify-between gap-3 sm:min-h-16"
       >
         <a

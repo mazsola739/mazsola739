@@ -103,7 +103,7 @@ function Intro() {
   const t = useStrings().support
   return (
     <section id="top" data-keep-clear className={businessCard.card} aria-labelledby="support-title">
-      <div>
+      <div className={businessCard.body}>
         <p className={businessCard.pill}>
           <img className="size-7 object-contain" src={roleUnicorn} alt="" width={28} height={28} />
           <span>
@@ -118,7 +118,7 @@ function Intro() {
           {t.title}
         </h1>
         {/* Each child is one line; a long line wraps under its own indent. */}
-        <pre className="mx-auto mt-3 w-fit max-w-full text-left font-['Cascadia_Code',ui-monospace,monospace] text-[clamp(0.75rem,3.5vw,1.05rem)] leading-[1.75] font-light whitespace-pre-wrap text-ink md:mx-0">
+        <pre className="mx-auto mt-3 w-fit max-w-full text-left font-['Cascadia_Code',ui-monospace,monospace] text-[clamp(0.7rem,3.4vw,0.875rem)] leading-[1.75] font-light whitespace-pre-wrap text-ink md:mx-0">
           <code className="font-[inherit]">
             <span className="mb-2 block">
               <span className={code.comment}>
@@ -150,7 +150,11 @@ function Intro() {
             <span className="block">{'}'}</span>
           </code>
         </pre>
-        <a className={`${button.primary} mt-3 px-5 py-2 text-base`} href={sponsorsUrl} {...newTab}>
+        <a
+          className={`${button.primary} mx-auto mt-auto px-5 py-2 text-base md:mx-0 md:self-start`}
+          href={sponsorsUrl}
+          {...newTab}
+        >
           <span aria-hidden="true">{'▶\uFE0E'}</span>
           {t.code.run}
           <span className="sr-only"> – {t.button}</span>
@@ -290,7 +294,7 @@ function TierPlan({ tier: data, rows }: { tier: Tier; rows: PerkRow[] }) {
         <span className="text-sm text-muted">{tier.oneTime ? t.once : t.perMonth}</span>
       </p>
       <p className="min-h-16 text-sm leading-snug text-pretty text-muted italic">{tier.tagline}</p>
-      <ul className="mb-3 grid gap-2 self-stretch border-t border-ink/15 pt-3 text-left text-sm leading-snug">
+      <ul className="mb-3 grid gap-2 self-stretch border-t border-ink/15 pt-3 text-left text-[0.95rem] leading-snug">
         {rows.map((row) => (
           <li key={row.key} className={`flex gap-2 ${row.has ? '' : 'text-muted opacity-55'}`}>
             <span aria-hidden="true" className={`font-bold ${row.has ? rarityText[level] : ''}`}>
@@ -402,7 +406,7 @@ function Tiers() {
           ))}
         </ul>
       </div>
-      <p className="mt-6 text-center text-sm text-muted">{t.customAmount}</p>
+      <p className={`mt-6 text-center ${bodyText}`}>{t.customAmount}</p>
     </Section>
   )
 }
@@ -490,7 +494,7 @@ function GoldenWall() {
       <NameCards sample={sample} waiting={t.goldenEmpty}>
         {sample ? (
           <NameCard picture={purpleUnicorn} rarity="legendary" heading={t.goldenSampleName}>
-            <p className="text-sm text-muted">{t.goldenSampleTitle}</p>
+            <p className={bodyText}>{t.goldenSampleTitle}</p>
           </NameCard>
         ) : (
           goldenSponsors.map((sponsor) => (
