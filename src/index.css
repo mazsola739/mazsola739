@@ -25,6 +25,9 @@
   --color-accent: #c8215e;
   --color-sky: #0f7482;
   --color-gold: #f2b43a;
+  /* The code on the support page: function names and strings, warm and bright on both skies. */
+  --color-code-call: #0b62a8;
+  --color-code-text: #b23c00;
 
   /* Softer than pure white on the turquoise: the label above the name is a pale raspberry;
      the hero's GitHub and GitLab buttons, the projects' sort switch and the theme button are
@@ -94,13 +97,13 @@
   --color-midnight: #2a2463;
 }
 
-/* Page width: at most 1040px, with a 1rem gutter on small screens. The projects alone are wider
-   on a wide screen, for a third card in each row. */
+/* Page width: at most 1040px, with a 1rem gutter on small screens. The projects alone (on both
+   pages) are wider on a wide screen, for more cards in each row. */
 @utility wrapper {
   width: min(100% - 2rem, 1040px);
   margin-inline: auto;
   @media (min-width: 69rem) {
-    &:where(#projects) {
+    &:where(#projects, #levels) {
       width: min(100% - 4rem, 1400px);
     }
   }
@@ -226,6 +229,8 @@
     --color-accent: #ff7ab0;
     --color-sky: #5db7e5;
     --color-gold: #f6c445;
+    --color-code-call: #7fd4ff;
+    --color-code-text: #ffd166;
     --color-label: #0c3a54;
     --color-button: #0c3a54;
     --color-card: #0c3a54;
