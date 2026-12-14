@@ -2,7 +2,7 @@ import { type ReactNode, useLayoutEffect, useRef } from 'react'
 import type { Project } from '../data/projects.ts'
 import { type TagIcon, tagIcons } from '../data/tagIcons.ts'
 import { useStrings } from '../i18n/language.tsx'
-import { cardLink } from './button.ts'
+import { cardLink, cardYear } from './button.ts'
 import { CardBlooms } from './garden/CardBlooms.tsx'
 import { GitHubIcon, GitLabIcon, GlobeIcon } from './icons.tsx'
 import { bodyText } from './text.ts'
@@ -58,7 +58,7 @@ const aboveCover = 'relative z-1'
  * A project: screenshot, year, title, description, tags and links. Tapping or clicking anywhere
  * on the card opens the live site (or the code, when there is no live site), in a new tab.
  *
- * The screenshot on top with the years and the links on its corners, below it the title, the
+ * The screenshot on top with the years and the links on its lower edge, below it the title, the
  * whole description and the tags on a pale band. All cards on the page are the same height.
  *
  * A card under construction says so beside its title, and opens like any other.
@@ -107,22 +107,25 @@ export function ProjectCard({ project }: { project: Project }) {
     // On phones the cards sit in a swipeable row (see Projects): fixed width, snapping into place.
     <div className="relative flex w-[min(85%,22rem)] shrink-0 snap-start md:w-auto">
       <article className="relative flex flex-1 cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-card transition-[scale,border-color,box-shadow] duration-200 hover:border-accent/60 hover:shadow-lg hover:shadow-ink/10 active:scale-[0.98] motion-reduce:transition-none">
-        {/* The screenshot, with the years on its top right corner and the links on
-            its bottom right corner: they stay at hand without a row of their own. A card without a
-            screenshot keeps both above the title. */}
+        {/* The screenshot, and on its lower edge, half over it, the years on the left and the
+            links on the right: a light picture can't swallow them, and they cost the card little
+            height. A card without a screenshot keeps both above the title. */}
         {project.image && (
-          <div className="relative overflow-hidden border-b border-line">
-            <img
-              className="aspect-16/10 w-full object-cover object-top"
-              src={project.image}
-              alt={t.screenshot(project.title)}
-              loading="lazy"
-            />
-            <p className="absolute top-3 right-3 rounded-full bg-white/85 px-2.5 py-0.5 text-xs font-bold text-[#2a2463] shadow-md backdrop-blur-sm">
-              {project.year}
-            </p>
-            {links && <p className="absolute right-3 bottom-3 flex gap-2">{links}</p>}
-          </div>
+          <>
+            <div className="overflow-hidden border-b border-line">
+              <img
+                className="aspect-16/10 w-full object-cover object-top"
+                src={project.image}
+                alt={t.screenshot(project.title)}
+                loading="lazy"
+              />
+            </div>
+            {/* Clicks between the two fall through to the card's cover link. */}
+            <div className="pointer-events-none relative z-1 -mt-4.5 -mb-1 flex h-9 items-center justify-between gap-2 px-3.5">
+              <p className={cardYear}>{project.year}</p>
+              {links && <p className="pointer-events-auto flex gap-2">{links}</p>}
+            </div>
+          </>
         )}
         <div className="flex flex-1 flex-col gap-2.5 p-4 sm:p-5">
           {!project.image && links && <p className="flex justify-end gap-2">{links}</p>}

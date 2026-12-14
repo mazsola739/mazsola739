@@ -25,18 +25,24 @@ export const headerLabel = 'sr-only'
 const cardPill = 'grid size-9 place-items-center rounded-full border text-lg transition-colors'
 
 /**
- * The links on a project card's screenshot, in the sky blue of the header's buttons: both with a
+ * The links of a project card, half on its screenshot, in the sky blue of the header's buttons: both with a
  * thin turquoise outline, the site filled with a pale blue, the code white; a night-blue icon on
- * both, the same in both themes, as they sit on the picture. On hover the deep raspberry of the light theme in both, as the dark theme's pale
+ * both, the same in both themes, as they reach onto the picture. On hover the deep raspberry of the light theme in both, as the dark theme's pale
  * pink would fade into the pastel.
  */
 const cardLinkBase =
-  'grid size-9 place-items-center rounded-full border border-[#85ccdd] text-[0.95rem] text-[#2a2463] shadow-md transition-colors hover:border-[#c8215e] hover:text-[#c8215e]'
+  'grid size-9 place-items-center rounded-full border border-[#85ccdd] text-[0.95rem] text-[#2a2463] ring-3 ring-card transition-colors hover:border-[#c8215e] hover:text-[#c8215e]'
 
 export const cardLink = {
   primary: `${cardLinkBase} bg-[#d8f1f7]`,
   secondary: `${cardLinkBase} bg-white`,
 }
+
+/** The years, half on the screenshot: filled with the colour of the card's place on the timeline
+ *  (--band-a, set by Projects) and ringed like the buttons. A little raspberry keeps the white
+ *  text readable on the sunshine yellow of the oldest cards. */
+export const cardYear =
+  'rounded-full bg-[color-mix(in_oklab,var(--band-a,var(--color-level-3))_80%,var(--color-raspberry))] px-3 py-0.5 text-xs font-bold text-white ring-3 ring-card [text-shadow:0_1px_2px_rgb(0_0_0/0.45)]'
 
 export const cardButton = {
   primary: `${cardPill} border-ink bg-ink text-surface hover:border-accent hover:bg-accent`,
