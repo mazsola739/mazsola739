@@ -72,7 +72,6 @@ export type Strings = {
     labelNote: string
     title: string
     /** What kind of word the intro's signature is, like the portfolio's "noun". */
-    docKind: string
     exampleNote: string
     intro: string[]
     button: string
@@ -178,7 +177,6 @@ export const en: Strings = {
     label: 'Open source',
     labelNote: 'Powered by you',
     title: `Sponsor ${profile.nickname}`,
-    docKind: 'function',
     exampleNote: 'TODO: run me, it takes one click',
     intro: [
       'I printed my first “Hello, world!” in 2020 and haven’t stopped since: apps, games, mentoring, an npm package with 35,000+ downloads, a unicorn of a VS Code theme, and Rika AI Dev Kit, so that AI coding agents behave themselves.',

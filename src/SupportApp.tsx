@@ -79,10 +79,9 @@ function SponsorButton() {
 }
 
 /**
- * The page's hero: the label pill, the title in the sunset's colours, then the intro as the doc
- * comment of a TypeScript function (TSDoc), the way the portfolio's intro is a dictionary entry:
- * the typed signature and what kind of word it is, the parameter (me), what it returns (time) and
- * an example (a snippet of code that is the link).
+ * The page's hero: the label pill, the title in the sunset's colours, then the intro as a
+ * TypeScript function: its doc comment (TSDoc) tells about the parameter (me), what it returns
+ * (time) and an example (a snippet of code that is the link), and the declaration closes it.
  */
 function Intro() {
   const t = useStrings().support
@@ -110,47 +109,63 @@ function Intro() {
         >
           {t.title}
         </h1>
-        {/* The signature, like the portfolio's "Rika /ˈri.kɒ/ noun". */}
-        <p className="mb-3 text-[clamp(1.1rem,2.4vw,1.4rem)] text-muted">
-          {/* The signature in TypeScript: the name in ink, the types in the accent. */}
-          <code className="font-mono font-bold text-ink">
-            sponsor(rika<span className="text-accent">: Developer</span>)
-            <span className="text-accent">: Time</span>
-          </code>{' '}
-          <em className="font-serif">{t.docKind}</em>
-        </p>
-        <dl className="mx-auto max-w-150 space-y-2 text-left text-[clamp(1rem,2vw,1.15rem)] leading-snug text-pretty text-muted md:mx-0">
-          {tags.map(({ tag, name, text }) => (
-            <div key={tag}>
-              <dt className="font-mono text-[0.9em]">
-                <span className="font-bold text-accent">{tag}</span>{' '}
-                <span className="text-ink">{name}</span>
-              </dt>
-              <dd className="pl-6">{text}</dd>
+        {/* A function as an editor shows it: the doc comment (TSDoc) first, then the
+            declaration with its types and body. The left rule stands for the comment's asterisks. */}
+        <div className="mx-auto mt-2 max-w-150 text-left text-[clamp(1rem,2vw,1.15rem)] leading-snug text-muted md:mx-0">
+          <p className="font-mono" aria-hidden="true">
+            /**
+          </p>
+          <dl className="ml-1 space-y-2 border-l-2 border-muted/30 py-1 pl-3 text-pretty sm:pl-4">
+            {tags.map(({ tag, name, text }) => (
+              <div key={tag}>
+                <dt className="font-mono text-[0.9em]">
+                  <span className="font-bold text-accent">{tag}</span>{' '}
+                  <span className="text-ink">{name}</span>
+                </dt>
+                <dd className="pl-4 sm:pl-6">{text}</dd>
+              </div>
+            ))}
+            <div>
+              <dt className="font-mono text-[0.9em] font-bold text-accent">@example</dt>
+              <dd className="pl-4 sm:pl-6">
+                {/* The button as a little code block: a TODO comment, then the call to the
+                    function. */}
+                <a
+                  className="group mt-1 inline-block rounded-xl border border-accent/30 bg-card px-4 py-2 font-mono shadow-sm transition-colors hover:border-accent"
+                  href={sponsorsUrl}
+                  {...newTab}
+                >
+                  <span className="block text-[0.85em] text-muted">
+                    {'// '}
+                    {t.exampleNote}
+                  </span>
+                  <span className="block font-bold text-ink group-hover:text-accent">
+                    sponsor(<span className="text-accent">rika</span>) ↗
+                  </span>
+                  <span className="sr-only"> – {t.button}</span>
+                </a>
+              </dd>
             </div>
-          ))}
-          <div>
-            <dt className="font-mono text-[0.9em] font-bold text-accent">@example</dt>
-            <dd className="pl-6">
-              {/* The button as a little code block: a TODO comment, then the call to the function
-                  above. */}
-              <a
-                className="group mt-1 inline-block rounded-xl border border-accent/30 bg-card px-4 py-2 font-mono shadow-sm transition-colors hover:border-accent"
-                href={sponsorsUrl}
-                {...newTab}
-              >
-                <span className="block text-[0.85em] text-muted">
-                  {'// '}
-                  {t.exampleNote}
-                </span>
-                <span className="block font-bold text-ink group-hover:text-accent">
-                  sponsor(<span className="text-accent">rika</span>) ↗
-                </span>
-                <span className="sr-only"> – {t.button}</span>
-              </a>
-            </dd>
-          </div>
-        </dl>
+          </dl>
+          <p className="ml-1 font-mono" aria-hidden="true">
+            */
+          </p>
+          {/* Breaks like formatted code on a phone, one parameter to a line. */}
+          <pre className="font-mono text-[0.95em] font-bold text-ink">
+            <code>
+              <span className="text-accent">function</span> sponsor(
+              <span className="block pl-[2ch] sm:inline sm:pl-0">
+                rika<span className="text-accent">: Developer</span>
+                <span className="sm:hidden">,</span>
+              </span>
+              )<span className="text-accent">: Time</span> {'{'}
+              <span className="block pl-[2ch]">
+                <span className="text-accent">return</span> rika.keepCoding()
+              </span>
+              {'}'}
+            </code>
+          </pre>
+        </div>
       </div>
 
       {/* The unicorn with the red mane, framed like the portfolio's photo, the same size and in

@@ -92,7 +92,6 @@ export const hu: Strings = {
     label: 'Nyílt forráskód',
     labelNote: 'Általad hajtva',
     title: 'Támogasd Rikát',
-    docKind: 'function',
     exampleNote: 'TODO: futtass le, egy kattintás az egész',
     intro: [
       '2020-ban kiírattam, hogy „Hello, world!”, és azóta nem bírok leállni: appok, játékok, mentorálás, egy 35 000+ letöltéses npm-csomag, egy unikornisos VS Code-téma, meg a Rika AI Dev Kit, hogy az AI kódoló agentek is jól viselkedjenek.',
