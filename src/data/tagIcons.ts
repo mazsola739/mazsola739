@@ -38,14 +38,12 @@ import {
   siTypescript,
   siVite,
 } from 'simple-icons'
-import vscode from '../assets/tech/vscode.svg'
 
-/** What a skill pill shows before its name: a brand logo (Simple Icons, one colour), a colour
- *  logo file where Simple Icons has none, or an emoji for browser features and ideas without a
- *  logo of their own. */
+/** What a skill pill shows before its name: a brand logo in one colour (Simple Icons, or drawn
+ *  here where it has none), or an emoji for browser features and ideas without a logo of their
+ *  own. */
 export type TagIcon =
-  | { kind: 'logo'; path: string }
-  | { kind: 'image'; src: string }
+  | { kind: 'logo'; path: string; viewBox?: string }
   | { kind: 'emoji'; emoji: string }
 
 /** Only the logo's shape: the pill paints it in the timeline's colour. */
@@ -108,7 +106,12 @@ export const tagIcons: Record<string, TagIcon> = {
   'Tailwind CSS': logo(siTailwindcss),
   TypeScript: logo(siTypescript),
   Vite: logo(siVite),
-  'VS Code extension': { kind: 'image', src: vscode },
+  // Simple Icons has no VS Code logo: its outline, in one colour like the others.
+  'VS Code extension': {
+    kind: 'logo',
+    viewBox: '0 0 128 128',
+    path: 'M90.767 127.126a7.968 7.968 0 0 0 6.35-.244l26.353-12.681a8 8 0 0 0 4.53-7.209V21.009a8 8 0 0 0-4.53-7.21L97.117 1.12a7.97 7.97 0 0 0-9.093 1.548l-50.45 46.026L15.6 32.013a5.328 5.328 0 0 0-6.807.302l-7.048 6.411a5.335 5.335 0 0 0-.006 7.888L20.796 64 1.74 81.387a5.336 5.336 0 0 0 .006 7.887l7.048 6.411a5.327 5.327 0 0 0 6.807.303l21.974-16.68 50.45 46.025a7.96 7.96 0 0 0 2.743 1.793Zm5.252-92.183L57.74 64l38.28 29.058V34.943Z',
+  },
   'Web Audio': emoji('🔊'),
   'Web Workers': emoji('⚙️'),
   WebSocket: emoji('🔁'),

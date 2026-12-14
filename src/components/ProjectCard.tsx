@@ -8,7 +8,7 @@ import { GitHubIcon, GitLabIcon, GlobeIcon } from './icons.tsx'
 import { bodyText } from './text.ts'
 
 /** A pill's icon in the pill's own colours: a logo, or an emoji, which the gradient turns into
- *  a one-colour silhouette; the two colour logo files in grey. */
+ *  a one-colour silhouette. */
 function TagIconView({ icon }: { icon: TagIcon }) {
   if (icon.kind === 'emoji') {
     return (
@@ -17,16 +17,14 @@ function TagIconView({ icon }: { icon: TagIcon }) {
       </span>
     )
   }
-  if (icon.kind === 'image')
-    return <img src={icon.src} alt="" className="size-2.5 opacity-75 grayscale" />
   return (
     <svg
-      viewBox="0 0 24 24"
+      viewBox={icon.viewBox ?? '0 0 24 24'}
       aria-hidden="true"
       className="size-2.5 shrink-0"
       fill="var(--pill-icon, var(--pill-from))"
     >
-      <path d={icon.path} />
+      <path d={icon.path} fillRule="evenodd" />
     </svg>
   )
 }

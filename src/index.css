@@ -77,7 +77,7 @@
      The same in both themes, all dark enough for white numbers. */
   /* 00, where it all began: before Noob the line runs on into a sunshine yellow. */
   --color-level-0: #ffd21f;
-  --color-level-1: #e0722a;
+  --color-level-1: #e9626a;
   --color-level-2: #d6457f;
   --color-level-3: #c8215e;
   --color-level-4: #a3164c;
@@ -117,13 +117,20 @@
   --pill-from: color-mix(in oklab, var(--pill-a, var(--color-sky)), white var(--pill-ink-lift, 0%));
   --pill-to: color-mix(in oklab, var(--pill-b, var(--color-sky)), white var(--pill-ink-lift, 0%));
   background: linear-gradient(90deg, var(--pill-from), var(--pill-to));
-  /* On the light cards a colour may be no lighter than --pill-ink-max-l: on its pale band the
-     yellow turns a deep mustard and the orange deepens; the darker pinks and purples stay. */
-  --pill-icon: oklch(from var(--pill-from) min(l, var(--pill-ink-max-l, 1)) c h);
+  /* On the light cards a colour may be no lighter than --pill-ink-max-l, and takes some
+     raspberry first (--pill-ink-warm): a darkened yellow alone turns a muddy mustard, this way
+     it stays a warm terracotta. The darker pinks and wines hardly change. */
+  --ink-from: color-mix(
+    in oklab,
+    var(--pill-from),
+    var(--color-raspberry) var(--pill-ink-warm, 0%)
+  );
+  --ink-to: color-mix(in oklab, var(--pill-to), var(--color-raspberry) var(--pill-ink-warm, 0%));
+  --pill-icon: oklch(from var(--ink-from) min(l, var(--pill-ink-max-l, 1)) c h);
   background: linear-gradient(
     90deg,
-    oklch(from var(--pill-from) min(l, var(--pill-ink-max-l, 1)) c h),
-    oklch(from var(--pill-to) min(l, var(--pill-ink-max-l, 1)) c h)
+    oklch(from var(--ink-from) min(l, var(--pill-ink-max-l, 1)) c h),
+    oklch(from var(--ink-to) min(l, var(--pill-ink-max-l, 1)) c h)
   );
   background-clip: text;
   -webkit-background-clip: text;
@@ -190,7 +197,8 @@
      light theme, moonlight in the dark one (overridden below). */
   :root {
     /* How light a card skill may be on the light cards (pill-ink). */
-    --pill-ink-max-l: 0.5;
+    --pill-ink-max-l: 0.52;
+    --pill-ink-warm: 45%;
     --page-glow: radial-gradient(70rem 34rem at 30% 0, #c1e8f2, transparent 70%);
   }
 
@@ -221,6 +229,7 @@
     --pill-lift: 30%;
     --pill-ink-lift: 40%;
     --pill-ink-max-l: 1;
+    --pill-ink-warm: 0%;
     --band-tint: 12%;
     --color-mane-1: #ff5a95;
     --color-mane-2: #ff7ab0;
