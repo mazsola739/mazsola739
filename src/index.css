@@ -94,10 +94,16 @@
   --color-midnight: #2a2463;
 }
 
-/* Page width: at most 1040px, with a 1rem gutter on small screens. */
+/* Page width: at most 1040px, with a 1rem gutter on small screens. On the portfolio itself
+   (data-wide) a wider screen is filled: up to 1720px, on very wide monitors 90% of them. */
 @utility wrapper {
   width: min(100% - 2rem, 1040px);
   margin-inline: auto;
+  @media (min-width: 69rem) {
+    [data-wide] & {
+      width: min(100% - 4rem, max(1720px, 90%));
+    }
+  }
 }
 
 /* A skill pill on a card: a pale tinted fill and a thin border, both running left to right from

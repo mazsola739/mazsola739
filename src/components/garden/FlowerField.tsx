@@ -32,8 +32,6 @@ type Bloom = {
 
 type Resting = { id: number; src: string; size: number; start: Spot }
 
-/** The page column is at most 1040px wide (see the wrapper utility), with a 1rem gutter. */
-const COLUMN = 1040
 /** All butterflies are the same size. */
 const BUTTERFLY_SIZE = 40
 /** On phones (no margins) only a few butterflies, resting in the empty gaps. */
@@ -70,9 +68,11 @@ const kindNearby = (blooms: Bloom[], kind: FlowerKind, x: number, y: number) =>
     return Math.hypot(c.x - x, c.y - y) < SAME_KIND_GAP
   })
 
-const gutterOf = (width: number) => (width - Math.min(width - 32, COLUMN)) / 2
-/** Phones and small tablets: the side margins are too narrow for flowers. */
-const isNarrow = (width: number) => gutterOf(width) < 90
+/** The margin beside the page column, whose width the page decides (the wrapper utility). */
+const gutterOf = (width: number) =>
+  (width - (document.querySelector<HTMLElement>('.wrapper')?.offsetWidth ?? width)) / 2
+/** Phones, tablets and laptops filled by the page: the side margins are too narrow for flowers. */
+const isNarrow = (width: number) => gutterOf(width) < 60
 
 /** A random x (px) for something `size` wide, anywhere in the left or the right margin. */
 function marginX(random: () => number, width: number, size: number, side: 'left' | 'right') {
