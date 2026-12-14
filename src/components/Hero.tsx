@@ -11,7 +11,7 @@ export function Hero() {
     <section id="top" data-keep-clear className={businessCard.card} aria-labelledby="hero-title">
       <div>
         {/* The role in an outlined pill, the size of the header buttons, with the unicorn. */}
-        <p className="mx-auto flex w-fit items-center gap-2 rounded-full border border-accent/40 bg-label py-1 pr-3 pl-1.5 text-[0.7rem] font-bold tracking-wider whitespace-nowrap text-accent uppercase min-[400px]:pr-4 min-[400px]:text-xs sm:text-sm sm:tracking-widest md:mx-0">
+        <p className={businessCard.pill}>
           <img className="size-7 object-contain" src={unicorn} alt="" width={28} height={28} />
           <span>
             {t.profile.role}
@@ -22,7 +22,7 @@ export function Hero() {
         </p>
         <h1
           id="hero-title"
-          className="mx-auto mt-4 mb-1 w-fit text-mane text-[clamp(2.5rem,7vw,4.75rem)] leading-[1.1] font-bold tracking-tight md:mx-0"
+          className="mx-auto mt-4 mb-1 w-fit text-mane text-[clamp(2.5rem,7vw,4.25rem)] leading-[1.1] font-bold tracking-tight md:mx-0"
         >
           {t.profile.name}
         </h1>

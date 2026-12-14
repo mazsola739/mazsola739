@@ -77,8 +77,7 @@ export type Strings = {
       todo: string
       coffee: string
       support: string
-      /** The comment above the support call, one string a line. */
-      you: string[]
+      you: string
       result: string
       run: string
     }
@@ -204,7 +203,7 @@ export const en: Strings = {
       todo: 'cat off the keyboard',
       coffee: 'coffee',
       support: 'yourSupport',
-      you: ['A little help goes a long way:', 'it keeps my code free for all.'],
+      you: 'Your support keeps it free 💙',
       result: 'happy Rika 💙',
       run: 'Run it',
     },
