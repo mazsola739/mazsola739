@@ -4,18 +4,20 @@ import { profile } from '../data/profile.ts'
 import { useStrings } from '../i18n/language.tsx'
 
 /**
- * On phones everything is centred, with my photo on top; from md up the text is on the left
- * and the photo on the right. The CV, my links and the contact button are in the header.
+ * My business card, in the colours of the header's buttons. On phones everything is centred, with
+ * my photo on top; from md up the text is on the left and the photo on the right, on a card shaped
+ * like a real one (9 × 5). The CV, my links and the contact button are in the header.
  */
 export function Hero() {
   const t = useStrings()
   return (
     <section
       id="top"
-      className="wrapper grid place-items-center gap-x-10 pt-6 text-center md:grid-cols-[1fr_auto] md:justify-items-stretch md:pt-[clamp(1.5rem,4vw,2.5rem)] md:text-left"
+      data-keep-clear
+      className="wrapper mt-4 grid place-items-center gap-x-10 rounded-[1.25rem] border border-line bg-button px-5 py-6 text-center shadow-lg shadow-ink/10 md:mt-7 md:aspect-9/5 md:max-w-225 md:grid-cols-[1fr_auto] md:content-center md:justify-items-stretch md:px-14 md:py-8 md:text-left"
       aria-labelledby="hero-title"
     >
-      <div className="pb-6 md:pb-[clamp(1.5rem,4vw,2.5rem)]">
+      <div>
         {/* The role in an outlined pill, the size of the header buttons, with the unicorn. */}
         <p className="mx-auto flex w-fit items-center gap-2 rounded-full border border-accent/40 bg-label py-1 pr-3 pl-1.5 text-[0.7rem] font-bold tracking-wider whitespace-nowrap text-accent uppercase min-[400px]:pr-4 min-[400px]:text-xs sm:text-sm sm:tracking-widest md:mx-0">
           <img className="size-7 object-contain" src={unicorn} alt="" width={28} height={28} />
@@ -45,7 +47,7 @@ export function Hero() {
           ))}
         </ol>
         {/* Left-aligned under the list's text, like a dictionary entry. */}
-        <p className="mx-auto mt-2.5 max-w-150 pl-6 text-left text-[0.95rem] text-muted md:mx-0">
+        <p className="mx-auto mt-2.5 mb-0 max-w-150 pl-6 text-left text-[0.95rem] text-muted md:mx-0">
           <em className="font-serif">{t.hero.seeAlso}</em>{' '}
           {/* The unicorn is the sponsor page's mascot: the dictionary's cross-reference leads there. */}
           <a
