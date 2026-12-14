@@ -82,7 +82,7 @@ function SponsorButton() {
  * The page's hero: the label pill, the title in the sunset's colours, then the intro as the doc
  * comment of a TypeScript function (TSDoc), the way the portfolio's intro is a dictionary entry:
  * the typed signature and what kind of word it is, the parameter (me), what it returns (time) and
- * an example (the button).
+ * an example (a line of code that is the link).
  */
 function Intro() {
   const t = useStrings().support
@@ -131,8 +131,22 @@ function Intro() {
           ))}
           <div>
             <dt className="font-mono text-[0.9em] font-bold text-accent">@example</dt>
-            <dd className="mt-2 flex justify-center pl-6 md:justify-start">
-              <SponsorButton />
+            <dd className="pl-6">
+              {/* The button as a line of code that calls the function above. */}
+              <a
+                className="group inline-block py-1 font-mono font-bold text-ink"
+                href={sponsorsUrl}
+                {...newTab}
+              >
+                <span className="underline decoration-accent decoration-2 underline-offset-4 group-hover:text-accent">
+                  <span className="text-accent">await</span> sponsor(rika)
+                </span>{' '}
+                <span className="block font-normal text-muted sm:inline">
+                  {'// '}
+                  {t.exampleNote} ↗
+                </span>
+                <span className="sr-only"> – {t.button}</span>
+              </a>
             </dd>
           </div>
         </dl>
