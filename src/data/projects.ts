@@ -54,6 +54,8 @@ export type Project = {
   gitlab?: string
   /** Screenshot: put it in src/assets/projects/ and import it here. */
   image?: string
+  /** Which part of the screenshot stays in the card's wide frame (CSS object-position); the top by default. */
+  imageFocus?: string
   /**
    * Still being built: the card gets an "Under construction" label beside its title and goes to
    * the end of its level. Its links open as usual.
@@ -253,6 +255,7 @@ export const projects: Project[] = [
     live: 'https://mazsola739.github.io/rika-nextjs-blog/',
     repo: 'https://github.com/mazsola739/rika-nextjs-blog',
     image: nextjsBlog,
+    imageFocus: 'center',
   },
   {
     title: 'Maze Escape Solver',
@@ -266,6 +269,7 @@ export const projects: Project[] = [
     live: 'https://mazsola739.github.io/rika-hacka/',
     repo: 'https://github.com/mazsola739/rika-hacka',
     image: mazeEscapeSolver,
+    imageFocus: 'center',
   },
   {
     title: 'Rikaflix',
@@ -402,6 +406,7 @@ export const projects: Project[] = [
     live: 'https://mazsola739.github.io/no-pressure/',
     repo: 'https://github.com/mazsola739/no-pressure',
     image: noPressure,
+    imageFocus: 'center',
     underConstruction: true,
   },
   {

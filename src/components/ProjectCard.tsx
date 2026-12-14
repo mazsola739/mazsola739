@@ -109,25 +109,30 @@ export function ProjectCard({ project }: { project: Project }) {
     // On phones the cards sit in a swipeable row (see Projects): fixed width, snapping into place.
     <div className="relative flex w-[min(85%,22rem)] shrink-0 snap-start md:w-auto">
       <article className="relative flex flex-1 cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-card transition-[scale,border-color,box-shadow] duration-200 hover:border-accent/60 hover:shadow-lg hover:shadow-ink/10 active:scale-[0.98] motion-reduce:transition-none">
-        {/* The screenshot, with the links on its bottom right corner: they stay at hand
-            without a row of their own. A card without a screenshot keeps them above the title. */}
+        {/* The screenshot, wide and flat, with the years on its top right corner and the links on
+            its bottom right corner: they stay at hand without a row of their own. A card without a
+            screenshot keeps both above the title. */}
         {project.image && (
           <div className="relative overflow-hidden border-b border-line">
             <img
-              className="aspect-16/10 w-full object-cover object-top"
+              className="aspect-2/1 w-full object-cover object-top"
+              style={project.imageFocus ? { objectPosition: project.imageFocus } : undefined}
               src={project.image}
               alt={t.screenshot(project.title)}
               loading="lazy"
             />
+            <p className="absolute top-3 right-3 rounded-full bg-white/85 px-2.5 py-0.5 text-xs font-bold text-[#2a2463] shadow-md backdrop-blur-sm">
+              {project.year}
+            </p>
             {links && <p className="absolute right-3 bottom-3 flex gap-2">{links}</p>}
           </div>
         )}
         <div className="flex flex-1 flex-col gap-2.5 p-4 sm:p-5">
           {!project.image && links && <p className="flex justify-end gap-2">{links}</p>}
-          {/* The years in small letters over the title; beside the title, as small pills, the
-              little joke and whether it is under construction. */}
+          {/* Beside the title, as small pills, the little joke and whether it is under
+              construction. Without a screenshot the years sit over the title in small letters. */}
           <div>
-            <p className="text-xs font-semibold text-muted">{project.year}</p>
+            {!project.image && <p className="text-xs font-semibold text-muted">{project.year}</p>}
             <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
               <h4 className="text-lg leading-tight font-bold tracking-tight">{project.title}</h4>
               {/* The joke in the card's own timeline colour, like its link buttons. */}
@@ -150,7 +155,7 @@ export function ProjectCard({ project }: { project: Project }) {
             <ul
               ref={skills}
               data-band
-              className="-mx-4 mt-auto -mb-4 flex flex-wrap place-content-center gap-y-1 px-4 py-3.5 card-band sm:-mx-5 sm:-mb-5 sm:px-5"
+              className="-mx-4 mt-auto -mb-4 flex flex-wrap place-content-center px-4 py-2 card-band sm:-mx-5 sm:-mb-5 sm:px-5"
               aria-label={t.technologies}
             >
               {project.tags.map((tag) => (
