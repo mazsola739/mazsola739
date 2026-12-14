@@ -36,9 +36,9 @@ export const tiersHu: Record<string, { name: string; tagline: string; rewards: s
       'Helyed az Arany támogatók falán',
     ],
   },
-  '7-once': {
-    name: 'Kis mazsola',
-    tagline: 'Apró és édes. Kira köszöni.',
+  '5-once': {
+    name: 'High Five',
+    tagline: 'Luna pacsira emeli a mancsát. Ne hagyd lógva!',
     rewards: ['A neved a támogatók listáján'],
   },
   '27-once': {
@@ -48,7 +48,7 @@ export const tiersHu: Record<string, { name: string; tagline: string; rewards: s
   },
   '39-once': {
     name: 'Mazsola',
-    tagline: 'Luna, a legbolyhosabb cicám, köszönetet dorombol.',
+    tagline: 'Apró és édes. Kira köszönetet dorombol.',
     rewards: ['A neved egy általad választott Noob projektben'],
   },
   '42-once': {
