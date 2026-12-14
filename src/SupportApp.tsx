@@ -2,6 +2,7 @@ import { type CSSProperties, type KeyboardEvent, useId, useRef, useState } from 
 import purpleUnicorn from './assets/purple-unicorn.webp'
 import redUnicorn from './assets/red-unicorn.webp'
 import roleUnicorn from './assets/unicorn.webp'
+import { businessCard } from './components/businessCard.ts'
 import { button } from './components/button.ts'
 import { Footer } from './components/Footer.tsx'
 import { FlowerField } from './components/garden/FlowerField.tsx'
@@ -102,19 +103,15 @@ function Await({ name }: { name: string }) {
 }
 
 /**
- * The page's hero: the label pill, the title in the sunset's colours, then the introduction as a
+ * The page's hero, on the same business card as the portfolio's: the label pill, the title in the sunset's colours, then the introduction as a
  * little JavaScript function and the button that runs it, which is the way to sponsor. Kept as
  * short as the portfolio's dictionary entry, so the two pages' heroes are the same height.
  */
 function Intro() {
   const t = useStrings().support
   return (
-    <section
-      id="top"
-      className="wrapper grid place-items-center gap-x-10 pt-6 text-center md:grid-cols-[1fr_auto] md:justify-items-stretch md:pt-[clamp(1.5rem,4vw,2.5rem)] md:text-left"
-      aria-labelledby="support-title"
-    >
-      <div className="pb-6 md:pb-[clamp(1.5rem,4vw,2.5rem)]">
+    <section id="top" data-keep-clear className={businessCard.card} aria-labelledby="support-title">
+      <div>
         <p className="mx-auto flex w-fit items-center gap-2 rounded-full border border-accent/40 bg-label py-1 pr-3 pl-1.5 text-[0.7rem] font-bold tracking-wider whitespace-nowrap text-accent uppercase min-[400px]:pr-4 min-[400px]:text-xs sm:text-sm sm:tracking-widest md:mx-0">
           <img className="size-7 object-contain" src={roleUnicorn} alt="" width={28} height={28} />
           <span>
@@ -129,7 +126,7 @@ function Intro() {
           {t.title}
         </h1>
         {/* Each child is one line; a long line wraps under its own indent. */}
-        <pre className="mx-auto mt-2 w-fit max-w-full text-left font-['Cascadia_Code',ui-monospace,monospace] text-[clamp(0.75rem,3.5vw,1.05rem)] leading-[1.6] whitespace-pre-wrap text-ink md:mx-0">
+        <pre className="mx-auto mt-2 w-fit max-w-full text-left font-['Cascadia_Code',ui-monospace,monospace] text-[clamp(0.68rem,3.1vw,1.05rem)] leading-[1.6] whitespace-pre-wrap text-ink md:mx-0">
           <code className="font-[inherit]">
             <span className="block">
               <span className={code.keyword}>async function</span>{' '}
@@ -169,14 +166,8 @@ function Intro() {
 
       {/* The unicorn with the red mane, framed like the portfolio's photo, the same size and in
           the same place, so switching pages does not jump. */}
-      <div className="order-first mb-6 rounded-full bg-mane p-1 shadow-xl shadow-ink/15 md:order-none md:mt-22 md:mb-0 md:self-start">
-        <img
-          className="block aspect-square w-34 rounded-full object-cover sm:w-40 md:w-[clamp(10rem,19vw,14rem)]"
-          src={redUnicorn}
-          alt=""
-          width={256}
-          height={256}
-        />
+      <div className={businessCard.photoFrame}>
+        <img className={businessCard.photo} src={redUnicorn} alt="" width={256} height={256} />
       </div>
     </section>
   )
