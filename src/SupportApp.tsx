@@ -1,11 +1,4 @@
-import {
-  type CSSProperties,
-  type KeyboardEvent,
-  type ReactNode,
-  useId,
-  useRef,
-  useState,
-} from 'react'
+import { type KeyboardEvent, type ReactNode, useId, useRef, useState } from 'react'
 import purpleUnicorn from './assets/purple-unicorn.webp'
 import redUnicorn from './assets/red-unicorn.webp'
 import roleUnicorn from './assets/unicorn.webp'
@@ -17,7 +10,7 @@ import { Header } from './components/Header.tsx'
 import { Section } from './components/Section.tsx'
 import { bodyText } from './components/text.ts'
 import { levelsHu } from './data/projects.hu.ts'
-import { levels, projects } from './data/projects.ts'
+import { type Level, levels, projects } from './data/projects.ts'
 import { tiersHu } from './data/sponsors.hu.ts'
 import {
   goldenSponsors,
@@ -239,11 +232,14 @@ function Badge({ tier, className }: { tier: Tier; className: string }) {
 }
 
 /**
- * Cards side by side, like subscription plans: on phones and tablets a row to swipe, from lg they
- * share the width.
+ * Cards side by side, like subscription plans, always in one row: where there is room they share
+ * the width, where there is not, the row swipes.
  */
 const planRow =
-  '-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pt-1 pb-5 lg:mx-0 lg:flex-wrap lg:justify-center lg:overflow-visible lg:px-0'
+  '-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pt-1 pb-5 lg:mx-0 lg:scroll-px-0 lg:px-0'
+
+/** A card of that row. */
+const planCard = 'w-60 shrink-0 snap-start lg:w-auto lg:min-w-40 lg:flex-1 lg:shrink'
 
 /** One row of the tier cards: the perk it stands for, and what a tier's card says in it. */
 type PerkRow = { key: string; has: boolean; label: string }
@@ -283,7 +279,7 @@ function TierPlan({ tier: data, rows }: { tier: Tier; rows: PerkRow[] }) {
   const level = data.rarity
   return (
     <li
-      className={`flex w-60 shrink-0 snap-start flex-col items-center gap-2 rounded-3xl px-3 py-5 text-center shadow-lg shadow-ink/10 lg:w-[calc(20%-0.6rem)] ${rarityCard[level]}`}
+      className={`flex flex-col items-center gap-2 rounded-3xl px-3 py-5 text-center shadow-lg shadow-ink/10 ${planCard} ${rarityCard[level]}`}
     >
       <Badge tier={data} className="size-24 border shadow-md shadow-ink/20" />
       <p className={`mt-1 text-xs font-bold tracking-widest uppercase ${rarityText[level]}`}>
@@ -291,7 +287,7 @@ function TierPlan({ tier: data, rows }: { tier: Tier; rows: PerkRow[] }) {
         {isGolden(data) && ' · VIP'}
       </p>
       <h4 className="text-xl leading-tight font-bold tracking-tight">{tier.name}</h4>
-      <p className="flex items-baseline gap-1.5">
+      <p className="flex flex-wrap items-baseline justify-center gap-x-1.5">
         <span className="text-4xl font-extrabold tracking-tight text-accent tabular-nums">
           ${tier.amount}
         </span>
@@ -557,10 +553,17 @@ function SponsorsList() {
   )
 }
 
+/** Each level's look on this page: a tier colour for its card, and its numbered pill. */
+const levelLook: Record<Level['id'], { rarity: Rarity; pill: string }> = {
+  1: { rarity: 'uncommon', pill: 'bg-emerald-600 text-white' },
+  2: { rarity: 'rare', pill: 'bg-sky-600 text-white' },
+  3: { rarity: 'epic', pill: 'bg-violet-600 text-white' },
+  4: { rarity: 'legendary', pill: 'bg-gold text-slate-900' },
+}
+
 /**
  * Which project belongs to which level, for the rewards: one card a level, like the plans above,
- * in the portfolio's order and colours, Raisin first, the newest project first. Every project
- * opens live (or its code).
+ * from Noob to Raisin, the newest project first. Every project opens live (or its code).
  */
 function ProjectLevels() {
   const t = useStrings()
@@ -568,20 +571,22 @@ function ProjectLevels() {
   return (
     <Section id="levels" title={t.support.levelsTitle} subtitle={t.support.levelsSubtitle}>
       <ol className={planRow}>
-        {[...levels].reverse().map((level) => {
+        {levels.map((level) => {
           const text = language === 'hu' ? { ...level, ...levelsHu[level.id] } : level
           const inLevel = projects.filter((project) => project.level === level.id).reverse()
           const mine = [
             ...inLevel.filter((project) => !project.underConstruction),
             ...inLevel.filter((project) => project.underConstruction),
           ]
+          const look = levelLook[level.id]
           return (
             <li
               key={level.id}
-              className="flex w-60 shrink-0 snap-start flex-col items-center rounded-3xl bg-[linear-gradient(180deg,color-mix(in_oklab,var(--level)_42%,var(--color-card)),var(--color-card)_70%)] px-3 py-5 text-center shadow-lg shadow-ink/10 lg:w-[calc(25%-0.5625rem)]"
-              style={{ '--level': `var(--color-level-${level.id})` } as CSSProperties}
+              className={`flex flex-col items-center rounded-3xl px-3 py-5 text-center shadow-lg shadow-ink/10 ${planCard} ${rarityCard[look.rarity]}`}
             >
-              <span className="inline-block w-12 rounded-full bg-(--level) py-1 font-semibold text-white tabular-nums">
+              <span
+                className={`inline-block w-12 rounded-full py-1 font-semibold tabular-nums ${look.pill}`}
+              >
                 {String(level.id).padStart(2, '0')}
               </span>
               <h4 className="mt-2 text-2xl font-bold tracking-tight">{text.title}</h4>
@@ -593,7 +598,7 @@ function ProjectLevels() {
                     <>
                       <span
                         aria-hidden="true"
-                        className="grid size-10 shrink-0 place-items-center rounded-full border border-(--level) bg-card text-xl"
+                        className={`grid size-10 shrink-0 place-items-center rounded-full border bg-card text-xl ${rarityRing[look.rarity]}`}
                       >
                         {project.logo ?? '✦'}
                       </span>
