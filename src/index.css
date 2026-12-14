@@ -1,4 +1,11 @@
 @import "tailwindcss";
+/* Cascadia Code, for the code on the support page: served by the site itself. */
+@import "@fontsource/cascadia-code/latin-400.css";
+@import "@fontsource/cascadia-code/latin-400-italic.css";
+@import "@fontsource/cascadia-code/latin-700.css";
+@import "@fontsource/cascadia-code/latin-ext-400.css";
+@import "@fontsource/cascadia-code/latin-ext-400-italic.css";
+@import "@fontsource/cascadia-code/latin-ext-700.css";
 
 /*
  * Colors from the "You are sweet." unicorn card: turquoise sky, a rainbow mane

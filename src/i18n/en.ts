@@ -72,8 +72,16 @@ export type Strings = {
     labelNote: string
     title: string
     /** What kind of word the intro's signature is, like the portfolio's "noun". */
-    exampleNote: string
-    intro: string[]
+    /** The introduction, written as a function: comments, calls, what it returns, its button. */
+    code: {
+      story: string[]
+      todos: string[]
+      coffee: string
+      support: string
+      you: string
+      result: string
+      run: string
+    }
     button: string
     customAmount: string
     /** Above the tiers: the sponsors list comes with every tier, the cards list the extras. */
@@ -177,11 +185,15 @@ export const en: Strings = {
     label: 'Open source',
     labelNote: 'Powered by you',
     title: `Sponsor ${profile.nickname}`,
-    exampleNote: 'TODO: run me, it takes one click',
-    intro: [
-      'I printed my first “Hello, world!” in 2020 and haven’t stopped since: apps, games, mentoring, an npm package with 35,000+ downloads, a unicorn of a VS Code theme, and Rika AI Dev Kit, so that AI coding agents behave themselves.',
-      'Time: so the old projects don’t gather dust and the new ones get finished, free for everyone. Cat supervision included. Don’t panic. 💙',
-    ],
+    code: {
+      story: ['2020: “Hello, world!”', 'Haven’t stopped since.'],
+      todos: ['finish the old apps', 'don’t invent 12 new ones', 'cat off the keyboard'],
+      coffee: 'coffee',
+      support: 'yourSupport',
+      you: '👈 that’s you',
+      result: 'happy Rika 💙',
+      run: 'Run it',
+    },
     button: 'Sponsor on GitHub',
     customAmount: 'Any amount works: GitHub also lets you pick your own.',
     everyTier: 'Every tier puts your name on the sponsors list.',

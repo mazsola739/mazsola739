@@ -78,18 +78,36 @@ function SponsorButton() {
   )
 }
 
+/** The colours of the code in the intro, like an editor's, readable in both themes. */
+const code = {
+  keyword: 'text-accent',
+  call: 'text-[color-mix(in_oklab,var(--color-sky-500)_60%,var(--color-ink))]',
+  text: 'text-[color-mix(in_oklab,var(--color-gold)_50%,var(--color-ink))]',
+  comment: 'text-muted italic',
+}
+
+/** A comment line of the intro's code. */
+function Comment({ children }: { children: string }) {
+  return <span className={code.comment}>{`// ${children}`}</span>
+}
+
+/** An awaited call, as a line of the intro's code. */
+function Await({ name }: { name: string }) {
+  return (
+    <>
+      <span className={code.keyword}>await</span> <span className={code.call}>{name}</span>
+      {'();'}
+    </>
+  )
+}
+
 /**
- * The page's hero: the label pill, the title in the sunset's colours, then the intro as the doc
- * comment of a TypeScript function (TSDoc), the way the portfolio's intro is a dictionary entry:
- * the typed signature of the function, the parameter (me), what it returns (time) and
- * an example (a line of code that is the link).
+ * The page's hero: the label pill, the title in the sunset's colours, then the introduction as a
+ * little JavaScript function (my story and my to-do list in its comments) and the button that
+ * runs it, which is the way to sponsor.
  */
 function Intro() {
   const t = useStrings().support
-  const tags = [
-    { tag: '@param', name: 'rika', text: t.intro[0] },
-    { tag: '@returns', name: '', text: t.intro[1] },
-  ]
   return (
     <section
       id="top"
@@ -110,48 +128,54 @@ function Intro() {
         >
           {t.title}
         </h1>
-        {/* The signature in an editor's colours, without bold, so it reads as code and not as
-            something to click. */}
-        <p className="mb-3 font-mono text-[clamp(0.75rem,3.6vw,1.05rem)] text-muted">
-          <code>
-            <span className="text-accent">function</span>{' '}
-            <span className="text-ink">sponsor(rika</span>:{' '}
-            <span className="text-accent">Developer</span>
-            <span className="text-ink">)</span>: <span className="text-accent">Time</span>
-          </code>
-        </p>
-        <dl className="mx-auto max-w-150 space-y-2 text-left text-[clamp(1rem,2vw,1.15rem)] leading-snug text-pretty text-muted md:mx-0">
-          {tags.map(({ tag, name, text }) => (
-            <div key={tag}>
-              <dt className="font-mono text-[0.9em]">
-                <span className="font-bold text-accent">{tag}</span>{' '}
-                <span className="text-ink">{name}</span>
-              </dt>
-              <dd className="pl-6">{text}</dd>
-            </div>
-          ))}
-          <div>
-            <dt className="font-mono text-[0.9em] font-bold text-accent">@example</dt>
-            <dd className="pl-6">
-              {/* The button as plain code: a TODO comment, then the call to the function above. */}
-              <a
-                className="group inline-block py-1 font-mono text-[0.9em]"
-                href={sponsorsUrl}
-                {...newTab}
-              >
-                <span className="block text-muted">
-                  {'// '}
-                  {t.exampleNote}
+        {/* Each child is one line; a long line wraps under its own indent. */}
+        <pre className="mx-auto mt-3 w-fit max-w-full text-left font-['Cascadia_Code',ui-monospace,monospace] text-[clamp(0.75rem,3.5vw,1.05rem)] leading-[1.75] whitespace-pre-wrap text-ink md:mx-0">
+          <code className="font-[inherit]">
+            <span className="block">
+              <span className={code.keyword}>async function</span>{' '}
+              <span className={code.call}>sponsorRika</span>() {'{'}
+            </span>
+            <span className="block pl-[2ch]">
+              {t.code.story.map((line) => (
+                <span key={line} className="block">
+                  <Comment>{line}</Comment>
                 </span>
-                <span className="text-ink underline decoration-accent decoration-2 underline-offset-4 group-hover:text-accent">
-                  sponsor(rika)
-                </span>{' '}
-                <span className="text-muted">↗</span>
-                <span className="sr-only"> – {t.button}</span>
-              </a>
-            </dd>
-          </div>
-        </dl>
+              ))}
+              <br />
+              {t.code.todos.map((todo) => (
+                <span key={todo} className="block">
+                  <span className={code.comment}>
+                    {'// '}
+                    <strong className={`not-italic ${code.text}`}>TODO:</strong> {todo}
+                  </span>
+                </span>
+              ))}
+              <br />
+              <span className="block">
+                <Await name={t.code.coffee} />
+              </span>
+              <span className="block">
+                <Await name={t.code.support} /> <Comment>{t.code.you}</Comment>
+              </span>
+              <br />
+              <span className="block">
+                <span className={code.keyword}>return</span>{' '}
+                <span className={code.text}>'{t.code.result}'</span>
+                {';'}
+              </span>
+            </span>
+            <span className="block">{'}'}</span>
+          </code>
+        </pre>
+        <a
+          className={`${button.primary} mt-5 px-5 py-2.5 text-base`}
+          href={sponsorsUrl}
+          {...newTab}
+        >
+          <span aria-hidden="true">{'▶\uFE0E'}</span>
+          {t.code.run}
+          <span className="sr-only"> – {t.button}</span>
+        </a>
       </div>
 
       {/* The unicorn with the red mane, framed like the portfolio's photo, the same size and in
