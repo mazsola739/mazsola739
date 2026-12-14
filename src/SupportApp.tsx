@@ -129,29 +129,29 @@ function Intro() {
           {t.title}
         </h1>
         {/* Each child is one line; a long line wraps under its own indent. */}
-        <pre className="mx-auto mt-2 w-fit max-w-full text-left font-['Cascadia_Code',ui-monospace,monospace] text-[clamp(0.68rem,3.1vw,1.05rem)] leading-[1.6] whitespace-pre-wrap text-ink md:mx-0">
+        <pre className="mx-auto mt-3 w-fit max-w-full text-left font-['Cascadia_Code',ui-monospace,monospace] text-[clamp(0.75rem,3.5vw,1.05rem)] leading-[1.75] whitespace-pre-wrap text-ink md:mx-0">
           <code className="font-[inherit]">
+            <span className="mb-2 block">
+              <span className={code.comment}>
+                {'// '}
+                <strong className={`not-italic ${code.text}`}>TODO:</strong> {t.code.todo}
+              </span>
+            </span>
             <span className="block">
               <span className={code.keyword}>async function</span>{' '}
               <span className={code.call}>sponsorRika</span>() {'{'}
             </span>
-            <span className="block pl-[2ch]">
-              <span className="block">
-                <Comment>{t.code.story}</Comment>
-              </span>
-              <span className="block">
-                <span className={code.comment}>
-                  {'// '}
-                  <strong className={`not-italic ${code.text}`}>TODO:</strong> {t.code.todo}
-                </span>
-              </span>
+            <span className="block pl-[4ch]">
               <span className="block">
                 <Await name={t.code.coffee} />
               </span>
-              <span className="block">
-                <Await name={t.code.support} /> <Comment>{t.code.you}</Comment>
+              <span className="mt-2 block">
+                <Comment>{t.code.you}</Comment>
               </span>
               <span className="block">
+                <Await name={t.code.support} />
+              </span>
+              <span className="mt-2 block">
                 <span className={code.keyword}>return</span>{' '}
                 <span className={code.text}>'{t.code.result}'</span>
                 {';'}
@@ -493,60 +493,65 @@ function GoldenWall() {
   )
 }
 
-/** A name on the sponsors list: the mark of the tier in a circle, the name, and under it a note. */
-function SponsorTile({ mark, name, note }: { mark?: string; name: string; note?: string }) {
+/** The names of one tier under its badge and its name. */
+function SponsorGroup({ tier, names }: { tier: Tier; names: { name: string; href?: string }[] }) {
+  const local = useLocalTier(tier)
   return (
-    <span className="flex h-full flex-col items-center gap-1 rounded-3xl bg-card px-3 py-4 text-center shadow-md shadow-ink/10">
-      <span
-        aria-hidden="true"
-        className="grid size-14 place-items-center rounded-full bg-ink/12 text-3xl"
-      >
-        {mark ?? '✦'}
-      </span>
-      <span className="font-bold">{name}</span>
-      {note && <span className="text-xs text-muted">{note}</span>}
-    </span>
+    <li className="flex w-36 flex-col items-center gap-1.5 text-center">
+      <img
+        className={`size-20 rounded-full border ${rarityRing[tier.rarity]}`}
+        src={badge(tier)}
+        alt=""
+        width={80}
+        height={80}
+        loading="lazy"
+      />
+      <h4 className={`font-bold ${rarityText[tier.rarity]}`}>{local.name}</h4>
+      <ul className="grid gap-0.5">
+        {names.map(({ name, href }) => (
+          <li key={href ?? name}>
+            {href ? (
+              <a className="transition-colors hover:text-accent" href={href} {...newTab}>
+                {name}
+              </a>
+            ) : (
+              name
+            )}
+          </li>
+        ))}
+      </ul>
+    </li>
   )
 }
 
-/** The sponsors in a grid of tiles. */
-const sponsorGrid = 'grid grid-cols-2 gap-3 sm:grid-cols-4'
-
-/** Everyone who has ever sponsored me, with the mark of their tier; until the first, a sample. */
+/**
+ * Everyone who has ever sponsored me, grouped by tier: only the tiers with a name show. Until the
+ * first sponsor, a sample with my cats.
+ */
 function SponsorsList() {
   const t = useStrings().support
+  const sample = sponsors.length === 0
+  const listed: { name: string; href?: string; tier?: string }[] = sample
+    ? sampleSponsors
+    : sponsors
   return (
     <Section id="sponsors" title={t.sponsorsTitle} subtitle={t.sponsorsSubtitle}>
-      {sponsors.length > 0 ? (
-        <ul className={sponsorGrid}>
-          {sponsors.map((sponsor) => (
-            <li key={sponsor.href}>
-              <a
-                className="block h-full transition-[translate] hover:-translate-y-1 hover:text-accent motion-reduce:transition-none"
-                href={sponsor.href}
-                {...newTab}
-              >
-                <SponsorTile mark={sponsor.mark} name={sponsor.name} />
-              </a>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="grid gap-4">
-          {/* How the list looks with names on it: my cats, each with the mark of a tier. */}
-          <p className="text-[0.65rem] font-bold tracking-widest text-muted uppercase">
+      <div className="grid gap-5">
+        {sample && (
+          <p className="text-center text-[0.65rem] font-bold tracking-widest text-muted uppercase">
             {t.goldenSample}
           </p>
-          <ul className={sponsorGrid}>
-            {sampleSponsors.map((sponsor) => (
-              <li key={sponsor.name}>
-                <SponsorTile mark={sponsor.mark} name={sponsor.name} note={sponsor.tier} />
-              </li>
-            ))}
-          </ul>
-          <p className={`text-center ${bodyText}`}>{t.sponsorsEmpty}</p>
-        </div>
-      )}
+        )}
+        <ul className="flex flex-wrap justify-center gap-x-4 gap-y-8">
+          {tiers.map((tier) => {
+            const names = listed.filter((sponsor) => sponsor.tier === tierKey(tier))
+            return (
+              names.length > 0 && <SponsorGroup key={tierKey(tier)} tier={tier} names={names} />
+            )
+          })}
+        </ul>
+        {sample && <p className={`text-center ${bodyText}`}>{t.sponsorsEmpty}</p>}
+      </div>
     </Section>
   )
 }

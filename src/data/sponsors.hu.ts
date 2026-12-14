@@ -3,7 +3,7 @@ export const tiersHu: Record<string, { name: string; tagline: string; rewards: s
   '3-monthly': {
     name: 'Gumikacsa',
     tagline: 'Háp. Én elmagyarázom a kódom, te bólogatsz.',
-    rewards: ['Egy kiskacsa a neved mellett a támogatói listán'],
+    rewards: ['A neved a támogatók listáján'],
   },
   '7-monthly': {
     name: 'Szerencsehetes',
@@ -44,7 +44,7 @@ export const tiersHu: Record<string, { name: string; tagline: string; rewards: s
   '27-once': {
     name: 'Bogár a 27. sorban',
     tagline: 'Ez nem bug, hanem feature.',
-    rewards: ['A neved a támogatók listáján, egy katicával'],
+    rewards: ['A neved a támogatók listáján'],
   },
   '39-once': {
     name: 'Mazsola',

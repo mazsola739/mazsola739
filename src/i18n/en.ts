@@ -74,7 +74,6 @@ export type Strings = {
     /** What kind of word the intro's signature is, like the portfolio's "noun". */
     /** The introduction, written as a function: comments, calls, what it returns, its button. */
     code: {
-      story: string
       todo: string
       coffee: string
       support: string
@@ -186,7 +185,6 @@ export const en: Strings = {
     labelNote: 'Powered by you',
     title: `Sponsor ${profile.nickname}`,
     code: {
-      story: '2020: “Hello, world!” No stopping.',
       todo: 'cat off the keyboard',
       coffee: 'coffee',
       support: 'yourSupport',

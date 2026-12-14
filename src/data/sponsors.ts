@@ -45,7 +45,7 @@ export const tiers: Tier[] = [
     tierId: 693928,
     emoji: '🦆',
     tagline: 'Quack. I explain my code, you nod along.',
-    rewards: ['Your name on the sponsors list, with a little duck'],
+    rewards: ['Your name on the sponsors list'],
   },
   {
     amount: 7,
@@ -109,7 +109,7 @@ export const tiers: Tier[] = [
     tierId: 694575,
     emoji: '🐛',
     tagline: "It's not a bug, it's a feature.",
-    rewards: ['Your name on the sponsors list, with a ladybug'],
+    rewards: ['Your name on the sponsors list'],
   },
   {
     amount: 39,
@@ -167,10 +167,11 @@ export const tiers: Tier[] = [
 ]
 
 /**
- * A sponsor: a name, where it links to, a logo if they sent one, and on the lists the mark of
- * their tier (a duck, a ladybug). A Golden sponsor picks their own title for the wall.
+ * A sponsor: a name, where it links to, a logo if they sent one, and for the sponsors list their
+ * tier's key (tierKey: "3-monthly"), which puts them in that tier's group. A Golden sponsor picks
+ * their own title for the wall.
  */
-export type Sponsor = { name: string; href: string; logo?: string; mark?: string; title?: string }
+export type Sponsor = { name: string; href: string; logo?: string; tier?: string; title?: string }
 
 /**
  * The Golden Unicorns, on the wall of the support page. Empty for now: the wall says the spot is
@@ -185,14 +186,14 @@ export const goldenSponsors: Sponsor[] = []
 export const sponsors: Sponsor[] = []
 
 /**
- * How the list looks with names on it, until the first sponsor: my cats, each with the mark of a
- * tier. Not links, and gone from the page once the list has a real name.
+ * How the list looks with names on it, until the first sponsor: my cats, each in a tier's group.
+ * Not links, and gone from the page once the list has a real name.
  */
 export const sampleSponsors = [
-  { name: 'Natasa', mark: '🦆', tier: 'Rubber Duck' },
-  { name: 'Sura', mark: '🐞', tier: 'Bug in Line 27' },
-  { name: 'Kira', mark: '🧶', tier: 'Raisin' },
-  { name: 'Luna', mark: '🐾', tier: 'High Five' },
+  { name: 'Natasa', tier: '3-monthly' },
+  { name: 'Sura', tier: '27-once' },
+  { name: 'Kira', tier: '39-once' },
+  { name: 'Luna', tier: '5-once' },
 ]
 
 // SPDX-FileCopyrightText: 2026 R. Rika

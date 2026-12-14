@@ -93,7 +93,6 @@ export const hu: Strings = {
     labelNote: 'Általad hajtva',
     title: 'Támogasd Rikát',
     code: {
-      story: '2020 óta nem bírok leállni.',
       todo: 'cicát le a billentyűzetről',
       coffee: 'kave',
       support: 'teTamogatasod',
