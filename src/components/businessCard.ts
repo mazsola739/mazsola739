@@ -7,7 +7,7 @@
 export const businessCard = {
   card: 'wrapper mt-4 grid aspect-5/9 min-h-180 max-w-100 content-start place-items-center gap-x-10 rounded-[1.25rem] border border-line bg-button px-5 py-10 text-center shadow-lg shadow-ink/10 md:mt-7 md:aspect-9/5 md:min-h-125 md:max-w-225 md:grid-cols-[1fr_auto] md:content-stretch md:items-start md:justify-items-stretch md:px-14 md:py-7 md:text-left',
   /** The outlined pill on top, one width on both cards. */
-  pill: 'mx-auto flex w-72 max-w-full items-center justify-center gap-2 rounded-full border border-accent/40 bg-label py-1 pr-3 pl-1.5 text-[0.7rem] font-bold tracking-wider whitespace-nowrap text-accent uppercase min-[400px]:text-xs sm:w-88 sm:text-sm sm:tracking-widest md:mx-0',
+  pill: 'mx-auto flex w-80 max-w-full items-center justify-center gap-2 rounded-full border border-accent/40 bg-label py-1 pr-3 pl-1.5 text-[0.6rem] font-bold whitespace-nowrap text-accent uppercase min-[360px]:text-[0.7rem] min-[400px]:text-xs min-[430px]:tracking-wider md:mx-0 md:w-100 md:text-sm md:tracking-widest',
   /** The round frame of the rainbow mane; from md in the middle of the card's height. */
   photoFrame:
     'order-first mb-6 rounded-full bg-mane p-1 shadow-xl shadow-ink/15 md:order-none md:mb-0 md:self-center',
