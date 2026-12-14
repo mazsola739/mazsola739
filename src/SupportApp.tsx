@@ -82,7 +82,7 @@ function SponsorButton() {
  * The page's hero: the label pill, the title in the sunset's colours, then the intro as the doc
  * comment of a TypeScript function (TSDoc), the way the portfolio's intro is a dictionary entry:
  * the typed signature of the function, the parameter (me), what it returns (time) and
- * an example (a snippet of code that is the link).
+ * an example (a line of code that is the link).
  */
 function Intro() {
   const t = useStrings().support
@@ -110,10 +110,15 @@ function Intro() {
         >
           {t.title}
         </h1>
-        {/* The signature, quiet on purpose: one colour and no bold, so it does not look like
+        {/* The signature in an editor's colours, without bold, so it reads as code and not as
             something to click. */}
         <p className="mb-3 font-mono text-[clamp(0.75rem,3.6vw,1.05rem)] text-muted">
-          <code>function sponsor(rika: Developer): Time</code>
+          <code>
+            <span className="text-accent">function</span>{' '}
+            <span className="text-ink">sponsor(rika</span>:{' '}
+            <span className="text-accent">Developer</span>
+            <span className="text-ink">)</span>: <span className="text-accent">Time</span>
+          </code>
         </p>
         <dl className="mx-auto max-w-150 space-y-2 text-left text-[clamp(1rem,2vw,1.15rem)] leading-snug text-pretty text-muted md:mx-0">
           {tags.map(({ tag, name, text }) => (
@@ -128,19 +133,19 @@ function Intro() {
           <div>
             <dt className="font-mono text-[0.9em] font-bold text-accent">@example</dt>
             <dd className="pl-6">
-              {/* The button as a little code block: a TODO comment, then the call to the function
-                  above. */}
+              {/* The button as a plain line of code: the call to the function above, then a
+                  comment. */}
               <a
-                className="group mt-1 inline-block rounded-xl border border-accent/30 bg-card px-4 py-2 font-mono shadow-sm transition-colors hover:border-accent"
+                className="group inline-block py-1 font-mono text-[0.9em]"
                 href={sponsorsUrl}
                 {...newTab}
               >
-                <span className="block text-[0.85em] text-muted">
+                <span className="text-ink underline decoration-accent decoration-2 underline-offset-4 group-hover:text-accent">
+                  sponsor(rika)
+                </span>{' '}
+                <span className="block text-muted sm:inline">
                   {'// '}
-                  {t.exampleNote}
-                </span>
-                <span className="block font-bold text-ink group-hover:text-accent">
-                  sponsor(<span className="text-accent">rika</span>) ↗
+                  {t.exampleNote} ↗
                 </span>
                 <span className="sr-only"> – {t.button}</span>
               </a>

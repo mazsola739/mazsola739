@@ -177,7 +177,7 @@ export const en: Strings = {
     label: 'Open source',
     labelNote: 'Powered by you',
     title: `Sponsor ${profile.nickname}`,
-    exampleNote: 'TODO: run me, it takes one click',
+    exampleNote: 'one click is all it takes',
     intro: [
       'I printed my first “Hello, world!” in 2020 and haven’t stopped since: apps, games, mentoring, an npm package with 35,000+ downloads, a unicorn of a VS Code theme, and Rika AI Dev Kit, so that AI coding agents behave themselves.',
       'Time: so the old projects don’t gather dust and the new ones get finished, free for everyone. Cat supervision included. Don’t panic. 💙',
