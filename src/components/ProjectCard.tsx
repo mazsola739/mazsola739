@@ -60,7 +60,7 @@ const aboveCover = 'relative z-1'
  * A project: screenshot, year, title, description, tags and links. Tapping or clicking anywhere
  * on the card opens the live site (or the code, when there is no live site), in a new tab.
  *
- * The screenshot on top with the links on its corner, below it the year over the title, the
+ * The screenshot on top with the years and the links on its corners, below it the title, the
  * whole description and the tags on a pale band. All cards on the page are the same height.
  *
  * A card under construction says so beside its title, and opens like any other.
@@ -109,14 +109,13 @@ export function ProjectCard({ project }: { project: Project }) {
     // On phones the cards sit in a swipeable row (see Projects): fixed width, snapping into place.
     <div className="relative flex w-[min(85%,22rem)] shrink-0 snap-start md:w-auto">
       <article className="relative flex flex-1 cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-card transition-[scale,border-color,box-shadow] duration-200 hover:border-accent/60 hover:shadow-lg hover:shadow-ink/10 active:scale-[0.98] motion-reduce:transition-none">
-        {/* The screenshot, wide and flat, with the years on its top right corner and the links on
+        {/* The screenshot, with the years on its top right corner and the links on
             its bottom right corner: they stay at hand without a row of their own. A card without a
             screenshot keeps both above the title. */}
         {project.image && (
           <div className="relative overflow-hidden border-b border-line">
             <img
-              className="aspect-2/1 w-full object-cover object-top"
-              style={project.imageFocus ? { objectPosition: project.imageFocus } : undefined}
+              className="aspect-16/10 w-full object-cover object-top"
               src={project.image}
               alt={t.screenshot(project.title)}
               loading="lazy"
