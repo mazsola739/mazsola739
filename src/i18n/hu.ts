@@ -94,8 +94,8 @@ export const hu: Strings = {
     title: 'Támogasd Rikát',
     code: {
       todo: 'cicát le a billentyűzetről',
-      coffee: 'kave',
-      support: 'teTamogatasod',
+      coffee: 'coffee',
+      support: 'urSupport',
       you: 'Veled marad minden ingyen',
       result: 'boldog Rika 💙',
       run: 'Futtasd le',
