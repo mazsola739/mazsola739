@@ -113,7 +113,7 @@ function Intro() {
         </p>
         <h1
           id="support-title"
-          className="mx-auto mt-4 mb-1 w-fit text-mane text-[clamp(2.5rem,7vw,4.25rem)] leading-[1.1] font-bold tracking-tight md:mx-0"
+          className="mx-auto mt-4 mb-1 w-fit text-mane text-[clamp(2.25rem,6vw,3.5rem)] leading-[1.1] font-bold tracking-tight md:mx-0"
         >
           {t.title}
         </h1>

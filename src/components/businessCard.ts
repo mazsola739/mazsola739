@@ -8,7 +8,7 @@
  * cross-reference, the Run button), so neither card looks half empty.
  */
 export const businessCard = {
-  card: 'wrapper mt-4 grid aspect-5/9 min-h-180 max-w-100 grid-rows-[auto_1fr] place-items-center gap-x-10 rounded-[1.25rem] border border-line bg-button px-5 py-10 text-center shadow-lg shadow-ink/10 md:mt-7 md:aspect-9/5 md:min-h-125 md:max-w-225 md:grid-cols-[1fr_auto] md:grid-rows-none md:items-start md:justify-items-stretch md:px-14 md:py-12 md:text-left',
+  card: 'wrapper mt-4 grid aspect-5/9 min-h-160 max-w-92 grid-rows-[auto_1fr] place-items-center gap-x-8 rounded-[1.25rem] border border-line bg-button px-5 py-10 text-center shadow-lg shadow-ink/10 md:mt-7 md:aspect-9/5 md:min-h-100 md:max-w-190 md:grid-cols-[1fr_auto] md:grid-rows-none md:items-start md:justify-items-stretch md:px-10 md:py-9 md:text-left',
   /** The text column, as tall as the card; its last element goes to the foot (`foot`). */
   body: 'flex flex-col self-stretch',
   foot: 'mt-auto',
@@ -17,7 +17,7 @@ export const businessCard = {
   /** The round frame of the rainbow mane; from md in the middle of the card's height. */
   photoFrame:
     'order-first mb-6 rounded-full bg-mane p-1 shadow-xl shadow-ink/15 md:order-none md:mb-0 md:self-center',
-  photo: 'block aspect-square w-52 rounded-full object-cover md:w-[clamp(10rem,19vw,14rem)]',
+  photo: 'block aspect-square w-52 rounded-full object-cover md:w-[clamp(8rem,16vw,11.5rem)]',
 }
 
 // SPDX-FileCopyrightText: 2026 R. Rika
