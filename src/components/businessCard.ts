@@ -14,7 +14,7 @@ export const businessCard = {
   foot: 'mt-auto',
   /** The photo with its label under it: on both pages. */
   photoColumn:
-    'order-first mb-6 flex flex-col items-center gap-6 md:order-none md:mb-0 md:self-center',
+    'order-first mb-6 flex flex-col items-center gap-6 md:order-none md:mb-0 md:w-80 md:self-center',
   /** The outlined label pill under the photo. */
   pill: 'flex w-fit max-w-full items-center justify-center gap-2 rounded-full border border-accent/40 bg-label py-1 pr-3 pl-1.5 text-[0.6rem] font-bold whitespace-nowrap text-accent uppercase min-[400px]:text-[0.7rem] md:text-xs md:tracking-wider',
   /** The round frame of the rainbow mane. */
