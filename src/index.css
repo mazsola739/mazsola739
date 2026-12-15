@@ -175,6 +175,23 @@
   background: none;
 }
 
+/* The business card: plain at the top, then a soft pink and (in the light theme) a golden glow
+   toward the bottom, the colours of the name. */
+@utility hero-fade {
+  background: linear-gradient(
+    180deg,
+    var(--color-button) 0%,
+    var(--color-button) 55%,
+    color-mix(in oklab, #ff7ab0 var(--hero-pink, 14%), var(--color-button)) 80%,
+    color-mix(
+        in oklab,
+        #ffc857 var(--hero-gold, 26%),
+        color-mix(in oklab, #ff7ab0 var(--hero-pink, 14%), var(--color-button))
+      )
+      100%
+  );
+}
+
 /* The sunset stripe, from raspberry to sunflower yellow. */
 @utility bg-mane {
   background-image: linear-gradient(
@@ -230,6 +247,8 @@
 
   :root[data-theme="dark"] {
     color-scheme: dark only;
+    --hero-pink: 22%;
+    --hero-gold: 0%;
     /* A deeper, bluer turquoise night than the first one, which looked gloomy. */
     --color-page: #062c41;
     --color-surface: #0c3a54;

@@ -8,7 +8,7 @@
  * cross-reference, the Run button), so neither card looks half empty.
  */
 export const businessCard = {
-  card: 'wrapper mt-4 grid aspect-5/9 min-h-160 max-w-92 grid-rows-[auto_1fr] place-items-center gap-x-8 rounded-[1.25rem] border border-line bg-button px-5 py-10 text-center shadow-lg shadow-ink/10 md:mt-7 md:aspect-9/5 md:min-h-100 md:max-w-190 md:grid-cols-[1fr_auto] md:grid-rows-none md:items-start md:justify-items-stretch md:px-10 md:py-9 md:text-left',
+  card: 'wrapper mt-4 grid aspect-5/9 min-h-160 max-w-92 grid-rows-[auto_1fr] place-items-center gap-x-8 rounded-[1.25rem] border border-line hero-fade px-5 py-10 text-center shadow-lg shadow-ink/10 md:mt-7 md:aspect-9/5 md:min-h-100 md:max-w-190 md:grid-cols-[1fr_auto] md:grid-rows-none md:items-start md:justify-items-stretch md:px-10 md:py-9 md:text-left',
   /** The text column, as tall as the card; its last element goes to the foot (`foot`). */
   body: 'flex flex-col self-stretch',
   foot: 'mt-auto',
