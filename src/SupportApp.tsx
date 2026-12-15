@@ -104,16 +104,9 @@ function Intro() {
   return (
     <section id="top" data-keep-clear className={businessCard.card} aria-labelledby="support-title">
       <div className={businessCard.body}>
-        <p className={businessCard.pill}>
-          <img className="size-7 object-contain" src={roleUnicorn} alt="" width={28} height={28} />
-          <span>
-            {t.label}
-            <span className="font-semibold opacity-75"> · {t.labelNote}</span>
-          </span>
-        </p>
         <h1
           id="support-title"
-          className="mx-auto mt-4 mb-1 w-fit text-mane text-[clamp(2.25rem,6vw,3.5rem)] leading-[1.1] font-bold tracking-tight md:mx-0"
+          className="mx-auto mb-1 w-fit text-mane text-[clamp(2.25rem,6vw,3.5rem)] leading-[1.1] font-bold tracking-tight md:mx-0"
         >
           {t.title}
         </h1>
@@ -162,9 +155,18 @@ function Intro() {
       </div>
 
       {/* The unicorn with the red mane, framed like the portfolio's photo, the same size and in
-          the same place, so switching pages does not jump. */}
-      <div className={businessCard.photoFrame}>
-        <img className={businessCard.photo} src={redUnicorn} alt="" width={256} height={256} />
+          the same place, so switching pages does not jump. The label sits under it. */}
+      <div className={businessCard.photoColumn}>
+        <div className={businessCard.photoFrame}>
+          <img className={businessCard.photo} src={redUnicorn} alt="" width={256} height={256} />
+        </div>
+        <p className={businessCard.pill}>
+          <img className="size-6 object-contain" src={roleUnicorn} alt="" width={24} height={24} />
+          <span>
+            {t.label}
+            <span className="font-semibold opacity-75"> · {t.labelNote}</span>
+          </span>
+        </p>
       </div>
     </section>
   )

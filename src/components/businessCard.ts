@@ -12,11 +12,12 @@ export const businessCard = {
   /** The text column, as tall as the card; its last element goes to the foot (`foot`). */
   body: 'flex flex-col self-stretch',
   foot: 'mt-auto',
-  /** The outlined pill on top, one width on both cards. */
-  pill: 'mx-auto flex w-80 max-w-full items-center justify-center gap-2 rounded-full border border-accent/40 bg-label py-1 pr-3 pl-1.5 text-[0.6rem] font-bold whitespace-nowrap text-accent uppercase min-[360px]:text-[0.7rem] min-[400px]:text-xs min-[430px]:tracking-wider md:mx-0 md:w-100 md:text-sm md:tracking-widest',
-  /** The round frame of the rainbow mane; from md in the middle of the card's height. */
-  photoFrame:
-    'order-first mb-6 rounded-full bg-mane p-1 shadow-xl shadow-ink/15 md:order-none md:mb-0 md:self-center',
+  /** The photo with its label under it: on the sponsor page only (the portfolio's header already says it). */
+  photoColumn: 'order-first mb-6 flex flex-col items-center gap-3 md:order-none md:mb-0 md:self-center',
+  /** The outlined label pill under the photo. */
+  pill: 'flex w-fit max-w-full items-center justify-center gap-2 rounded-full border border-accent/40 bg-label py-1 pr-3 pl-1.5 text-[0.6rem] font-bold whitespace-nowrap text-accent uppercase min-[400px]:text-[0.7rem] md:text-xs md:tracking-wider',
+  /** The round frame of the rainbow mane. */
+  photoFrame: 'rounded-full bg-mane p-1 shadow-xl shadow-ink/15',
   photo: 'block aspect-square w-52 rounded-full object-cover md:w-[clamp(8rem,16vw,11.5rem)]',
 }
 

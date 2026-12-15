@@ -1,5 +1,4 @@
 import portrait from '../assets/portrait.webp'
-import unicorn from '../assets/unicorn.webp'
 import { profile } from '../data/profile.ts'
 import { useStrings } from '../i18n/language.tsx'
 import { businessCard } from './businessCard.ts'
@@ -11,19 +10,9 @@ export function Hero() {
   return (
     <section id="top" data-keep-clear className={businessCard.card} aria-labelledby="hero-title">
       <div className={businessCard.body}>
-        {/* The role in an outlined pill, the size of the header buttons, with the unicorn. */}
-        <p className={businessCard.pill}>
-          <img className="size-7 object-contain" src={unicorn} alt="" width={28} height={28} />
-          <span>
-            {t.profile.role}
-            {t.profile.roleNote && (
-              <span className="font-semibold opacity-75"> · {t.profile.roleNote}</span>
-            )}
-          </span>
-        </p>
         <h1
           id="hero-title"
-          className="mx-auto mt-4 mb-1 w-fit text-mane text-[clamp(2.25rem,6vw,3.5rem)] leading-[1.1] font-bold tracking-tight md:mx-0"
+          className="mx-auto mb-1 w-fit text-mane text-[clamp(2.25rem,6vw,3.5rem)] leading-[1.1] font-bold tracking-tight md:mx-0"
         >
           {t.profile.name}
         </h1>
