@@ -163,7 +163,7 @@
     var(--color-card) 70%,
     color-mix(
         in oklab,
-        var(--band-a, var(--color-sky)) calc(var(--band-tint, 22%) + 12%),
+        var(--band-a, var(--color-sky)) calc(var(--band-tint, 22%) + var(--band-boost, 0%)),
         var(--color-card)
       )
       100%
@@ -259,6 +259,7 @@
     --pill-ink-max-l: 1;
     --pill-ink-warm: 0%;
     --band-tint: 12%;
+    --band-boost: 12%;
     --color-mane-1: #ff5a95;
     --color-mane-2: #ff7ab0;
     --color-mane-3: #ff8f86;
