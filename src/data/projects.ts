@@ -85,14 +85,14 @@ export const levels: Level[] = [
     title: 'Medior',
     tagline: 'It works on your machine too.',
     description:
-      'The next step: I opened up more and more to the world. In a mentoring program I tried to pass on what I know, and I gave all sorts of interesting things a go: I solved every task of a coding competition, wrote an npm package that tidies up JSON files, and a VS Code extension so I can see my code in my own colours. Out of curiosity I even made a Windows wallpaper. My hobby projects kept piling up, too. I got to know Tailwind CSS, Emotion, Formik and Yarn, and Prettier, ESLint and Husky to keep the code tidy.',
+      'The next step: I opened up to the world. In a mentoring program I passed on what I know, and I tried all sorts of things: a whole coding competition, an npm package that tidies up JSON files, and a VS Code extension in my own colours. Hobby projects kept piling up, and Tailwind CSS, Formik and Husky came along.',
   },
   {
     id: 4,
     title: 'Raisin',
     tagline: 'Senior, sun-dried to perfection.',
     description:
-      "More complex programs, trickier logic, and a new teammate, AI, who quickly became a friend. That is how Rika's One Night Ultimate Game was born, a real-time multiplayer game with its own server. With AI's help I learned Rust with Axum and Tokio, MobX, Playwright, Vite, Vitest and Bun, and switched from Prettier and ESLint to Biome. What I'm proudest of: my own little dev environment for the game, which I came up with and built together with AI.",
+      "More complex programs, trickier logic, and a new teammate, AI, who quickly became a friend. That is how Rika's One Night Ultimate Game was born, a real-time multiplayer game with its own server. With AI's help I learned Rust, MobX, Playwright and Bun, and switched to Biome. Proudest of all: my own little dev environment, built together with AI.",
   },
 ]
 
