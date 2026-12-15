@@ -12,7 +12,7 @@ export const businessCard = {
   /** The text column, as tall as the card; its last element goes to the foot (`foot`). */
   body: 'flex flex-col self-stretch',
   foot: 'mt-auto',
-  /** The photo with its label under it: on the sponsor page only (the portfolio's header already says it). */
+  /** The photo with its label under it: on both pages. */
   photoColumn:
     'order-first mb-6 flex flex-col items-center gap-3 md:order-none md:mb-0 md:self-center',
   /** The outlined label pill under the photo. */

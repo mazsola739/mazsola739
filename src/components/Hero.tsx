@@ -1,4 +1,5 @@
 import portrait from '../assets/portrait.webp'
+import unicorn from '../assets/unicorn.webp'
 import { profile } from '../data/profile.ts'
 import { useStrings } from '../i18n/language.tsx'
 import { businessCard } from './businessCard.ts'
@@ -43,16 +44,28 @@ export function Hero() {
         </p>
       </div>
 
-      {/* My photo in a round frame of the rainbow mane. From md it sits at a fixed height, the same
-          as the sponsor page's photo, so switching between the pages does not jump. */}
-      <div className={businessCard.photoFrame}>
-        <img
-          className={businessCard.photo}
-          src={portrait}
-          alt={t.profile.name}
-          width={640}
-          height={640}
-        />
+      {/* My photo in a round frame of the rainbow mane, with my role in the pill under it, like the
+          sponsor page's. From md it sits at a fixed height, the same as the sponsor page's photo, so
+          switching between the pages does not jump. */}
+      <div className={businessCard.photoColumn}>
+        <div className={businessCard.photoFrame}>
+          <img
+            className={businessCard.photo}
+            src={portrait}
+            alt={t.profile.name}
+            width={640}
+            height={640}
+          />
+        </div>
+        <p className={businessCard.pill}>
+          <img className="size-6 object-contain" src={unicorn} alt="" width={24} height={24} />
+          <span>
+            {t.profile.role}
+            {t.profile.roleNote && (
+              <span className="font-semibold opacity-75"> · {t.profile.roleNote}</span>
+            )}
+          </span>
+        </p>
       </div>
     </section>
   )
