@@ -5,7 +5,6 @@ import { useStrings } from '../i18n/language.tsx'
 import { cardLink, cardYear } from './button.ts'
 import { CardBlooms } from './garden/CardBlooms.tsx'
 import { GitHubIcon, GitLabIcon, GlobeIcon } from './icons.tsx'
-import { bodyText } from './text.ts'
 
 /** A pill's icon in the pill's own colours: a logo, or an emoji, which the gradient turns into
  *  a one-colour silhouette. */
@@ -114,7 +113,7 @@ export function ProjectCard({ project }: { project: Project }) {
           <>
             <div className="overflow-hidden border-b border-line">
               <img
-                className="aspect-5/2 w-full object-cover object-top"
+                className="aspect-16/10 w-full object-cover object-top"
                 src={project.image}
                 alt={t.screenshot(project.title)}
                 loading="lazy"
@@ -148,7 +147,9 @@ export function ProjectCard({ project }: { project: Project }) {
               )}
             </div>
           </div>
-          <p className={`text-pretty ${bodyText}`}>{project.description}</p>
+          <p className="text-[0.85rem] leading-relaxed text-pretty text-muted">
+            {project.description}
+          </p>
           {/* The card's foot: the technologies, a dot in the same colours between each. Every
               card and every foot is as tall as the tallest on the page (useTimeline). */}
           {project.tags.length > 0 && (
