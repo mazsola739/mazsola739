@@ -109,6 +109,7 @@ export const tiers: Tier[] = [
     oneTime: true,
     rarity: 'uncommon',
     name: 'High Five',
+    tierId: 696786,
     emoji: '🐾',
     tagline: 'Luna raises a paw. Don’t leave her hanging.',
     perks: {},
