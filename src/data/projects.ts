@@ -423,8 +423,8 @@ export const projects: Project[] = [
     level: 4,
     year: '2026',
     description:
-      'Tools born from my everyday work with AI: every coding agent gets a short overview of the project, the checks report only what failed, and several agents share one repository without getting in each other’s way. As Claude Code plugins and an npm package.',
-    tags: ['Bun', 'JavaScript', 'Git', 'Claude Code', 'MCP', 'GitHub Actions'],
+      'Tools born from my everyday work with AI: every coding agent gets a short overview of the project, the checks report only what failed, and several agents share one repository without getting in each other’s way. A notepad that keeps every request you say mid-work, a phone tunnel for trying a running project, and a local page for it all. As nine Claude Code plugins and an npm package.',
+    tags: ['Node.js', 'Bun', 'JavaScript', 'Git', 'Claude Code', 'MCP', 'GitHub Actions'],
     fun: "Don't panic",
     live: 'https://mazsola739.github.io/rika-ai-devkit/',
     repo: 'https://github.com/mazsola739/rika-ai-devkit',
