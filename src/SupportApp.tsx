@@ -174,17 +174,14 @@ function Intro() {
 
 /**
  * The colour of a card by its rarity, like gear in a game: grey, green, blue, purple and gold.
- * No frame: the colour fades down the card.
+ * Like the project cards on the front page: the card's own colour at the top, fading into the rarity's colour at the foot.
  */
 const rarityCard: Record<Rarity, string> = {
-  common:
-    'bg-[linear-gradient(180deg,color-mix(in_oklab,var(--color-slate-400)_38%,var(--color-card)),var(--color-card)_85%)]',
-  uncommon:
-    'bg-[linear-gradient(180deg,color-mix(in_oklab,var(--color-emerald-500)_36%,var(--color-card)),var(--color-card)_85%)]',
-  rare: 'bg-[linear-gradient(180deg,color-mix(in_oklab,var(--color-sky-500)_38%,var(--color-card)),var(--color-card)_85%)]',
-  epic: 'bg-[linear-gradient(180deg,color-mix(in_oklab,var(--color-violet-500)_40%,var(--color-card)),var(--color-card)_85%)]',
-  legendary:
-    'bg-[linear-gradient(180deg,color-mix(in_oklab,var(--color-gold)_48%,var(--color-card)),var(--color-card)_85%)]',
+  common: 'border border-line card-fade [--band-a:var(--color-slate-400)] [--band-tint:40%]',
+  uncommon: 'border border-line card-fade [--band-a:var(--color-emerald-500)] [--band-tint:40%]',
+  rare: 'border border-line card-fade [--band-a:var(--color-sky-500)] [--band-tint:40%]',
+  epic: 'border border-line card-fade [--band-a:var(--color-violet-500)] [--band-tint:40%]',
+  legendary: 'border border-line card-fade [--band-a:var(--color-gold)] [--band-tint:40%]',
 }
 
 /** The rarity's name on the card, in its colour mixed with the ink so it reads in both themes. */
@@ -322,7 +319,7 @@ function TierPlan({ tier: data, rows, before }: { tier: Tier; rows: PerkRow[]; b
   const level = data.rarity
   return (
     <li
-      className={`flex flex-col items-center gap-2 rounded-3xl px-3 py-5 text-center shadow-lg shadow-ink/10 ${planCard} ${rarityCard[level]}`}
+      className={`flex flex-col items-center gap-2 rounded-2xl px-3 py-5 text-center shadow-lg shadow-ink/10 ${planCard} ${rarityCard[level]}`}
     >
       <Badge tier={data} className="size-24 border shadow-md shadow-ink/20" />
       <p className={`mt-1 text-xs font-bold tracking-widest uppercase ${rarityText[level]}`}>
@@ -476,7 +473,7 @@ function NameCard({
 }) {
   return (
     <li
-      className={`flex w-40 flex-col items-center gap-1.5 rounded-3xl px-3 py-5 text-center shadow-lg shadow-ink/10 sm:w-48 ${rarityCard[rarity]}`}
+      className={`flex w-40 flex-col items-center gap-1.5 rounded-2xl px-3 py-5 text-center shadow-lg shadow-ink/10 sm:w-48 ${rarityCard[rarity]}`}
     >
       {/* A touch larger than its circle, so a ring drawn in the picture stays hidden. */}
       <span
@@ -630,7 +627,7 @@ function ProjectLevels() {
           return (
             <li
               key={level.id}
-              className={`flex flex-col items-center rounded-3xl px-3 py-5 text-center shadow-lg shadow-ink/10 ${planCard} ${rarityCard[look.rarity]}`}
+              className={`flex flex-col items-center rounded-2xl px-3 py-5 text-center shadow-lg shadow-ink/10 ${planCard} ${rarityCard[look.rarity]}`}
             >
               <span
                 className={`inline-block w-12 rounded-full py-1 font-semibold tabular-nums ${look.pill}`}
