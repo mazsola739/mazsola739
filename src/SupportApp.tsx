@@ -10,7 +10,7 @@ import { Header } from './components/Header.tsx'
 import { Section } from './components/Section.tsx'
 import { bodyText } from './components/text.ts'
 import { levelsHu } from './data/projects.hu.ts'
-import { type Level, levels, projects } from './data/projects.ts'
+import { type Level, levels, type Project, projects } from './data/projects.ts'
 import { tiersHu } from './data/sponsors.hu.ts'
 import {
   goldenSponsors,
@@ -177,11 +177,14 @@ function Intro() {
  * Like the project cards on the front page: the card's own colour at the top, fading into the rarity's colour at the foot.
  */
 const rarityCard: Record<Rarity, string> = {
-  common: 'border border-line card-fade [--band-a:var(--color-slate-400)] [--band-tint:40%]',
-  uncommon: 'border border-line card-fade [--band-a:var(--color-emerald-500)] [--band-tint:40%]',
-  rare: 'border border-line card-fade [--band-a:var(--color-sky-500)] [--band-tint:40%]',
-  epic: 'border border-line card-fade [--band-a:var(--color-violet-500)] [--band-tint:40%]',
-  legendary: 'border border-line card-fade [--band-a:var(--color-gold)] [--band-tint:40%]',
+  common:
+    'border border-line card-fade [--band-a:var(--color-slate-400)] [--band-tint:40%] [--fade-start:30%]',
+  uncommon:
+    'border border-line card-fade [--band-a:var(--color-emerald-500)] [--band-tint:40%] [--fade-start:30%]',
+  rare: 'border border-line card-fade [--band-a:var(--color-sky-500)] [--band-tint:40%] [--fade-start:30%]',
+  epic: 'border border-line card-fade [--band-a:var(--color-violet-500)] [--band-tint:40%] [--fade-start:30%]',
+  legendary:
+    'border border-line card-fade [--band-a:var(--color-gold)] [--band-tint:40%] [--fade-start:30%]',
 }
 
 /** The rarity's name on the card, in its colour mixed with the ink so it reads in both themes. */
@@ -598,6 +601,35 @@ function SponsorsList() {
   )
 }
 
+/** The projects' own drawings (src/assets/project-icons, named by the project's title). */
+const projectIcons = import.meta.glob<string>('./assets/project-icons/*.webp', {
+  eager: true,
+  import: 'default',
+})
+
+const iconSlug = (title: string) =>
+  title
+    .toLowerCase()
+    .replace(/['\u2019]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+
+/** A project's round badge on the level cards: its drawing, or its emoji until it has one. */
+function ProjectIcon({ project, rarity }: { project: Project; rarity: Rarity }) {
+  const src = projectIcons[`./assets/project-icons/${iconSlug(project.title)}.webp`]
+  if (src) {
+    return <img src={src} alt="" aria-hidden="true" className="size-11 shrink-0 object-contain" />
+  }
+  return (
+    <span
+      aria-hidden="true"
+      className={`grid size-10 shrink-0 place-items-center rounded-full border bg-card text-xl ${rarityRing[rarity]}`}
+    >
+      {project.logo ?? '✦'}
+    </span>
+  )
+}
+
 /** Each level's look on this page: a tier colour for its card, and its numbered pill. */
 const levelLook: Record<Level['id'], { rarity: Rarity; pill: string }> = {
   1: { rarity: 'uncommon', pill: 'bg-emerald-600 text-white' },
@@ -641,12 +673,7 @@ function ProjectLevels() {
                   const href = project.live ?? project.repo ?? project.gitlab
                   const inner = (
                     <>
-                      <span
-                        aria-hidden="true"
-                        className={`grid size-10 shrink-0 place-items-center rounded-full border bg-card text-xl ${rarityRing[look.rarity]}`}
-                      >
-                        {project.logo ?? '✦'}
-                      </span>
+                      <ProjectIcon project={project} rarity={look.rarity} />
                       <span className="text-sm leading-tight font-medium" title={project.title}>
                         {project.shortTitle ?? project.title}
                       </span>
