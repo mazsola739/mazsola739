@@ -218,8 +218,8 @@ const popOut = new Set(['39-monthly', '77-monthly'])
 /**
  * A tier's badge in a ring of its rarity's colour. The picture is a touch larger than its circle,
  * so the rainbow ring drawn in the picture (for the GitHub profile) stays hidden. Where there is
- * a cut-out twin, the unicorn stands in the circle with its horn and ears out over the rim: the
- * same picture twice, once clipped by the circle, once (its upper half only) not clipped.
+ * a cut-out twin, the unicorn stands in the circle with only its horn out over the rim: the
+ * same picture twice, once clipped by the circle, once (its horn corner only) not clipped.
  */
 function Badge({ tier, className }: { tier: Tier; className: string }) {
   const key = tierKey(tier)
@@ -240,7 +240,7 @@ function Badge({ tier, className }: { tier: Tier; className: string }) {
     )
   }
   const src = `../tiers/${key}-pop.webp?v=${badgeVersion}`
-  const unicorn = 'absolute bottom-[6%] left-1/2 h-[112%] w-auto max-w-none -translate-x-1/2'
+  const unicorn = 'absolute bottom-[2%] left-1/2 h-[96%] w-auto max-w-none -translate-x-1/2'
   return (
     <span
       className={`relative block shrink-0 ${className.replace(/\b(border|shadow-\S+)\s*/g, '')}`}
@@ -251,7 +251,7 @@ function Badge({ tier, className }: { tier: Tier; className: string }) {
         <img className={unicorn} src={src} alt="" loading="lazy" />
       </span>
       <img
-        className={`${unicorn} [clip-path:inset(-100%_-100%_55%_-100%)]`}
+        className={`${unicorn} [clip-path:inset(-100%_64%_75%_-100%)]`}
         src={src}
         alt=""
         loading="lazy"
