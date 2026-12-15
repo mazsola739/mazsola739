@@ -114,7 +114,7 @@ export function ProjectCard({ project }: { project: Project }) {
           <>
             <div className="overflow-hidden border-b border-line">
               <img
-                className="aspect-16/10 w-full object-cover object-top"
+                className="aspect-5/2 w-full object-cover object-top"
                 src={project.image}
                 alt={t.screenshot(project.title)}
                 loading="lazy"
