@@ -28,7 +28,7 @@ import {
 import { useLanguage, useStrings } from './i18n/language.tsx'
 
 /** Raise it when a badge's picture is replaced, or browsers keep showing the old one. */
-const badgeVersion = 2
+const badgeVersion = 3
 
 /**
  * A tier's badge, by tierKey: public/tiers/7-monthly.webp and so on. They live in public, not in
@@ -212,8 +212,16 @@ function useLocalTier(tier: Tier): Tier {
   return hu ? { ...tier, ...hu } : tier
 }
 
-/** Tiers whose picture has a cut-out twin: its horn may poke out of the circle. */
-const popOut = new Set(['39-monthly', '77-monthly'])
+/** Tiers whose picture has a cut-out twin: its horn (the duck's speech bubble) may poke out of the circle. */
+const unicornStand = 'bottom-[2%] left-1/2 h-[96%]'
+const popOut = new Map([
+  ['39-monthly', { stand: unicornStand, clip: '[clip-path:inset(-100%_64%_75%_-100%)]' }],
+  ['77-monthly', { stand: unicornStand, clip: '[clip-path:inset(-100%_64%_75%_-100%)]' }],
+  [
+    '3-monthly',
+    { stand: 'bottom-[5%] left-[46%] h-[102%]', clip: '[clip-path:inset(-100%_62%_50%_-100%)]' },
+  ],
+])
 
 /**
  * A tier's badge in a ring of its rarity's colour. The picture is a touch larger than its circle,
@@ -223,7 +231,8 @@ const popOut = new Set(['39-monthly', '77-monthly'])
  */
 function Badge({ tier, className }: { tier: Tier; className: string }) {
   const key = tierKey(tier)
-  if (!popOut.has(key)) {
+  const poke = popOut.get(key)
+  if (!poke) {
     return (
       <span
         className={`block overflow-hidden rounded-full bg-card ${rarityRing[tier.rarity]} ${className}`}
@@ -240,7 +249,7 @@ function Badge({ tier, className }: { tier: Tier; className: string }) {
     )
   }
   const src = `../tiers/${key}-pop.webp?v=${badgeVersion}`
-  const unicorn = 'absolute bottom-[2%] left-1/2 h-[96%] w-auto max-w-none -translate-x-1/2'
+  const unicorn = `absolute ${poke.stand} w-auto max-w-none -translate-x-1/2`
   return (
     <span
       className={`relative block shrink-0 ${className.replace(/\b(border|shadow-\S+)\s*/g, '')}`}
@@ -250,12 +259,7 @@ function Badge({ tier, className }: { tier: Tier; className: string }) {
       >
         <img className={unicorn} src={src} alt="" loading="lazy" />
       </span>
-      <img
-        className={`${unicorn} [clip-path:inset(-100%_64%_75%_-100%)]`}
-        src={src}
-        alt=""
-        loading="lazy"
-      />
+      <img className={`${unicorn} ${poke.clip}`} src={src} alt="" loading="lazy" />
     </span>
   )
 }
