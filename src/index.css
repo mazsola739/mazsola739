@@ -175,20 +175,20 @@
   background: none;
 }
 
-/* The business card: plain at the top, then a soft pink and (in the light theme) a golden glow
-   toward the bottom, the colours of the name. */
+/* The business card: the colours of the name (a golden, pink glow in the light theme, pink only
+   in the dark one) at the top, fading into the plain card color toward the bottom. */
 @utility hero-fade {
   background: linear-gradient(
     180deg,
-    var(--color-button) 0%,
-    var(--color-button) 55%,
-    color-mix(in oklab, #ff7ab0 var(--hero-pink, 14%), var(--color-button)) 80%,
     color-mix(
         in oklab,
         #ffc857 var(--hero-gold, 26%),
         color-mix(in oklab, #ff7ab0 var(--hero-pink, 14%), var(--color-button))
       )
-      100%
+      0%,
+    color-mix(in oklab, #ff7ab0 var(--hero-pink, 14%), var(--color-button)) 20%,
+    var(--color-button) 45%,
+    var(--color-button) 100%
   );
 }
 
