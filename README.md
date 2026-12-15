@@ -8,14 +8,14 @@ Since 2025 I've been sharpening my skills with AI, with GitHub Copilot and Claud
 
 ## Highlights
 
-| Project                                                                | What it is                                                                                    |
-| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| [Rika AI Dev Kit](https://github.com/mazsola739/rika-ai-devkit)        | Tools for AI coding agents: Claude Code plugins, checks, tests and several agents on one repo |
-| [json-tabifier](https://github.com/mazsola739/json-tabifier)           | An npm package and CLI that lines up JSON values; 35,000+ downloads in a year                 |
-| [CoderGames Solutions](https://github.com/mazsola739/rika-codergames)  | Every CoderGames task since 2020 solved, tested and visualised; 5 official mistakes found     |
-| [Rika Unicorn Theme](https://github.com/mazsola739/rika-unicorn-theme) | A VS Code extension: four colour themes and 71 file icons                                     |
-| [Rikatrix](https://github.com/mazsola739/rikatrix)                     | An animated Windows wallpaper: pink Matrix rain that spells out sushi recipes                 |
-| [Maze Escape Solver](https://github.com/mazsola739/rika-hacka)         | A hackathon entry: A* search through a 17×17 XML maze, with an interactive replay             |
+| Project                                                                            | What it is                                                                                            |
+| ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| [Rika AI Dev Kit](https://github.com/mazsola739/rika-ai-devkit)                    | Tools for AI coding agents: Claude Code plugins, checks, tests and several agents on one repo         |
+| [json-tabifier](https://github.com/mazsola739/json-tabifier)                       | An npm package and CLI that lines up JSON values; 35,000+ downloads in a year                         |
+| [Rika's One Night Ultimate Game](https://github.com/mazsola739/rika-onug-showcase) | A real-time multiplayer game with its own server: a demo round, its story and how it was built |
+| [CoderGames Solutions](https://github.com/mazsola739/rika-codergames)              | Every CoderGames task since 2020 solved, tested and visualised; 5 official mistakes found             |
+| [Wicked Plan](https://github.com/mazsola739/wicked-plan)                           | 51 puzzles and party games in your browser, against bots: Rust + WebAssembly and React 19             |
+| [Rika Unicorn Theme](https://github.com/mazsola739/rika-unicorn-theme)             | A VS Code extension: four colour themes and 71 file icons                                             |
 
 Every project, from my first one to the newest, is on the [portfolio](https://mazsola739.github.io/mazsola739/).
 
