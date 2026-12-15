@@ -28,7 +28,7 @@ import {
 import { useLanguage, useStrings } from './i18n/language.tsx'
 
 /** Raise it when a badge's picture is replaced, or browsers keep showing the old one. */
-const badgeVersion = 3
+const badgeVersion = 4
 
 /**
  * A tier's badge, by tierKey: public/tiers/7-monthly.webp and so on. They live in public, not in
