@@ -153,16 +153,18 @@
   color: transparent;
 }
 
-/* A card's foot: a pale band in the timeline's colours, edge to edge, running left to right
-   from --band-a to --band-b (set by Projects) like the pills on it. */
+/* A card's foot: the card's own colour fading down into the timeline's colour, edge to edge,
+   running left to right from --band-a to --band-b (set by Projects) like the pills on it. The
+   colour is strongest at the very bottom. */
 @utility card-band {
-  background: linear-gradient(
-    90deg,
-    color-mix(in oklab, var(--band-a, var(--color-sky)) var(--band-tint, 22%), var(--color-card)),
-    color-mix(in oklab, var(--band-b, var(--color-sky)) var(--band-tint, 22%), var(--color-card))
-  );
-  /* A thin line in a softer shade of the level's colour sets it off from the card. */
-  border-top: 1px solid color-mix(in oklab, var(--band-a, var(--color-sky)) 55%, transparent);
+  --band-end: calc(var(--band-tint, 22%) + 20%);
+  background:
+    linear-gradient(180deg, var(--color-card) 0%, transparent 100%),
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--band-a, var(--color-sky)) var(--band-end), var(--color-card)),
+      color-mix(in oklab, var(--band-b, var(--color-sky)) var(--band-end), var(--color-card))
+    );
 }
 
 /* The sunset stripe, from raspberry to sunflower yellow. */
