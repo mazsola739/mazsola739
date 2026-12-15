@@ -96,7 +96,10 @@ export type Strings = {
     rarity: Record<Rarity, string>
     pick: string
     included: string
-    notIncluded: string
+    /** The line over a card's perks that builds on the cheaper tier before it. */
+    plus: (name: string) => string
+    /** Where a tier adds nothing to the one before it. */
+    same: (name: string) => string
     /** The rows of the tier cards: what comes with a tier and what does not. */
     perks: {
       list: string
@@ -226,7 +229,8 @@ export const en: Strings = {
     },
     pick: 'Choose',
     included: 'Included',
-    notIncluded: 'Not included',
+    plus: (name) => `Everything in ${name}, plus`,
+    same: (name) => `The same as ${name}`,
     perks: {
       list: 'Name on the sponsors list',
       project: (level) => `Your name in a ${level} project`,

@@ -119,7 +119,8 @@ export const hu: Strings = {
     },
     pick: 'Ezt választom',
     included: 'Jár hozzá',
-    notIncluded: 'Nem jár hozzá',
+    plus: (name) => `${name} összes jutalma, és még`,
+    same: (name) => `Ugyanaz, mint: ${name}`,
     perks: {
       list: 'Név a támogatók listáján',
       project: (level) => `Név egy ${level} projektben`,

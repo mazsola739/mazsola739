@@ -273,6 +273,13 @@ const planCard = 'w-60 shrink-0 snap-start lg:w-auto lg:min-w-40 lg:flex-1 lg:sh
 /** One row of the tier cards: the perk it stands for, and what a tier's card says in it. */
 type PerkRow = { key: string; has: boolean; label: string }
 
+/** The rows a tier adds to the one before it; the first tier of a group lists all of its own. */
+function newRows(rows: PerkRow[], before?: PerkRow[]) {
+  return rows.filter(
+    (row) => row.has && !before?.some((b) => b.key === row.key && b.has && b.label === row.label),
+  )
+}
+
 /** Every row of a tier's card, in the order of the cards. */
 function usePerkRows() {
   const t = useStrings().support.perks
@@ -300,11 +307,14 @@ function usePerkRows() {
 
 /**
  * A tier as a subscription plan in its rarity's colour: badge, rarity, name, price, the line to
- * smile at, then every perk of its group ticked or crossed, and the button to that tier.
+ * smile at, then only what it adds to the tier before it, and the button to that tier.
  */
-function TierPlan({ tier: data, rows }: { tier: Tier; rows: PerkRow[] }) {
+function TierPlan({ tier: data, rows, before }: { tier: Tier; rows: PerkRow[]; before?: Tier }) {
   const t = useStrings().support
+  const { language } = useLanguage()
   const tier = useLocalTier(data)
+  const beforeName =
+    before && ((language === 'hu' && tiersHu[tierKey(before)]?.name) || before.name)
   const level = data.rarity
   return (
     <li
@@ -324,12 +334,17 @@ function TierPlan({ tier: data, rows }: { tier: Tier; rows: PerkRow[] }) {
       </p>
       <p className="min-h-16 text-sm leading-snug text-pretty text-muted italic">{tier.tagline}</p>
       <ul className="mb-3 grid gap-2 self-stretch border-t border-ink/15 pt-3 text-left text-[0.95rem] leading-snug">
+        {beforeName && (
+          <li className="text-xs font-semibold tracking-wide text-muted uppercase">
+            {rows.length > 0 ? t.plus(beforeName) : t.same(beforeName)}
+          </li>
+        )}
         {rows.map((row) => (
-          <li key={row.key} className={`flex gap-2 ${row.has ? '' : 'text-muted opacity-55'}`}>
-            <span aria-hidden="true" className={`font-bold ${row.has ? rarityText[level] : ''}`}>
-              {row.has ? '✓' : '✕'}
+          <li key={row.key} className="flex gap-2">
+            <span aria-hidden="true" className={`font-bold ${rarityText[level]}`}>
+              ✓
             </span>
-            <span className="sr-only">{row.has ? t.included : t.notIncluded}: </span>
+            <span className="sr-only">{t.included}: </span>
             {row.label}
           </li>
         ))}
@@ -365,10 +380,6 @@ function Tiers() {
   const tabs = useRef<Record<Group, HTMLButtonElement | null>>({ monthly: null, oneTime: null })
   const shown = groupTiers(group)
   const perkRows = usePerkRows()
-  // Only the perks some tier of this group has; the others would be a cross on every card.
-  const given = new Set(
-    shown.flatMap((tier) => perkRows(tier.perks).flatMap((row) => (row.has ? [row.key] : []))),
-  )
   const note = group === 'monthly' ? t.monthlyNote : t.oneTimeNote
 
   /** Left and right (and Home, End) move to the other tab and pick it. */
@@ -426,11 +437,15 @@ function Tiers() {
       <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-${group}`}>
         {/* Keyed by the group, so switching starts the row from its beginning. */}
         <ul key={group} className={planRow}>
-          {shown.map((tier) => (
+          {shown.map((tier, index) => (
             <TierPlan
               key={tierKey(tier)}
               tier={tier}
-              rows={perkRows(tier.perks).filter((row) => given.has(row.key))}
+              before={shown[index - 1]}
+              rows={newRows(
+                perkRows(tier.perks),
+                index > 0 ? perkRows(shown[index - 1].perks) : undefined,
+              )}
             />
           ))}
         </ul>
