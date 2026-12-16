@@ -160,10 +160,10 @@
   background: linear-gradient(
     180deg,
     var(--color-card) 0%,
-    var(--color-card) var(--fade-start, 30%),
+    var(--color-card) var(--fade-start, 15%),
     color-mix(
         in oklab,
-        var(--band-a, var(--color-sky)) calc(var(--band-tint, 46%) + var(--band-boost, 0%)),
+        var(--band-a, var(--color-sky)) calc(var(--band-tint, 58%) + var(--band-boost, 0%)),
         var(--color-card)
       )
       100%
@@ -273,7 +273,7 @@
     --pill-ink-lift: 40%;
     --pill-ink-max-l: 1;
     --pill-ink-warm: 0%;
-    --band-tint: 20%;
+    --band-tint: 28%;
     --band-boost: 12%;
     --color-mane-1: #ff5a95;
     --color-mane-2: #ff7ab0;
