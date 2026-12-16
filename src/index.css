@@ -180,8 +180,8 @@
 @utility hero-fade {
   background: linear-gradient(
     180deg,
-    color-mix(in oklab, var(--hero-color, #38b6e8) var(--hero-top, 30%), var(--color-button)) 0%,
-    color-mix(in oklab, var(--hero-color, #38b6e8) var(--hero-mid, 12%), var(--color-button)) 22%,
+    color-mix(in oklab, var(--hero-color, #38b6e8) var(--hero-top, 46%), var(--color-button)) 0%,
+    color-mix(in oklab, var(--hero-color, #38b6e8) var(--hero-mid, 20%), var(--color-button)) 22%,
     var(--color-button) 48%,
     var(--color-button) 100%
   );
