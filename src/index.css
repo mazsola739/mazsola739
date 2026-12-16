@@ -87,9 +87,9 @@
      The same in both themes, all dark enough for white numbers. */
   /* 00, where it all began: before Noob the line runs on into a sunshine yellow. */
   --color-level-0: #ffd21f;
-  --color-level-1: #e9626a;
-  --color-level-2: #d6457f;
-  --color-level-3: #c8215e;
+  --color-level-1: #ff8a3d;
+  --color-level-2: #ec4d68;
+  --color-level-3: #d02a6e;
   --color-level-4: #a3164c;
 
   /* Badge colours for raspberry and midnight, the same in both themes. */
