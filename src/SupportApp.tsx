@@ -178,13 +178,13 @@ function Intro() {
  */
 const rarityCard: Record<Rarity, string> = {
   common:
-    'border border-line card-fade [--band-a:var(--color-slate-400)] [--band-tint:80%] [--fade-start:0%]',
+    'border border-line card-fade [--band-a:var(--color-slate-400)] [--band-tint:55%] [--fade-start:10%]',
   uncommon:
-    'border border-line card-fade [--band-a:var(--color-emerald-500)] [--band-tint:80%] [--fade-start:0%]',
-  rare: 'border border-line card-fade [--band-a:var(--color-sky-500)] [--band-tint:80%] [--fade-start:0%]',
-  epic: 'border border-line card-fade [--band-a:var(--color-violet-500)] [--band-tint:80%] [--fade-start:0%]',
+    'border border-line card-fade [--band-a:var(--color-emerald-500)] [--band-tint:55%] [--fade-start:10%]',
+  rare: 'border border-line card-fade [--band-a:var(--color-sky-500)] [--band-tint:55%] [--fade-start:10%]',
+  epic: 'border border-line card-fade [--band-a:var(--color-violet-500)] [--band-tint:55%] [--fade-start:10%]',
   legendary:
-    'border border-line card-fade [--band-a:var(--color-gold)] [--band-tint:80%] [--fade-start:0%]',
+    'border border-line card-fade [--band-a:var(--color-gold)] [--band-tint:55%] [--fade-start:10%]',
 }
 
 /** The rarity's name on the card, in its colour mixed with the ink so it reads in both themes. */

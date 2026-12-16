@@ -160,10 +160,10 @@
   background: linear-gradient(
     180deg,
     var(--color-card) 0%,
-    var(--color-card) var(--fade-start, 15%),
+    var(--color-card) var(--fade-start, 35%),
     color-mix(
         in oklab,
-        var(--band-a, var(--color-sky)) calc(var(--band-tint, 58%) + var(--band-boost, 0%)),
+        var(--band-a, var(--color-sky)) calc(var(--band-tint, 40%) + var(--band-boost, 0%)),
         var(--color-card)
       )
       100%
@@ -180,9 +180,9 @@
 @utility hero-fade {
   background: linear-gradient(
     180deg,
-    color-mix(in oklab, var(--hero-color, #38b6e8) var(--hero-top, 46%), var(--color-button)) 0%,
-    color-mix(in oklab, var(--hero-color, #38b6e8) var(--hero-mid, 20%), var(--color-button)) 22%,
-    var(--color-button) 48%,
+    color-mix(in oklab, var(--hero-color, #38b6e8) var(--hero-top, 62%), var(--color-button)) 0%,
+    color-mix(in oklab, var(--hero-color, #38b6e8) var(--hero-mid, 34%), var(--color-button)) 32%,
+    var(--color-button) 68%,
     var(--color-button) 100%
   );
 }
@@ -243,8 +243,8 @@
   :root[data-theme="dark"] {
     color-scheme: dark only;
     --hero-color: #ff7ab0;
-    --hero-top: 22%;
-    --hero-mid: 10%;
+    --hero-top: 36%;
+    --hero-mid: 18%;
     /* A deeper, bluer turquoise night than the first one, which looked gloomy. */
     --color-page: #062c41;
     --color-surface: #0c3a54;
@@ -273,7 +273,7 @@
     --pill-ink-lift: 40%;
     --pill-ink-max-l: 1;
     --pill-ink-warm: 0%;
-    --band-tint: 28%;
+    --band-tint: 20%;
     --band-boost: 12%;
     --color-mane-1: #ff5a95;
     --color-mane-2: #ff7ab0;
