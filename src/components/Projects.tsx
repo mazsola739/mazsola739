@@ -170,7 +170,7 @@ function useTimeline(order: Order) {
       if (line.current) {
         line.current.style.top = `${first}px`
         line.current.style.height = `${end - first}px`
-        line.current.style.backgroundImage = `linear-gradient(to bottom, ${stops
+        line.current.style.backgroundImage = `linear-gradient(in oklch to bottom, ${stops
           .map((stop) => `${stop.color} ${stop.y - first}px`)
           .join(', ')})`
       }
@@ -182,7 +182,7 @@ function useTimeline(order: Order) {
         const a = stops[next - 1]
         const b = stops[next]
         const share = Math.round(((b.y - y) / (b.y - a.y)) * 100)
-        return `color-mix(in oklab, ${a.color} ${share}%, ${b.color})`
+        return `color-mix(in oklch, ${a.color} ${share}%, ${b.color})`
       }
       for (const pill of root.querySelectorAll<HTMLElement>('[data-pill]')) {
         const rect = pill.getBoundingClientRect()
