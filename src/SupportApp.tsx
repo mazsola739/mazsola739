@@ -614,11 +614,18 @@ const iconSlug = (title: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
 
-/** A project's round badge on the level cards: its drawing, or its emoji until it has one. */
+/** A project's round badge on the level cards, like the tiers': its drawing in a ring, or its emoji until it has one. */
 function ProjectIcon({ project, rarity }: { project: Project; rarity: Rarity }) {
   const src = projectIcons[`./assets/project-icons/${iconSlug(project.title)}.webp`]
   if (src) {
-    return <img src={src} alt="" aria-hidden="true" className="size-11 shrink-0 object-contain" />
+    return (
+      <span
+        aria-hidden="true"
+        className={`grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border bg-card shadow-md shadow-ink/20 ${rarityRing[rarity]}`}
+      >
+        <img src={src} alt="" className="size-full object-contain p-[3px]" />
+      </span>
+    )
   }
   return (
     <span
