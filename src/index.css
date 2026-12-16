@@ -175,19 +175,14 @@
   background: none;
 }
 
-/* The business card: the colours of the name (a golden, pink glow in the light theme, pink only
-   in the dark one) at the top, fading into the plain card color toward the bottom. */
+/* The business card: a sky-blue glow at the top in the light theme (pink in the dark one),
+   fading into the plain card color toward the bottom. */
 @utility hero-fade {
   background: linear-gradient(
     180deg,
-    color-mix(
-        in oklab,
-        #ffc857 var(--hero-gold, 26%),
-        color-mix(in oklab, #ff7ab0 var(--hero-pink, 14%), var(--color-button))
-      )
-      0%,
-    color-mix(in oklab, #ff7ab0 var(--hero-pink, 14%), var(--color-button)) 20%,
-    var(--color-button) 45%,
+    color-mix(in oklab, var(--hero-color, #38b6e8) var(--hero-top, 30%), var(--color-button)) 0%,
+    color-mix(in oklab, var(--hero-color, #38b6e8) var(--hero-mid, 12%), var(--color-button)) 22%,
+    var(--color-button) 48%,
     var(--color-button) 100%
   );
 }
@@ -247,8 +242,9 @@
 
   :root[data-theme="dark"] {
     color-scheme: dark only;
-    --hero-pink: 22%;
-    --hero-gold: 0%;
+    --hero-color: #ff7ab0;
+    --hero-top: 22%;
+    --hero-mid: 10%;
     /* A deeper, bluer turquoise night than the first one, which looked gloomy. */
     --color-page: #062c41;
     --color-surface: #0c3a54;
