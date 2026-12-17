@@ -98,12 +98,12 @@
 }
 
 /* Page width: at most 1040px, with a 1rem gutter on small screens. The projects and the support
-   page's tiers are wider on a wide screen, for more cards in each row. */
+   page's sections are wider on a wide screen, for more cards in each row. */
 @utility wrapper {
   width: min(100% - 2rem, 1040px);
   margin-inline: auto;
   @media (min-width: 69rem) {
-    &:where(#projects, #tiers, #levels, [data-wide]) {
+    &:where(#projects, #tiers, #levels, #golden, #sponsors, [data-wide]) {
       width: min(100% - 4rem, 1400px);
     }
   }

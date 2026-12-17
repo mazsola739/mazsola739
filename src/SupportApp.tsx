@@ -269,10 +269,10 @@ function Badge({ tier, className }: { tier: Tier; className: string }) {
  * the width, where there is not, the row swipes.
  */
 const planRow =
-  '-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pt-1 pb-5 lg:mx-0 lg:scroll-px-0 lg:px-0'
+  '-mx-4 flex snap-x snap-mandatory scroll-px-4 [scrollbar-width:none] gap-4 overflow-x-auto px-4 py-5 lg:mx-0 lg:scroll-px-0 lg:gap-5 lg:px-0 lg:py-0'
 
 /** A card of that row. */
-const planCard = 'w-60 shrink-0 snap-start lg:w-auto lg:min-w-40 lg:flex-1 lg:shrink'
+const planCard = 'w-[min(85%,22rem)] shrink-0 snap-start lg:w-auto lg:min-w-40 lg:flex-1 lg:shrink'
 
 /** One row of the tier cards: the perk it stands for, and what a tier's card says in it. */
 type PerkRow = { key: string; has: boolean; label: string }
@@ -322,22 +322,24 @@ function TierPlan({ tier: data, rows, before }: { tier: Tier; rows: PerkRow[]; b
   const level = data.rarity
   return (
     <li
-      className={`flex flex-col items-center gap-2 rounded-2xl px-3 py-5 text-center shadow-lg shadow-ink/10 ${planCard} ${rarityCard[level]}`}
+      className={`flex flex-col items-center gap-2 rounded-2xl p-4 text-center sm:p-5 ${planCard} ${rarityCard[level]}`}
     >
       <Badge tier={data} className="size-24 border shadow-md shadow-ink/20" />
       <p className={`mt-1 text-xs font-bold tracking-widest uppercase ${rarityText[level]}`}>
         {t.rarity[level]}
         {isGolden(data) && ' · VIP'}
       </p>
-      <h4 className="text-xl leading-tight font-bold tracking-tight">{tier.name}</h4>
+      <h4 className="text-lg leading-tight font-bold tracking-tight">{tier.name}</h4>
       <p className="flex flex-wrap items-baseline justify-center gap-x-1.5">
         <span className="text-4xl font-extrabold tracking-tight text-accent tabular-nums">
           ${tier.amount}
         </span>
         <span className="text-sm text-muted">{tier.oneTime ? t.once : t.perMonth}</span>
       </p>
-      <p className="min-h-16 text-sm leading-snug text-pretty text-muted italic">{tier.tagline}</p>
-      <ul className="mb-3 grid gap-2 self-stretch border-t border-ink/15 pt-3 text-left text-[0.95rem] leading-snug">
+      <p className="min-h-16 text-[0.85rem] leading-snug text-pretty text-muted italic">
+        {tier.tagline}
+      </p>
+      <ul className="mb-3 grid gap-2 self-stretch border-t border-ink/15 pt-3 text-left text-[0.85rem] leading-snug">
         {beforeName && (
           <li className="text-xs font-semibold tracking-wide text-muted uppercase">
             {rows.length > 0 ? t.plus(beforeName) : t.same(beforeName)}
@@ -476,7 +478,7 @@ function NameCard({
 }) {
   return (
     <li
-      className={`flex w-40 flex-col items-center gap-1.5 rounded-2xl px-3 py-5 text-center shadow-lg shadow-ink/10 sm:w-48 ${rarityCard[rarity]}`}
+      className={`flex w-40 flex-col items-center gap-1.5 rounded-2xl p-4 text-center sm:w-48 sm:p-5 ${rarityCard[rarity]}`}
     >
       {/* A touch larger than its circle, so a ring drawn in the picture stays hidden. */}
       <span
@@ -491,7 +493,7 @@ function NameCard({
           loading="lazy"
         />
       </span>
-      <h4 className="leading-tight font-bold">{heading}</h4>
+      <h4 className="text-lg leading-tight font-bold tracking-tight">{heading}</h4>
       {children}
     </li>
   )
@@ -511,12 +513,12 @@ function NameCards({
   return (
     <div className="grid gap-5">
       {sample && (
-        <p className="text-center text-[0.65rem] font-bold tracking-widest text-muted uppercase">
+        <p className="text-[0.65rem] font-bold tracking-widest text-muted uppercase">
           {t.goldenSample}
         </p>
       )}
-      <ul className="flex flex-wrap justify-center gap-3">{children}</ul>
-      {sample && <p className={`mx-auto max-w-150 text-center ${bodyText}`}>{waiting}</p>}
+      <ul className="flex flex-wrap gap-4 lg:gap-5">{children}</ul>
+      {sample && <p className={`max-w-150 ${bodyText}`}>{waiting}</p>}
     </div>
   )
 }
@@ -666,7 +668,7 @@ function ProjectLevels() {
           return (
             <li
               key={level.id}
-              className={`flex flex-col items-center rounded-2xl px-3 py-5 text-center shadow-lg shadow-ink/10 ${planCard} ${rarityCard[look.rarity]}`}
+              className={`flex flex-col items-center rounded-2xl p-4 text-center sm:p-5 ${planCard} ${rarityCard[look.rarity]}`}
             >
               <span
                 className={`inline-block w-12 rounded-full py-1 font-semibold tabular-nums ${look.pill}`}
