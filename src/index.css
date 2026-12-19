@@ -242,7 +242,7 @@
 
   :root[data-theme="dark"] {
     color-scheme: dark only;
-    --hero-color: #ff7ab0;
+    --hero-color: #6c6fe6;
     --hero-top: 36%;
     --hero-mid: 18%;
     /* A deeper, bluer turquoise night than the first one, which looked gloomy. */
@@ -251,7 +251,7 @@
     --color-ink: #f2fbfd;
     --color-muted: #acd1e6;
     --color-line: #214b64;
-    --color-accent: #ff7ab0;
+    --color-accent: #ea6cae;
     --color-sky: #5db7e5;
     --color-gold: #f6c445;
     --color-code-call: #7fd4ff;
@@ -261,11 +261,16 @@
     --color-card: #0c3a54;
     --color-grape: #c3b5ff;
     --color-field: #062c41;
-    /* The sunset glows brighter at night. */
-    --color-name-1: #ff7ab0;
-    --color-name-2: #ffa3c6;
-    --color-name-3: #f6c445;
-    --color-level-0: #ffd84d;
+    /* At night the sunset gives way to a cool palette: aqua, blue, indigo, violet and pink,
+       the same for the name, the stripes and frames, and the levels of the timeline. */
+    --color-name-1: #54b6c8;
+    --color-name-2: #8a78ee;
+    --color-name-3: #e06aae;
+    --color-level-0: #3aa6b9;
+    --color-level-1: #4a8fe0;
+    --color-level-2: #6c6fe6;
+    --color-level-3: #9a5fe0;
+    --color-level-4: #d0589e;
     /* Less tint on the night-blue cards, where a strong yellow turns olive; a little white
        instead, so the wine-coloured pills don't sink into the blue. */
     --pill-tint: 12%;
@@ -273,13 +278,13 @@
     --pill-ink-lift: 40%;
     --pill-ink-max-l: 1;
     --pill-ink-warm: 0%;
-    --band-tint: 20%;
+    --band-tint: 28%;
     --band-boost: 12%;
-    --color-mane-1: #ff5a95;
-    --color-mane-2: #ff7ab0;
-    --color-mane-3: #ff8f86;
-    --color-mane-4: #ffab5e;
-    --color-mane-5: #ffd04d;
+    --color-mane-1: #3aa6b9;
+    --color-mane-2: #4a8fe0;
+    --color-mane-3: #6c6fe6;
+    --color-mane-4: #9a5fe0;
+    --color-mane-5: #d0589e;
     --page-glow: radial-gradient(70rem 34rem at 30% 0, #063f5a, transparent 70%);
   }
 
