@@ -225,7 +225,7 @@ function EndBadge({ raisinFirst }: { raisinFirst: boolean }) {
   return (
     <div aria-hidden="true" data-stop={color} className="mt-12 hidden md:block">
       <span
-        className="relative inline-flex h-8 w-12 items-center justify-center rounded-full text-base font-semibold text-white tabular-nums ring-4 ring-page [text-shadow:0_1px_2px_rgb(0_0_0/0.3)]"
+        className="relative inline-flex h-8 w-12 items-center justify-center rounded-full text-base font-semibold text-(color:--end-ink) tabular-nums ring-4 ring-page [text-shadow:0_1px_2px_var(--end-shadow)]"
         style={{ backgroundColor: color }}
       >
         {raisinFirst ? (

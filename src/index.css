@@ -238,10 +238,29 @@
     --pill-ink-max-l: 0.52;
     --pill-ink-warm: 45%;
     --page-glow: radial-gradient(70rem 34rem at 30% 0, #c1e8f2, transparent 70%);
+    /* The round links on a project card (site and code), and the colour the year pills are
+       mixed with. Pale and white by day, blue and night-blue at night (overridden below). */
+    --link-site-bg: #d8f1f7;
+    --link-code-bg: #ffffff;
+    --link-border: #85ccdd;
+    --link-ink: #2a2463;
+    --link-hover: #c8215e;
+    --year-mix: #c8215e;
+    /* The number on the 00 badge at the end of the timeline. */
+    --end-ink: #ffffff;
+    --end-shadow: rgb(0 0 0 / 0.3);
   }
 
   :root[data-theme="dark"] {
     color-scheme: dark only;
+    --link-site-bg: #3d7fd5;
+    --link-code-bg: #0c3a54;
+    --link-border: #6fb0f0;
+    --link-ink: #eaf4ff;
+    --link-hover: #ff8fc4;
+    --year-mix: #241d6b;
+    --end-ink: #06324b;
+    --end-shadow: transparent;
     --hero-color: #6c6fe6;
     --hero-top: 36%;
     --hero-mid: 18%;
@@ -256,7 +275,7 @@
     --color-gold: #f6c445;
     --color-code-call: #7fd4ff;
     --color-code-text: #c9aaff;
-    --color-label: #0c3a54;
+    --color-label: #082a40;
     --color-button: #0c3a54;
     --color-card: #0c3a54;
     --color-grape: #c3b5ff;
@@ -266,7 +285,7 @@
     --color-name-1: #54b6c8;
     --color-name-2: #8a78ee;
     --color-name-3: #e06aae;
-    --color-level-0: #2c93a6;
+    --color-level-0: #4cb6f2;
     --color-level-1: #3d7fd5;
     --color-level-2: #6c6fe6;
     --color-level-3: #9a5fe0;
@@ -280,7 +299,7 @@
     --pill-ink-warm: 0%;
     --band-tint: 28%;
     --band-boost: 12%;
-    --color-mane-1: #3aa6b9;
+    --color-mane-1: #4cb6f2;
     --color-mane-2: #4a8fe0;
     --color-mane-3: #6c6fe6;
     --color-mane-4: #9a5fe0;

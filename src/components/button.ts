@@ -31,18 +31,18 @@ const cardPill = 'grid size-9 place-items-center rounded-full border text-lg tra
  * pink would fade into the pastel.
  */
 const cardLinkBase =
-  'grid size-9 place-items-center rounded-full border border-[#85ccdd] text-[0.95rem] text-[#2a2463] ring-3 ring-card transition-colors hover:border-[#c8215e] hover:text-[#c8215e]'
+  'grid size-9 place-items-center rounded-full border border-(color:--link-border) text-[0.95rem] text-(color:--link-ink) ring-3 ring-card transition-colors hover:border-(color:--link-hover) hover:text-(color:--link-hover)'
 
 export const cardLink = {
-  primary: `${cardLinkBase} bg-[#d8f1f7]`,
-  secondary: `${cardLinkBase} bg-white`,
+  primary: `${cardLinkBase} bg-(--link-site-bg)`,
+  secondary: `${cardLinkBase} bg-(--link-code-bg)`,
 }
 
 /** The years, half on the screenshot: filled with the colour of the card's place on the timeline
  *  (--band-a, set by Projects) and ringed like the buttons. Some raspberry keeps the white
  *  text readable on the sunshine yellow of the oldest cards. */
 export const cardYear =
-  'rounded-full bg-[color-mix(in_oklab,var(--band-a,var(--color-level-3))_70%,var(--color-raspberry))] px-3 py-0.5 text-xs font-medium text-white ring-3 ring-card'
+  'rounded-full bg-[color-mix(in_oklab,var(--band-a,var(--color-level-3))_70%,var(--year-mix))] px-3 py-0.5 text-xs font-medium text-white ring-3 ring-card'
 
 export const cardButton = {
   primary: `${cardPill} border-ink bg-ink text-surface hover:border-accent hover:bg-accent`,
