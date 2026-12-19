@@ -105,7 +105,7 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     // On phones the cards sit in a swipeable row (see Projects): fixed width, snapping into place.
     <div className="relative flex w-[min(85%,22rem)] shrink-0 snap-start md:w-auto">
-      <article className="relative flex flex-1 cursor-pointer flex-col overflow-hidden rounded-2xl border border-line transition-[scale,border-color,box-shadow] duration-200 card-fade hover:border-accent/60 hover:shadow-lg hover:shadow-ink/10 active:scale-[0.98] motion-reduce:transition-none">
+      <article className="relative flex flex-1 cursor-pointer flex-col overflow-hidden rounded-2xl border border-line transition-[scale,border-color,box-shadow] duration-200 [--fade-start:80%] card-fade hover:border-accent/60 hover:shadow-lg hover:shadow-ink/10 active:scale-[0.98] motion-reduce:transition-none">
         {/* The screenshot, and on its lower edge, half over it, the years on the left and the
             links on the right: a light picture can't swallow them, and they cost the card little
             height. A card without a screenshot keeps both above the title. */}
